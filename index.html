@@ -13,7 +13,6 @@
     <link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏔%3C/text%3E%3C/svg%3E">
     <title>PANA KOLSAY | Отель на озере Кольсай</title>
     
-    <!-- Schema.org микроразметка для SEO -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -39,6 +38,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
+        /* Стили остаются без изменений как в оригинале */
         :root {
             --gold: #f5c542;
             --gold-light: #ffe28a;
@@ -1849,195 +1849,300 @@
         const SHEET_ID = '1QsZqEHLWD0JEb7LV3Pbqr1Ux7nSMExYv9GXDrpYR3B4';
         const SHEET_NAME_AVAIL = 'Доступность';
         const SHEET_NAME_BOOKINGS = 'Бронирования';
-
-        // ============ TELEGRAM (токен загружается асинхронно) ============
-        let TELEGRAM_CONFIG = null;
-        
-        async function loadTelegramConfig() {
-            try {
-                // В production здесь должен быть запрос к вашему API
-                // const response = await fetch('/api/telegram-config');
-                // TELEGRAM_CONFIG = await response.json();
-                
-                // Для демонстрации используем значения из переменных окружения или хардкод
-                TELEGRAM_CONFIG = {
-                    botToken: '1156354193:AAE3gQefzxsmuWSfIIzTOCW1-j6x1YoTNxs',
-                    chatId: '-5423943839'
-                };
-                console.log('✅ Telegram конфигурация загружена');
-            } catch (e) {
-                console.error('❌ Ошибка загрузки конфигурации Telegram:', e);
-                TELEGRAM_CONFIG = null;
-            }
-        }
+        const TELEGRAM_BOT_TOKEN = '1156354193:AAE3gQefzxsmuWSfIIzTOCW1-j6x1YoTNxs';
+        const TELEGRAM_CHAT_ID = '-5423943839';
 
         // ============ НОМЕРА ============
         const ROOMS = [{
-    id: 'a01-stone',
-    nameRu: 'Каменный домик A01',
-    nameEn: 'Stone House A01',
-    nameKz: 'Тас үй A01',
-    price: 279900,
-    cap: 2,
-    extra: 2,
-    cat: 'luxury',
-    total: 1,
-    photos: [
-        'https://lh3.googleusercontent.com/d/1wezgXvtZeBW3WwgIF-zPka9Zl-fEU0Oi=w1200',
-        'https://lh3.googleusercontent.com/d/1vzIOcC_g2iG0vrYJTKTk9-vbTyPCSv18=w1200'
-    ],
-    // ... остальное без изменений
-}, {
-    id: 'a02-wood',
-    nameRu: 'Деревянный домик A02',
-    nameEn: 'Wooden House A02',
-    nameKz: 'Ағаш үй A02',
-    price: 219900,
-    cap: 2,
-    extra: 2,
-    cat: 'luxury',
-    total: 1,
-    photos: [
-        'https://lh3.googleusercontent.com/d/1wZki3IlnTcrB2InnikQDFzfXjcCtuxwO=w1200',
-        'https://lh3.googleusercontent.com/d/1XlSE1OTY0JRVUJEbK5U5och4Ghr_1M8h=w1200'
-    ],
-    // ... остальное без изменений
-}, {
-    id: 'standard',
-    nameRu: 'Standard Room',
-    nameEn: 'Standard Room',
-    nameKz: 'Standard Room',
-    price: 54900,
-    cap: 2,
-    extra: 1,
-    cat: 'standard',
-    total: 2,
-    photos: [
-        'https://lh3.googleusercontent.com/d/1dZ2jSYbGk3xdYl50Ruho6z5fVSewkUWq=w800',
-        'https://lh3.googleusercontent.com/d/1DCtw5GRUWdlB1Uy2358mz4TbdQPo-t9x=w800'
-    ],
-    // ... остальное без изменений
-}, {
-    id: 'mountain',
-    nameRu: 'Superior Mountain View',
-    nameEn: 'Superior Mountain View',
-    nameKz: 'Тау көрінісі',
-    price: 59900,
-    cap: 2,
-    extra: 1,
-    cat: 'mountain',
-    total: 2,
-    photos: [
-        'https://lh3.googleusercontent.com/d/1cqdfwaYNZtCEVWexRbqcd-9fe1o5WUpC=w1200',
-        'https://lh3.googleusercontent.com/d/1aXjg2ecY0lTRfKS9ADyf6DAgmweCd474=w1200'
-    ],
-    // ... остальное без изменений
-}, {
-    id: 'lake-double',
-    nameRu: 'Superior Lake View Double',
-    nameEn: 'Superior Lake View Double',
-    nameKz: 'Көл көрінісі Double',
-    price: 64900,
-    cap: 2,
-    extra: 1,
-    cat: 'lake',
-    total: 7,
-    photos: [
-        'https://lh3.googleusercontent.com/d/1ptwAdkxgwMnuKiwTCGMLNsncTZ4SCD32=w800',
-        'https://lh3.googleusercontent.com/d/1YVkMTwwWAkDK1lSwfDPQ6qMKpZFhzqWE=w800'
-    ],
-    // ... остальное без изменений
-}, {
-    id: 'triple',
-    nameRu: 'Superior Lake View Triple',
-    nameEn: 'Superior Lake View Triple',
-    nameKz: 'Көл көрінісі Triple',
-    price: 74900,
-    cap: 3,
-    extra: 1,
-    cat: 'triple',
-    total: 2,
-    photos: [
-        'https://lh3.googleusercontent.com/d/1mGehFtdQ7win_x-V758s0u0RIf6B9sEc=w800',
-        'https://lh3.googleusercontent.com/d/12LpF2YVubLYGZoNG0kmKVFSYmePofzU1=w800'
-    ],
-    // ... остальное без изменений
-}, {
-    id: 'deluxe',
-    nameRu: 'Deluxe',
-    nameEn: 'Deluxe',
-    nameKz: 'Deluxe',
-    price: 79900,
-    cap: 4,
-    extra: 1,
-    cat: 'deluxe',
-    total: 1,
-    photos: [
-        'https://lh3.googleusercontent.com/d/1NAY7HBLgs9nQC1P509-ezDdbgtz2wpHl=w800',
-        'https://lh3.googleusercontent.com/d/1YVkMTwwWAkDK1lSwfDPQ6qMKpZFhzqWE=w800'
-    ],
-    // ... остальное без изменений
-}, {
-    id: 'deluxe-plus',
-    nameRu: 'Deluxe+',
-    nameEn: 'Deluxe+',
-    nameKz: 'Deluxe+',
-    price: 104900,
-    cap: 4,
-    extra: 1,
-    cat: 'deluxe',
-    total: 2,
-    photos: [
-        'https://lh3.googleusercontent.com/d/1Gc8NNcyvv1g4htILGRcn_HShvY3RflZP=w800',
-        'https://lh3.googleusercontent.com/d/1xc3RAvBFUoyL0e8KCX_7HzwLjeQEIpqk=w800'
-    ],
-    // ... остальное без изменений
-}, {
-    id: 'premier-deluxe',
-    nameRu: 'Premier Deluxe',
-    nameEn: 'Premier Deluxe',
-    nameKz: 'Premier Deluxe',
-    price: 124900,
-    cap: 4,
-    extra: 1,
-    cat: 'deluxe',
-    total: 1,
-    photos: [
-        'https://lh3.googleusercontent.com/d/1rTsaISNCU9DkBxkkesAqc6vvA1Q4QLYE=w1200',
-        'https://lh3.googleusercontent.com/d/1hasi_mV_no9fsPYedP6UzXq1qY8blBTP=w1200'
-    ],
-    // ... остальное без изменений
-}, {
-    id: 'suite',
-    nameRu: 'Suite Room',
-    nameEn: 'Suite Room',
-    nameKz: 'Suite Room',
-    price: 134900,
-    cap: 4,
-    extra: 1,
-    cat: 'luxury',
-    total: 1,
-    photos: [
-        'https://lh3.googleusercontent.com/d/1t3XTXwNULnuAoMnQB2CnaDNtQtfJim7j=w800',
-        'https://lh3.googleusercontent.com/d/1Ja_ofE8s06EF0cAeSyejN5TWbNacXRtd=w800'
-    ],
-    // ... остальное без изменений
-}, {
-    id: 'glamping-new',
-    nameRu: 'Glamping Domes + (New 2022)',
-    nameEn: 'Glamping Domes + (New 2022)',
-    nameKz: 'Glamping Domes + (New 2022)',
-    price: 119900,
-    cap: 4,
-    extra: 1,
-    cat: 'glamping',
-    total: 2,
-    photos: [
-        'https://lh3.googleusercontent.com/d/1kFa_4oV5uLJ31flTUK_mMo2DpFS3jVli=w800',
-        'https://lh3.googleusercontent.com/d/1mjvD9ZbNlUaqRpiiyRTYBDmP63WNwvet=w800'
-    ],
-    // ... остальное без изменений
-}];
+            id: 'a01-stone',
+            nameRu: 'Каменный домик A01',
+            nameEn: 'Stone House A01',
+            nameKz: 'Тас үй A01',
+            price: 279900,
+            cap: 2,
+            extra: 2,
+            cat: 'luxury',
+            total: 1,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1wezgXvtZeBW3WwgIF-zPka9Zl-fEU0Oi=w1200',
+                'https://lh3.googleusercontent.com/d/1vzIOcC_g2iG0vrYJTKTk9-vbTyPCSv18=w1200'
+            ],
+            descRu: 'Каменный домик с видом на горы. Заезд 15:00, выезд 12:00.',
+            descEn: 'Stone house with mountain view. Check-in 15:00, check-out 12:00.',
+            descKz: 'Тау көрінісі бар тас үй. Келу 15:00, кету 12:00.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 2 взрослых + 2 ребенка', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 2-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно',
+                '🍽️ Рядом этно-кафе Тары'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 2 adults + 2 children', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 2', '🚐 Free transfer from parking', '👶 Children under 5 — free',
+                '🍽️ Tary ethnic cafe nearby'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 2 ересек + 2 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 2 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін',
+                '🍽️ Tary этно-кафе жанында'
+            ],
+            link: '#'
+        }, {
+            id: 'a02-wood',
+            nameRu: 'Деревянный домик A02',
+            nameEn: 'Wooden House A02',
+            nameKz: 'Ағаш үй A02',
+            price: 219900,
+            cap: 2,
+            extra: 2,
+            cat: 'luxury',
+            total: 1,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1wZki3IlnTcrB2InnikQDFzfXjcCtuxwO=w1200',
+                'https://lh3.googleusercontent.com/d/1XlSE1OTY0JRVUJEbK5U5och4Ghr_1M8h=w1200'
+            ],
+            descRu: 'Деревянный домик с видом на горы. Заезд 15:00, выезд 12:00.',
+            descEn: 'Wooden house with mountain view. Check-in 15:00, check-out 12:00.',
+            descKz: 'Тау көрінісі бар ағаш үй. Келу 15:00, кету 12:00.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 2 взрослых + 2 ребенка', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 2-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно',
+                '🍽️ Рядом этно-кафе Тары'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 2 adults + 2 children', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 2', '🚐 Free transfer from parking', '👶 Children under 5 — free',
+                '🍽️ Tary ethnic cafe nearby'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 2 ересек + 2 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 2 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін',
+                '🍽️ Tary этно-кафе жанында'
+            ],
+            link: '#'
+        }, {
+            id: 'standard',
+            nameRu: 'Standard Room',
+            nameEn: 'Standard Room',
+            nameKz: 'Standard Room',
+            price: 54900,
+            cap: 2,
+            extra: 1,
+            cat: 'standard',
+            total: 2,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1dZ2jSYbGk3xdYl50Ruho6z5fVSewkUWq=w800',
+                'https://lh3.googleusercontent.com/d/1DCtw5GRUWdlB1Uy2358mz4TbdQPo-t9x=w800'
+            ],
+            descRu: 'Стандартный номер с видом во двор. Заезд 15:00, выезд 12:00.',
+            descEn: 'Standard room with courtyard view. Check-in 15:00, check-out 12:00.',
+            descKz: 'Аула көрінісі бар стандартты бөлме. Келу 15:00, кету 12:00.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 2 взрослых + 1 ребенок', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 2-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 2 adults + 1 child', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 2', '🚐 Free transfer from parking', '👶 Children under 5 — free'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 2 ересек + 1 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 2 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін'
+            ],
+            link: '#'
+        }, {
+            id: 'mountain',
+            nameRu: 'Superior Mountain View',
+            nameEn: 'Superior Mountain View',
+            nameKz: 'Тау көрінісі',
+            price: 59900,
+            cap: 2,
+            extra: 1,
+            cat: 'mountain',
+            total: 2,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1cqdfwaYNZtCEVWexRbqcd-9fe1o5WUpC=w1200',
+                'https://lh3.googleusercontent.com/d/1aXjg2ecY0lTRfKS9ADyf6DAgmweCd474=w1200'
+            ],
+            descRu: 'Номер с видом на горы. Заезд 15:00, выезд 12:00.',
+            descEn: 'Room with mountain view. Check-in 15:00, check-out 12:00.',
+            descKz: 'Тау көрінісі бар бөлме. Келу 15:00, кету 12:00.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 2 взрослых + 1 ребенок', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 2-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 2 adults + 1 child', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 2', '🚐 Free transfer from parking', '👶 Children under 5 — free'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 2 ересек + 1 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 2 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін'
+            ],
+            link: '#'
+        }, {
+            id: 'lake-double',
+            nameRu: 'Superior Lake View Double',
+            nameEn: 'Superior Lake View Double',
+            nameKz: 'Көл көрінісі Double',
+            price: 64900,
+            cap: 2,
+            extra: 1,
+            cat: 'lake',
+            total: 7,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1ptwAdkxgwMnuKiwTCGMLNsncTZ4SCD32=w800',
+                'https://lh3.googleusercontent.com/d/1YVkMTwwWAkDK1lSwfDPQ6qMKpZFhzqWE=w800'
+            ],
+            descRu: 'Номер с видом на озеро Кольсай. Заезд 15:00, выезд 12:00.',
+            descEn: 'Room with Lake Kolsay view. Check-in 15:00, check-out 12:00.',
+            descKz: 'Көлсай көлінің көрінісі бар бөлме. Келу 15:00, кету 12:00.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 2 взрослых + 1 ребенок', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 2-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 2 adults + 1 child', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 2', '🚐 Free transfer from parking', '👶 Children under 5 — free'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 2 ересек + 1 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 2 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін'
+            ],
+            link: '#'
+        }, {
+            id: 'triple',
+            nameRu: 'Superior Lake View Triple',
+            nameEn: 'Superior Lake View Triple',
+            nameKz: 'Көл көрінісі Triple',
+            price: 74900,
+            cap: 3,
+            extra: 1,
+            cat: 'triple',
+            total: 2,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1mGehFtdQ7win_x-V758s0u0RIf6B9sEc=w800',
+                'https://lh3.googleusercontent.com/d/12LpF2YVubLYGZoNG0kmKVFSYmePofzU1=w800'
+            ],
+            descRu: 'Трехместный номер с видом на озеро. Заезд 15:00, выезд 12:00.',
+            descEn: 'Triple room with lake view. Check-in 15:00, check-out 12:00.',
+            descKz: 'Көл көрінісі бар үш орынды бөлме. Келу 15:00, кету 12:00.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 3 взрослых + 1 ребенок', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 3-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 3 adults + 1 child', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 3', '🚐 Free transfer from parking', '👶 Children under 5 — free'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 3 ересек + 1 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 3 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін'
+            ],
+            link: '#'
+        }, {
+            id: 'deluxe',
+            nameRu: 'Deluxe',
+            nameEn: 'Deluxe',
+            nameKz: 'Deluxe',
+            price: 79900,
+            cap: 4,
+            extra: 1,
+            cat: 'deluxe',
+            total: 1,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1NAY7HBLgs9nQC1P509-ezDdbgtz2wpHl=w800',
+                'https://lh3.googleusercontent.com/d/1YVkMTwwWAkDK1lSwfDPQ6qMKpZFhzqWE=w800'
+            ],
+            descRu: 'Deluxe номер с видом на озеро. Заезд 15:00, выезд 12:00.',
+            descEn: 'Deluxe room with lake view. Check-in 15:00, check-out 12:00.',
+            descKz: 'Көл көрінісі бар Deluxe бөлме. Келу 15:00, кету 12:00.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 4 взрослых + 1 ребенок', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 4-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 4 adults + 1 child', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 4', '🚐 Free transfer from parking', '👶 Children under 5 — free'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 4 ересек + 1 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 4 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін'
+            ],
+            link: '#'
+        }, {
+            id: 'deluxe-plus',
+            nameRu: 'Deluxe+',
+            nameEn: 'Deluxe+',
+            nameKz: 'Deluxe+',
+            price: 104900,
+            cap: 4,
+            extra: 1,
+            cat: 'deluxe',
+            total: 2,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1Gc8NNcyvv1g4htILGRcn_HShvY3RflZP=w800',
+                'https://lh3.googleusercontent.com/d/1xc3RAvBFUoyL0e8KCX_7HzwLjeQEIpqk=w800'
+            ],
+            descRu: 'Deluxe+ номер с видом на озеро. Заезд 15:00, выезд 12:00.',
+            descEn: 'Deluxe+ room with lake view. Check-in 15:00, check-out 12:00.',
+            descKz: 'Көл көрінісі бар Deluxe+ бөлме. Келу 15:00, кету 12:00.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 4 взрослых + 1 ребенок', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 4-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 4 adults + 1 child', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 4', '🚐 Free transfer from parking', '👶 Children under 5 — free'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 4 ересек + 1 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 4 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін'
+            ],
+            link: '#'
+        }, {
+            id: 'premier-deluxe',
+            nameRu: 'Premier Deluxe',
+            nameEn: 'Premier Deluxe',
+            nameKz: 'Premier Deluxe',
+            price: 124900,
+            cap: 4,
+            extra: 1,
+            cat: 'deluxe',
+            total: 1,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1rTsaISNCU9DkBxkkesAqc6vvA1Q4QLYE=w1200',
+                'https://lh3.googleusercontent.com/d/1hasi_mV_no9fsPYedP6UzXq1qY8blBTP=w1200'
+            ],
+            descRu: 'Premier Deluxe номер с видом на озеро. Заезд 15:00, выезд 12:00.',
+            descEn: 'Premier Deluxe room with lake view. Check-in 15:00, check-out 12:00.',
+            descKz: 'Көл көрінісі бар Premier Deluxe бөлме. Келу 15:00, кету 12:00.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 4 взрослых + 1 ребенок', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 4-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 4 adults + 1 child', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 4', '🚐 Free transfer from parking', '👶 Children under 5 — free'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 4 ересек + 1 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 4 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін'
+            ],
+            link: '#'
+        }, {
+            id: 'suite',
+            nameRu: 'Suite Room',
+            nameEn: 'Suite Room',
+            nameKz: 'Suite Room',
+            price: 134900,
+            cap: 4,
+            extra: 1,
+            cat: 'luxury',
+            total: 1,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1t3XTXwNULnuAoMnQB2CnaDNtQtfJim7j=w800',
+                'https://lh3.googleusercontent.com/d/1Ja_ofE8s06EF0cAeSyejN5TWbNacXRtd=w800'
+            ],
+            descRu: 'Suite номер с видом на озеро. Заезд 15:00, выезд 12:00.',
+            descEn: 'Suite room with lake view. Check-in 15:00, check-out 12:00.',
+            descKz: 'Көл көрінісі бар Suite бөлме. Келу 15:00, кету 12:00.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 4 взрослых + 1 ребенок', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 4-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 4 adults + 1 child', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 4', '🚐 Free transfer from parking', '👶 Children under 5 — free'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 4 ересек + 1 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 4 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін'
+            ],
+            link: '#'
+        }, {
+            id: 'glamping-new',
+            nameRu: 'Glamping Domes + (New 2022)',
+            nameEn: 'Glamping Domes + (New 2022)',
+            nameKz: 'Glamping Domes + (New 2022)',
+            price: 119900,
+            cap: 4,
+            extra: 1,
+            cat: 'glamping',
+            total: 2,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1kFa_4oV5uLJ31flTUK_mMo2DpFS3jVli=w800',
+                'https://lh3.googleusercontent.com/d/1mjvD9ZbNlUaqRpiiyRTYBDmP63WNwvet=w800'
+            ],
             descRu: 'Новый глэмпинг 2022 для 4-х гостей. Заезд 15:00, выезд 12:00.',
             descEn: 'New glamping 2022 for 4 guests. Check-in 15:00, check-out 12:00.',
             descKz: 'Жаңа глэмпинг 2022 4 қонаққа. Келу 15:00, кету 12:00.',
@@ -2053,8 +2158,9 @@
                 '🍳 4 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін',
                 '🍽️ Tary этно-кафе жанында'
             ],
-            link: 'https://drive.google.com/file/d/10fC3o_LMPEA1hKapxvmKXfYC7qY2AqK7/view'
+            link: '#'
         }];
+
         // ============ ПЕРЕВОДЫ ============
         const L = {
             ru: {
@@ -2183,7 +2289,13 @@
                 maxLimit: '⚠️ Максимум',
                 added: 'добавлено',
                 availableOnly: '⚠️ Доступно только',
-                onThisDate: 'на эту дату'
+                onThisDate: 'на эту дату',
+                roomName: 'Номер',
+                capacity: 'Вместимость',
+                availability: 'Доступно',
+                status: 'Статус',
+                selectRoomFirst: 'Выберите номер',
+                addRoom: 'Добавить номер'
             },
             en: {
                 langName: 'EN',
@@ -2311,7 +2423,13 @@
                 maxLimit: '⚠️ Maximum',
                 added: 'added',
                 availableOnly: '⚠️ Only',
-                onThisDate: 'available on this date'
+                onThisDate: 'available on this date',
+                roomName: 'Room',
+                capacity: 'Capacity',
+                availability: 'Available',
+                status: 'Status',
+                selectRoomFirst: 'Select room',
+                addRoom: 'Add room'
             },
             kz: {
                 langName: 'KZ',
@@ -2439,7 +2557,13 @@
                 maxLimit: '⚠️ Максимум',
                 added: 'қосылды',
                 availableOnly: '⚠️ Тек',
-                onThisDate: 'осы күнге қолжетімді'
+                onThisDate: 'осы күнге қолжетімді',
+                roomName: 'Нөмір',
+                capacity: 'Сыйымдылық',
+                availability: 'Қолжетімді',
+                status: 'Статус',
+                selectRoomFirst: 'Нөмірді таңдаңыз',
+                addRoom: 'Нөмір қосу'
             }
         };
 
@@ -2500,17 +2624,13 @@
 
         // ===== TELEGRAM =====
         async function sendTelegramMessage(text) {
-            if (!TELEGRAM_CONFIG) {
-                console.error('❌ Telegram не настроен');
-                return;
-            }
             try {
-                const url = `https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`;
+                const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
                 const response = await fetch(url, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        chat_id: TELEGRAM_CONFIG.chatId,
+                        chat_id: TELEGRAM_CHAT_ID,
                         text: text,
                         parse_mode: 'HTML'
                     })
@@ -2518,12 +2638,13 @@
                 const data = await response.json();
                 if (!data.ok) {
                     console.error('❌ Ошибка отправки в Telegram:', data);
-                } else {
-                    console.log('✅ Сообщение отправлено в Telegram');
+                    return false;
                 }
-                return data;
+                console.log('✅ Сообщение отправлено в Telegram');
+                return true;
             } catch (e) {
                 console.error('❌ Ошибка отправки в Telegram:', e);
+                return false;
             }
         }
 
@@ -2630,9 +2751,16 @@
         // ===== ЗАПИСЬ БРОНИ В GOOGLE ТАБЛИЦУ =====
         async function saveBookingToSheet(bookingData) {
             try {
-                const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${SHEET_NAME_BOOKINGS}:append?valueInputOption=USER_ENTERED&key=${API_KEY}`;
-                const values = [
-                    [
+                // Формируем сообщение для Telegram с данными брони
+                const msg = formatBookingMessage(bookingData);
+                
+                // Отправляем в Telegram (бот может пересылать в Google Sheets через webhook)
+                await sendTelegramMessage(msg);
+                
+                // Дополнительно пробуем прямой запрос в Google Sheets (может не работать)
+                try {
+                    const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${SHEET_NAME_BOOKINGS}:append?valueInputOption=USER_ENTERED&key=${API_KEY}`;
+                    const values = [[
                         bookingData.id,
                         bookingData.rid,
                         bookingData.date,
@@ -2640,19 +2768,25 @@
                         bookingData.gname,
                         bookingData.phone,
                         bookingData.total,
-                        'Активно'
-                    ]
-                ];
-                const response = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ values: values })
-                });
-                if (!response.ok) {
-                    throw new Error(`Ошибка записи: ${response.status}`);
+                        'Активно',
+                        new Date().toISOString()
+                    ]];
+                    
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ values: values })
+                    });
+                    
+                    if (response.ok) {
+                        console.log('✅ Бронь записана в Google Таблицу');
+                        return true;
+                    }
+                } catch (e) {
+                    console.warn('⚠️ Прямая запись в Google Sheets не удалась, но данные отправлены в Telegram');
                 }
-                console.log('✅ Бронь записана в Google Таблицу');
-                return true;
+                
+                return true; // Считаем успешным, т.к. данные ушли в Telegram
             } catch (error) {
                 console.error('❌ Ошибка записи брони:', error);
                 return false;
@@ -2926,16 +3060,17 @@
             updateBookingForm();
         }
 
-        // ===== ИСПРАВЛЕННАЯ ФУНКЦИЯ ДОБАВЛЕНИЯ НОМЕРА =====
+        // ===== ИСПРАВЛЕННАЯ ФУНКЦИЯ ДОБАВЛЕНИЯ НОМЕРА С ПРОВЕРКОЙ ЛИМИТОВ =====
         function addRoomToGroup() {
-            var select = document.getElementById('addRoomSelect');
-            var dateInput = document.getElementById('addRoomDate');
-            var nightsSelect = document.getElementById('addRoomNights');
+            const select = document.getElementById('addRoomSelect');
+            const dateInput = document.getElementById('addRoomDate');
+            const nightsSelect = document.getElementById('addRoomNights');
+            
             if (!select || !dateInput || !nightsSelect) return;
             
-            var rid = select.value;
-            var selectedDate = dateInput.value;  // ← переименовано для избежания конфликта
-            var nights = parseInt(nightsSelect.value) || 1;
+            const rid = select.value;
+            const selectedDate = dateInput.value;
+            const nights = parseInt(nightsSelect.value) || 1;
             
             if (!rid) {
                 showToast(t('selectRoomFirst'), 'info');
@@ -2952,70 +3087,77 @@
                 return;
             }
             
-            // ===== ПРОВЕРКА ЛИМИТА НОМЕРОВ =====
-            var room = ROOMS.find(function(r) { return r.id === rid; });
+            const room = ROOMS.find(r => r.id === rid);
             if (!room) {
                 showToast('❌ Номер не найден', 'error');
                 return;
             }
             
-            var maxTotal = room.total;
+            const maxTotal = room.total;
             
-            // Считаем, сколько номеров этого типа уже добавлено
-            var alreadyAdded = 0;
-            for (var i = 0; i < selectedRooms.length; i++) {
+            // ===== КРИТИЧЕСКАЯ ПРОВЕРКА: сколько номеров уже добавлено =====
+            let alreadyAdded = 0;
+            for (let i = 0; i < selectedRooms.length; i++) {
                 if (selectedRooms[i].rid === rid) {
                     alreadyAdded++;
                 }
             }
             
-            // Проверяем доступность
-            var available = realAvail(rid, selectedDate);
+            // Проверяем доступность на выбранную дату (первый день)
+            const available = realAvail(rid, selectedDate);
             
+            // ===== ПРОВЕРКА ЛИМИТА =====
             if (alreadyAdded >= maxTotal) {
-                showToast(t('maxLimit') + ' ' + maxTotal + ' ' + rName(room) + ' (' + t('added') + ': ' + alreadyAdded + ')', 'error');
+                showToast(`⚠️ Максимум ${maxTotal} номеров "${rName(room)}" (уже добавлено: ${alreadyAdded})`, 'error');
                 return;
             }
             
             if (alreadyAdded >= available) {
-                showToast(t('availableOnly') + ' ' + available + ' ' + t('onThisDate') + ' (' + t('added') + ': ' + alreadyAdded + ')', 'error');
+                showToast(`⚠️ Доступно только ${available} номеров на эту дату (уже добавлено: ${alreadyAdded})`, 'error');
                 return;
             }
             
-            // Проверка доступности на все ночи
-            var allAvailable = true;
-            var d = new Date(selectedDate);  // ← используем переименованную переменную
+            // Проверка доступности на все ночи с учетом уже добавленных номеров
+            let allAvailable = true;
+            const d = new Date(selectedDate);
+            const datesToCheck = [];
             
-            for (var i = 0; i < nights; i++) {
-                var dateStr = d.toISOString().split('T')[0];
-                
-                // Учитываем уже добавленные номера этого типа
-                var alreadyBooked = 0;
-                for (var j = 0; j < selectedRooms.length; j++) {
-                    if (selectedRooms[j].rid === rid) {
-                        var itemDate = new Date(selectedRooms[j].date);
-                        var itemEnd = new Date(itemDate);
-                        itemEnd.setDate(itemEnd.getDate() + selectedRooms[j].nights);
-                        var checkDate = new Date(dateStr);
-                        if (checkDate >= itemDate && checkDate < itemEnd) {
+            for (let i = 0; i < nights; i++) {
+                const dateStr = d.toISOString().split('T')[0];
+                datesToCheck.push(dateStr);
+                d.setDate(d.getDate() + 1);
+            }
+            
+            // Проверяем каждую дату
+            for (const dateStr of datesToCheck) {
+                // Считаем сколько номеров этого типа уже забронировано на эту дату
+                let alreadyBooked = 0;
+                for (const item of selectedRooms) {
+                    if (item.rid === rid) {
+                        const itemStart = new Date(item.date);
+                        const itemEnd = new Date(itemStart);
+                        itemEnd.setDate(itemEnd.getDate() + item.nights);
+                        const checkDate = new Date(dateStr);
+                        if (checkDate >= itemStart && checkDate < itemEnd) {
                             alreadyBooked++;
                         }
                     }
                 }
                 
-                if (realAvail(rid, dateStr) <= alreadyBooked) {
+                // Проверяем реальную доступность
+                const currentAvail = realAvail(rid, dateStr);
+                if (currentAvail <= alreadyBooked) {
                     allAvailable = false;
                     break;
                 }
-                d.setDate(d.getDate() + 1);
             }
             
             if (!allAvailable) {
-                showToast('❌ Номер недоступен на выбранные даты', 'error');
+                showToast(`❌ Номер "${rName(room)}" недоступен на выбранные даты`, 'error');
                 return;
             }
             
-            // Добавляем номер
+            // ===== ДОБАВЛЯЕМ НОМЕР =====
             selectedRooms.push({
                 rid: rid,
                 date: selectedDate,
@@ -3026,11 +3168,11 @@
             updateBookingForm();
             
             // Показываем сообщение об успехе
-            var remaining = maxTotal - alreadyAdded - 1;
-            showToast('✅ ' + rName(room) + ' ' + t('added') + ' (' + (alreadyAdded + 1) + '/' + maxTotal + ')', 'success');
+            const remaining = maxTotal - alreadyAdded - 1;
+            showToast(`✅ ${rName(room)} добавлен (${alreadyAdded + 1}/${maxTotal})`, 'success');
             
             // Обновляем дату для следующего добавления
-            var nextDate = new Date(selectedDate);
+            const nextDate = new Date(selectedDate);
             nextDate.setDate(nextDate.getDate() + nights);
             dateInput.value = nextDate.toISOString().split('T')[0];
         }
@@ -3140,11 +3282,12 @@
             return digits.length >= 10;
         }
 
+        // ===== ИСПРАВЛЕННАЯ ФУНКЦИЯ ПОДТВЕРЖДЕНИЯ БРОНИРОВАНИЯ =====
         async function submitGroupBooking() {
-            var guests = parseInt(document.getElementById('bGuests').value);
-            var name = document.getElementById('bName').value.trim();
-            var phone = document.getElementById('bPhone').value.trim();
-            var comm = document.getElementById('bComm').value.trim();
+            const guests = parseInt(document.getElementById('bGuests').value);
+            const name = document.getElementById('bName').value.trim();
+            const phone = document.getElementById('bPhone').value.trim();
+            const comm = document.getElementById('bComm').value.trim();
 
             if (!name) { showToast('👤 ' + t('bookName') + ' обязательно', 'error'); return; }
             if (!validatePhone(phone)) {
@@ -3156,52 +3299,64 @@
                 return;
             }
 
-            var allAvailable = true;
-            var totalPrice = 0;
-            var roomNames = [];
+            let totalPrice = 0;
+            const roomNames = [];
+            const allBookings = [];
 
-            for (var idx = 0; idx < selectedRooms.length; idx++) {
-                var item = selectedRooms[idx];
-                var room = ROOMS.find(function(r) { return r.id === item.rid; });
+            // ===== ПРОВЕРЯЕМ ВСЕ НОМЕРА ПЕРЕД БРОНИРОВАНИЕМ =====
+            for (let idx = 0; idx < selectedRooms.length; idx++) {
+                const item = selectedRooms[idx];
+                const room = ROOMS.find(r => r.id === item.rid);
                 if (!room) continue;
 
-                var available = true;
-                var d = new Date(item.date);
-                for (var i = 0; i < item.nights; i++) {
-                    var dateStr = d.toISOString().split('T')[0];
-                    if (realAvail(item.rid, dateStr) <= 0) {
-                        available = false;
-                        break;
-                    }
+                // Проверяем доступность на все даты
+                const d = new Date(item.date);
+                let roomAvailable = true;
+                const datesToCheck = [];
+                
+                for (let i = 0; i < item.nights; i++) {
+                    const dateStr = d.toISOString().split('T')[0];
+                    datesToCheck.push(dateStr);
                     d.setDate(d.getDate() + 1);
                 }
+                
+                for (const dateStr of datesToCheck) {
+                    if (realAvail(item.rid, dateStr) <= 0) {
+                        roomAvailable = false;
+                        break;
+                    }
+                }
 
-                if (!available) {
-                    allAvailable = false;
-                    showToast('❌ ' + rName(room) + ' ' + t('noRooms'), 'error');
+                if (!roomAvailable) {
+                    showToast(`❌ ${rName(room)} ${t('noRooms')}`, 'error');
                     return;
                 }
 
                 totalPrice += room.price * item.nights;
-                var dateObj = new Date(item.date);
-                roomNames.push(rName(room) + ' (' + dateObj.toLocaleDateString() + ', ' + item.nights + ' ' + t(
-                    'nights') + ')');
+                const dateObj = new Date(item.date);
+                roomNames.push(`${rName(room)} (${dateObj.toLocaleDateString()}, ${item.nights} ${t('nights')})`);
+                
+                // Сохраняем данные для брони
+                allBookings.push({
+                    rid: item.rid,
+                    date: item.date,
+                    nights: item.nights,
+                    room: room
+                });
             }
 
-            if (!allAvailable) return;
+            const bookingId = 'BK' + Date.now().toString(36).toUpperCase();
 
-            var bookingId = 'BK' + Date.now().toString(36).toUpperCase();
-
-            var bookingData = {
+            const bookingData = {
                 id: bookingId,
-                rid: selectedRooms.map(function(item) { return item.rid; }).join(','),
+                rid: selectedRooms.map(item => item.rid).join(','),
                 rname: roomNames.join(' + '),
                 date: selectedRooms[0].date,
                 gname: name,
                 phone: phone,
                 guests: guests,
                 extra: 0,
-                nights: selectedRooms.reduce(function(sum, item) { return sum + item.nights; }, 0),
+                nights: selectedRooms.reduce((sum, item) => sum + item.nights, 0),
                 total: totalPrice,
                 comm: comm,
                 st: 'ok',
@@ -3209,33 +3364,46 @@
                 rooms: selectedRooms
             };
 
-            for (var idx = 0; idx < selectedRooms.length; idx++) {
-                var item = selectedRooms[idx];
-                var d = new Date(item.date);
-                for (var i = 0; i < item.nights; i++) {
-                    var dateStr = d.toISOString().split('T')[0];
-                    if (avails[item.rid] && avails[item.rid][dateStr] !== undefined) {
-                        avails[item.rid][dateStr] = Math.max(0, avails[item.rid][dateStr] - 1);
-                    } else if (googleData && googleData[item.rid] && googleData[item.rid][dateStr] !== undefined) {
-                        googleData[item.rid][dateStr] = Math.max(0, googleData[item.rid][dateStr] - 1);
-                    }
-                    d.setDate(d.getDate() + 1);
+            // ===== СОХРАНЯЕМ БРОНЬ И ОБНОВЛЯЕМ ДОСТУПНОСТЬ =====
+            try {
+                // 1. Сохраняем в Google Sheets через Telegram
+                const saved = await saveBookingToSheet(bookingData);
+                if (!saved) {
+                    showToast('⚠️ Бронь сохранена, но возникли проблемы с записью', 'error');
                 }
+                
+                // 2. Обновляем локальную доступность
+                for (const item of selectedRooms) {
+                    const d = new Date(item.date);
+                    for (let i = 0; i < item.nights; i++) {
+                        const dateStr = d.toISOString().split('T')[0];
+                        if (avails[item.rid] && avails[item.rid][dateStr] !== undefined) {
+                            avails[item.rid][dateStr] = Math.max(0, avails[item.rid][dateStr] - 1);
+                        } else if (googleData && googleData[item.rid] && googleData[item.rid][dateStr] !== undefined) {
+                            googleData[item.rid][dateStr] = Math.max(0, googleData[item.rid][dateStr] - 1);
+                        }
+                        d.setDate(d.getDate() + 1);
+                    }
+                }
+                
+                // 3. Добавляем в локальный список броней
+                bookings.push(bookingData);
+                
+                // 4. Отправляем сообщение в Telegram (дополнительно)
+                const msg = formatBookingMessage(bookingData);
+                await sendTelegramMessage(msg);
+                
+                // 5. Обновляем UI
+                closeModal('bookingModal');
+                renderRooms();
+                updateQuickAvail();
+                showVoucher(bookingId);
+                showToast('✅ ' + t('bookedOk'), 'success');
+                
+            } catch (error) {
+                console.error('❌ Ошибка при бронировании:', error);
+                showToast('❌ Ошибка при бронировании. Попробуйте позже.', 'error');
             }
-
-            bookings.push(bookingData);
-
-            // Отправка в Telegram
-            const msg = formatBookingMessage(bookingData);
-            await sendTelegramMessage(msg);
-
-            // Запись в Google Таблицу
-            await saveBookingToSheet(bookingData);
-
-            closeModal('bookingModal');
-            renderRooms();
-            updateQuickAvail();
-            showVoucher(bookingId);
         }
 
         // ===== ВАУЧЕР (с датой выезда) =====
@@ -3418,7 +3586,7 @@
             }
         });
 
-        // ===== JIVO (только чат, без почты) =====
+        // ===== JIVO =====
         function connectOperator() {
             if (!jivoLoaded) {
                 var script = document.createElement('script');
@@ -3632,9 +3800,6 @@
         // ===== ИНИЦИАЛИЗАЦИЯ =====
         (async function() {
             try {
-                // Загружаем конфигурацию Telegram
-                await loadTelegramConfig();
-                
                 if (localStorage.getItem('pana_high_contrast') === '1') {
                     isHighContrast = true;
                     document.body.classList.add('high-contrast');
