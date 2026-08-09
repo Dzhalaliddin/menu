@@ -38,7 +38,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
-        /* Стили остаются без изменений как в оригинале */
+        /* ===== ВСЕ СТИЛИ ИЗ ОРИГИНАЛА (сохранены без изменений) ===== */
         :root {
             --gold: #f5c542;
             --gold-light: #ffe28a;
@@ -1844,7 +1844,14 @@
     <script src="//code.jivo.ru/widget/sfanjIPwr0" async></script>
 
     <script>
-        // ============ НАСТРОЙКИ ============
+        // ============================================================
+        // ===== PANA KOLSAY - ПОЛНЫЙ HTML СКРИПТ (С ИНТЕГРАЦИЕЙ GAS) =====
+        // ============================================================
+
+        // ---------- КОНФИГУРАЦИЯ ----------
+        // ВАЖНО: Замените на URL вашего веб-приложения
+        const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwV83QHTS0rXTPP-RJXUYbybFH2_GnQLXFEJcG0CiRtqWfANGsl0UlTbigFOSkYlmWnJA/exec';
+        
         const API_KEY = 'AIzaSyBYks7NJgliBsZzOMjfm2UOTznOZSAKp8U';
         const SHEET_ID = '1QsZqEHLWD0JEb7LV3Pbqr1Ux7nSMExYv9GXDrpYR3B4';
         const SHEET_NAME_AVAIL = 'Доступность';
@@ -1852,7 +1859,7 @@
         const TELEGRAM_BOT_TOKEN = '1156354193:AAE3gQefzxsmuWSfIIzTOCW1-j6x1YoTNxs';
         const TELEGRAM_CHAT_ID = '-5423943839';
 
-        // ============ НОМЕРА ============
+        // ---------- НОМЕРА ----------
         const ROOMS = [{
             id: 'a01-stone',
             nameRu: 'Каменный домик A01',
@@ -2161,7 +2168,7 @@
             link: '#'
         }];
 
-        // ============ ПЕРЕВОДЫ ============
+        // ---------- ПЕРЕВОДЫ ----------
         const L = {
             ru: {
                 langName: 'RU',
@@ -2567,7 +2574,7 @@
             }
         };
 
-        // ============ ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ============
+        // ---------- ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ----------
         let curLang = 'ru';
         let avails = {};
         let bookings = [];
@@ -2586,7 +2593,7 @@
             isSwiping = false;
         let autoUpdateInterval = null;
 
-        // ============ ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ============
+        // ---------- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ----------
         function t(key) { return L[curLang][key] || key; }
 
         function rName(room) { return room['name' + (curLang === 'ru' ? 'Ru' : curLang === 'en' ? 'En' : 'Kz')]; }
@@ -2622,7 +2629,33 @@
             showToast(isHighContrast ? '🔆 Включена контрастная версия' : '🌙 Обычная версия', 'info');
         }
 
-        // ===== TELEGRAM =====
+        // ---------- ОТПРАВКА В GOOGLE SHEETS ЧЕРЕЗ WEB APP ----------
+        async function sendBookingToGoogleSheets(bookingData) {
+            try {
+                console.log('📤 Отправка в Google Sheets:', bookingData);
+                
+                const response = await fetch(WEBAPP_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Важно для обхода CORS
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(bookingData)
+                });
+
+                // При mode: 'no-cors' мы не можем прочитать ответ,
+                // но это нормально - данные все равно отправятся
+                console.log('✅ Данные отправлены в Google Sheets');
+                return true;
+                
+            } catch (error) {
+                console.error('❌ Ошибка отправки в Google Sheets:', error);
+                showToast('❌ Ошибка при отправке бронирования. Попробуйте позже.', 'error');
+                return false;
+            }
+        }
+
+        // ---------- ТЕЛЕГРАМ ----------
         async function sendTelegramMessage(text) {
             try {
                 const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
@@ -2678,7 +2711,7 @@
             return msg;
         }
 
-        // ===== ЗАГРУЗКА ИЗ GOOGLE ТАБЛИЦЫ =====
+        // ---------- ЗАГРУЗКА ИЗ GOOGLE ТАБЛИЦЫ ----------
         async function loadFromGoogleSheet() {
             try {
                 console.log('🔄 Загрузка данных из Google Таблицы...');
@@ -2748,52 +2781,7 @@
             }
         }
 
-        // ===== ЗАПИСЬ БРОНИ В GOOGLE ТАБЛИЦУ =====
-        async function saveBookingToSheet(bookingData) {
-            try {
-                // Формируем сообщение для Telegram с данными брони
-                const msg = formatBookingMessage(bookingData);
-                
-                // Отправляем в Telegram (бот может пересылать в Google Sheets через webhook)
-                await sendTelegramMessage(msg);
-                
-                // Дополнительно пробуем прямой запрос в Google Sheets (может не работать)
-                try {
-                    const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${SHEET_NAME_BOOKINGS}:append?valueInputOption=USER_ENTERED&key=${API_KEY}`;
-                    const values = [[
-                        bookingData.id,
-                        bookingData.rid,
-                        bookingData.date,
-                        bookingData.nights,
-                        bookingData.gname,
-                        bookingData.phone,
-                        bookingData.total,
-                        'Активно',
-                        new Date().toISOString()
-                    ]];
-                    
-                    const response = await fetch(url, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ values: values })
-                    });
-                    
-                    if (response.ok) {
-                        console.log('✅ Бронь записана в Google Таблицу');
-                        return true;
-                    }
-                } catch (e) {
-                    console.warn('⚠️ Прямая запись в Google Sheets не удалась, но данные отправлены в Telegram');
-                }
-                
-                return true; // Считаем успешным, т.к. данные ушли в Telegram
-            } catch (error) {
-                console.error('❌ Ошибка записи брони:', error);
-                return false;
-            }
-        }
-
-        // ===== ФУНКЦИИ ДОСТУПНОСТИ =====
+        // ---------- ФУНКЦИИ ДОСТУПНОСТИ ----------
         function realAvail(rid, date) {
             if (googleData && googleData[rid] && googleData[rid][date] !== undefined) {
                 return Math.max(0, googleData[rid][date]);
@@ -2825,7 +2813,7 @@
             return checkDate < today;
         }
 
-        // ===== ОБНОВЛЕНИЕ ДОСТУПНОСТИ В КАРТОЧКАХ =====
+        // ---------- ОБНОВЛЕНИЕ ДОСТУПНОСТИ В КАРТОЧКАХ ----------
         function updateRoomAvailability() {
             var date = document.getElementById('quickCheckIn').value;
             if (!date) return;
@@ -2864,7 +2852,7 @@
             });
         }
 
-        // ===== НОМЕРА =====
+        // ---------- НОМЕРА ----------
         function renderRooms() {
             var grid = document.getElementById('roomsGrid');
             var today = new Date().toISOString().split('T')[0];
@@ -2921,7 +2909,7 @@
             }).join('');
         }
 
-        // ===== БЫСТРАЯ ПРОВЕРКА =====
+        // ---------- БЫСТРАЯ ПРОВЕРКА ----------
         function updateQuickAvail() {
             var date = document.getElementById('quickCheckIn').value;
             var guests = parseInt(document.getElementById('quickGuests').value) || 2;
@@ -2994,7 +2982,7 @@
             updateRoomAvailability();
         }
 
-        // ===== МОДАЛКА БРОНИРОВАНИЯ =====
+        // ---------- МОДАЛКА БРОНИРОВАНИЯ ----------
         function openBookingModal(rid) {
             rid = rid || null;
             var today = new Date().toISOString().split('T')[0];
@@ -3060,7 +3048,7 @@
             updateBookingForm();
         }
 
-        // ===== ИСПРАВЛЕННАЯ ФУНКЦИЯ ДОБАВЛЕНИЯ НОМЕРА С ПРОВЕРКОЙ ЛИМИТОВ =====
+        // ---------- ДОБАВЛЕНИЕ НОМЕРА С ПРОВЕРКОЙ ЛИМИТОВ ----------
         function addRoomToGroup() {
             const select = document.getElementById('addRoomSelect');
             const dateInput = document.getElementById('addRoomDate');
@@ -3095,7 +3083,7 @@
             
             const maxTotal = room.total;
             
-            // ===== КРИТИЧЕСКАЯ ПРОВЕРКА: сколько номеров уже добавлено =====
+            // Сколько номеров уже добавлено
             let alreadyAdded = 0;
             for (let i = 0; i < selectedRooms.length; i++) {
                 if (selectedRooms[i].rid === rid) {
@@ -3103,10 +3091,10 @@
                 }
             }
             
-            // Проверяем доступность на выбранную дату (первый день)
+            // Проверяем доступность на выбранную дату
             const available = realAvail(rid, selectedDate);
             
-            // ===== ПРОВЕРКА ЛИМИТА =====
+            // Проверка лимита
             if (alreadyAdded >= maxTotal) {
                 showToast(`⚠️ Максимум ${maxTotal} номеров "${rName(room)}" (уже добавлено: ${alreadyAdded})`, 'error');
                 return;
@@ -3117,7 +3105,7 @@
                 return;
             }
             
-            // Проверка доступности на все ночи с учетом уже добавленных номеров
+            // Проверка доступности на все ночи
             let allAvailable = true;
             const d = new Date(selectedDate);
             const datesToCheck = [];
@@ -3128,9 +3116,7 @@
                 d.setDate(d.getDate() + 1);
             }
             
-            // Проверяем каждую дату
             for (const dateStr of datesToCheck) {
-                // Считаем сколько номеров этого типа уже забронировано на эту дату
                 let alreadyBooked = 0;
                 for (const item of selectedRooms) {
                     if (item.rid === rid) {
@@ -3144,7 +3130,6 @@
                     }
                 }
                 
-                // Проверяем реальную доступность
                 const currentAvail = realAvail(rid, dateStr);
                 if (currentAvail <= alreadyBooked) {
                     allAvailable = false;
@@ -3157,7 +3142,7 @@
                 return;
             }
             
-            // ===== ДОБАВЛЯЕМ НОМЕР =====
+            // Добавляем номер
             selectedRooms.push({
                 rid: rid,
                 date: selectedDate,
@@ -3167,8 +3152,6 @@
             updateSelectedRoomsList();
             updateBookingForm();
             
-            // Показываем сообщение об успехе
-            const remaining = maxTotal - alreadyAdded - 1;
             showToast(`✅ ${rName(room)} добавлен (${alreadyAdded + 1}/${maxTotal})`, 'success');
             
             // Обновляем дату для следующего добавления
@@ -3282,7 +3265,7 @@
             return digits.length >= 10;
         }
 
-        // ===== ИСПРАВЛЕННАЯ ФУНКЦИЯ ПОДТВЕРЖДЕНИЯ БРОНИРОВАНИЯ =====
+        // ---------- ПОДТВЕРЖДЕНИЕ БРОНИРОВАНИЯ ----------
         async function submitGroupBooking() {
             const guests = parseInt(document.getElementById('bGuests').value);
             const name = document.getElementById('bName').value.trim();
@@ -3301,9 +3284,8 @@
 
             let totalPrice = 0;
             const roomNames = [];
-            const allBookings = [];
 
-            // ===== ПРОВЕРЯЕМ ВСЕ НОМЕРА ПЕРЕД БРОНИРОВАНИЕМ =====
+            // Проверяем все номера перед бронированием
             for (let idx = 0; idx < selectedRooms.length; idx++) {
                 const item = selectedRooms[idx];
                 const room = ROOMS.find(r => r.id === item.rid);
@@ -3312,19 +3294,14 @@
                 // Проверяем доступность на все даты
                 const d = new Date(item.date);
                 let roomAvailable = true;
-                const datesToCheck = [];
                 
                 for (let i = 0; i < item.nights; i++) {
                     const dateStr = d.toISOString().split('T')[0];
-                    datesToCheck.push(dateStr);
-                    d.setDate(d.getDate() + 1);
-                }
-                
-                for (const dateStr of datesToCheck) {
                     if (realAvail(item.rid, dateStr) <= 0) {
                         roomAvailable = false;
                         break;
                     }
+                    d.setDate(d.getDate() + 1);
                 }
 
                 if (!roomAvailable) {
@@ -3335,21 +3312,13 @@
                 totalPrice += room.price * item.nights;
                 const dateObj = new Date(item.date);
                 roomNames.push(`${rName(room)} (${dateObj.toLocaleDateString()}, ${item.nights} ${t('nights')})`);
-                
-                // Сохраняем данные для брони
-                allBookings.push({
-                    rid: item.rid,
-                    date: item.date,
-                    nights: item.nights,
-                    room: room
-                });
             }
 
             const bookingId = 'BK' + Date.now().toString(36).toUpperCase();
 
             const bookingData = {
                 id: bookingId,
-                rid: selectedRooms.map(item => item.rid).join(','),
+                rid: selectedRooms.map(item => item.rid).join(', '),
                 rname: roomNames.join(' + '),
                 date: selectedRooms[0].date,
                 gname: name,
@@ -3364,12 +3333,12 @@
                 rooms: selectedRooms
             };
 
-            // ===== СОХРАНЯЕМ БРОНЬ И ОБНОВЛЯЕМ ДОСТУПНОСТЬ =====
             try {
-                // 1. Сохраняем в Google Sheets через Telegram
-                const saved = await saveBookingToSheet(bookingData);
+                // 1. Отправляем в Google Sheets через Web App
+                const saved = await sendBookingToGoogleSheets(bookingData);
+                
                 if (!saved) {
-                    showToast('⚠️ Бронь сохранена, но возникли проблемы с записью', 'error');
+                    showToast('⚠️ Бронь сохранена локально, но возникли проблемы с записью', 'error');
                 }
                 
                 // 2. Обновляем локальную доступность
@@ -3389,7 +3358,7 @@
                 // 3. Добавляем в локальный список броней
                 bookings.push(bookingData);
                 
-                // 4. Отправляем сообщение в Telegram (дополнительно)
+                // 4. Отправляем в Telegram
                 const msg = formatBookingMessage(bookingData);
                 await sendTelegramMessage(msg);
                 
@@ -3406,12 +3375,11 @@
             }
         }
 
-        // ===== ВАУЧЕР (с датой выезда) =====
+        // ---------- ВАУЧЕР ----------
         function showVoucher(bookingId) {
             var b = bookings.find(function(x) { return x.id === bookingId; });
             if (!b) return;
             
-            // Вычисляем дату выезда
             var checkIn = new Date(b.date);
             var checkOut = new Date(checkIn);
             checkOut.setDate(checkOut.getDate() + b.nights);
@@ -3502,7 +3470,7 @@
             }
         }
 
-        // ===== ФОТО =====
+        // ---------- ФОТО ----------
         function openPhotoModal(rid, idx) {
             var r = ROOMS.find(function(room) { return room.id === rid; });
             if (!r) return;
@@ -3527,7 +3495,7 @@
             document.getElementById('photoCounter').textContent = (photoIdx + 1) + '/' + photoSet.length;
         }
 
-        // ===== ОБРАБОТЧИКИ =====
+        // ---------- ОБРАБОТЧИКИ ----------
         document.addEventListener('touchstart', function(e) {
             if (isPhotoModalOpen) {
                 var touch = e.changedTouches[0];
@@ -3576,7 +3544,7 @@
             }
         });
 
-        // ===== ФИЛЬТРЫ =====
+        // ---------- ФИЛЬТРЫ ----------
         document.getElementById('filterBar').addEventListener('click', function(e) {
             if (e.target.classList.contains('filter-btn')) {
                 this.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
@@ -3586,7 +3554,7 @@
             }
         });
 
-        // ===== JIVO =====
+        // ---------- JIVO ----------
         function connectOperator() {
             if (!jivoLoaded) {
                 var script = document.createElement('script');
@@ -3614,7 +3582,7 @@
             showToast('👩‍💼 ' + t('operator'), 'info');
         }
 
-        // ===== ЯЗЫКИ =====
+        // ---------- ЯЗЫКИ ----------
         function switchLanguage(lang) {
             curLang = lang;
             document.querySelectorAll('.lang-btn').forEach(function(b) { b.classList.remove('active'); });
@@ -3721,7 +3689,7 @@
             }
         });
 
-        // ===== ПОГОДА =====
+        // ---------- ПОГОДА ----------
         async function fetchWeather() {
             try {
                 var r = await fetch(
@@ -3767,7 +3735,7 @@
                 '</span> · ' + t('weatherWind') + ' ' + wind + ' ' + t('weatherSpeed') + ' · ' + dateStr;
         }
 
-        // ===== ОТЗЫВЫ =====
+        // ---------- ОТЗЫВЫ ----------
         function renderReviews() {
             var container = document.getElementById('reviewsScroll');
             var reviews = t('reviews');
@@ -3782,7 +3750,7 @@
             container.innerHTML = html;
         }
 
-        // ===== АВТООБНОВЛЕНИЕ =====
+        // ---------- АВТООБНОВЛЕНИЕ ----------
         async function autoUpdateData() {
             console.log('🔄 Автообновление данных (60 сек)...');
             const newData = await loadFromGoogleSheet();
@@ -3797,7 +3765,7 @@
             }
         }
 
-        // ===== ИНИЦИАЛИЗАЦИЯ =====
+        // ---------- ИНИЦИАЛИЗАЦИЯ ----------
         (async function() {
             try {
                 if (localStorage.getItem('pana_high_contrast') === '1') {
