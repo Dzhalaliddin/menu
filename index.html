@@ -1,251 +1,3841 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Меню ресторана</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      background: #f2f2f2;
-      padding: 20px;
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="description" content="PANA KOLSAY - отель на берегу озера Кольсай. Бронирование номеров с видом на горы и озеро." />
+    <meta name="keywords" content="Кольсай, отель, озера Кольсай, Алматы, бронирование, отдых, горы, Казахстан, PANA KOLSAY" />
+    <meta property="og:title" content="PANA KOLSAY - Отель на озере Кольсай" />
+    <meta property="og:description" content="Забронируйте номер с видом на озеро Кольсай. Лучшие цены 2026." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200" />
+    <meta name="theme-color" content="#1a2a27" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏔%3C/text%3E%3C/svg%3E">
+    <title>PANA KOLSAY | Отель на озере Кольсай</title>
+    
+    <!-- Schema.org микроразметка для SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Hotel",
+      "name": "PANA KOLSAY",
+      "description": "Отель на берегу озера Кольсай. Бронирование номеров с видом на горы и озеро.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Кольсай",
+        "addressCountry": "KZ"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 42.995647,
+        "longitude": 78.326559
+      },
+      "telephone": "+77008368964",
+      "priceRange": "от 54 900 ₸",
+      "image": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200"
     }
-    h1, h2 {
-      text-align: center;
-    }
-    .menu, .cart {
-      max-width: 700px;
-      margin: 20px auto;
-      background: white;
-      border-radius: 10px;
-      padding: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
-    .category {
-      cursor: pointer;
-      background: #4caf50;
-      color: white;
-      padding: 10px;
-      border-radius: 5px;
-      margin-bottom: 10px;
-    }
-    .subcategory {
-      display: none;
-      margin-top: 10px;
-    }
-    .item {
-      display: flex;
-      justify-content: space-between;
-      margin: 8px 0;
-    }
-    button {
-      background: #4caf50;
-      border: none;
-      color: white;
-      padding: 6px 10px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #45a049;
-    }
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      align-items: center;
-    }
-    .cart-item button {
-      background: #f44336;
-      margin-left: 10px;
-    }
-    .cart-item button:hover {
-      background: #d32f2f;
-    }
-    .summary {
-      margin-top: 20px;
-      font-weight: bold;
-      text-align: right;
-    }
-    .print-button, .clear-button {
-      margin-top: 20px;
-      display: inline-block;
-      background: #2196f3;
-      padding: 10px 15px;
-      border-radius: 5px;
-      color: white;
-      font-size: 16px;
-      border: none;
-      cursor: pointer;
-    }
-    .print-button:hover {
-      background: #1976d2;
-    }
-    .clear-button {
-      background: #f44336;
-      margin-left: 10px;
-    }
-    .clear-button:hover {
-      background: #d32f2f;
-    }
-    .time-input {
-      margin: 5px 0 15px 0;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-  </style>
+    </script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root {
+            --gold: #f5c542;
+            --gold-light: #ffe28a;
+            --gold-dark: #c49a1d;
+            --dark: #1a2a27;
+            --dark-light: #2a3a37;
+            --glass: rgba(26, 42, 39, 0.35);
+            --glass-hover: rgba(26, 42, 39, 0.5);
+            --glass-card: rgba(26, 42, 39, 0.4);
+            --glass-card-hover: rgba(26, 42, 39, 0.6);
+            --border-glass: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.85);
+            --text-muted: rgba(255, 255, 255, 0.55);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-lg: 24px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --header-height: 60px;
+        }
+
+        body.high-contrast {
+            --dark: #000000;
+            --dark-light: #0a0a0a;
+            --glass: rgba(0, 0, 0, 0.85);
+            --glass-card: rgba(0, 0, 0, 0.9);
+            --glass-card-hover: rgba(0, 0, 0, 0.95);
+            --text-primary: #ffffff;
+            --text-secondary: #ffffff;
+            --text-muted: #dddddd;
+            --border-glass: rgba(255, 255, 255, 0.3);
+        }
+        body.high-contrast .bg-fixed::after {
+            background: rgba(0, 0, 0, 0.7);
+        }
+        body.high-contrast .content-block {
+            background: rgba(0, 0, 0, 0.8);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        body.high-contrast .room-card {
+            background: rgba(0, 0, 0, 0.85);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        body.high-contrast .fact-item {
+            background: rgba(0, 0, 0, 0.7);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        body.high-contrast .filter-btn {
+            background: rgba(0, 0, 0, 0.7);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+        body.high-contrast .filter-btn.active {
+            background: var(--gold);
+            color: #000000;
+        }
+        body.high-contrast .form-group input,
+        body.high-contrast .form-group select {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+        body.high-contrast .modal-content {
+            background: #000000;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        body.high-contrast .faq-item .faq-question {
+            border-bottom-color: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--text-primary);
+            min-height: 100vh;
+            background: var(--dark);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.3s, color 0.3s;
+            overflow-x: hidden;
+        }
+
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.5s;
+        }
+        #loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .loader-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--gold);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .loader-text {
+            color: var(--gold);
+            margin-top: 16px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        .bg-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 0;
+            background: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1920') center/cover no-repeat;
+            background-size: cover;
+            background-position: center;
+        }
+        @media (min-width: 1024px) {
+            .bg-fixed {
+                background-attachment: fixed;
+            }
+        }
+        .bg-fixed::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg,
+                    rgba(26, 42, 39, 0.3) 0%,
+                    rgba(26, 42, 39, 0.4) 50%,
+                    rgba(26, 42, 39, 0.55) 100%);
+            pointer-events: none;
+            transition: background 0.3s;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .content-block {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            padding: 20px 16px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-glass);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .header-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            margin: 0 -16px;
+            padding: 0 16px;
+            background: rgba(26, 42, 39, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-glass);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            transition: background 0.3s;
+        }
+        body.high-contrast .header-sticky {
+            background: rgba(0, 0, 0, 0.95);
+        }
+        .header-sticky .content-block {
+            background: transparent !important;
+            backdrop-filter: none !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 8px 0 !important;
+            margin-bottom: 0 !important;
+            border-radius: 0 !important;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .logo-title {
+            font-size: 1.4rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+        .logo-title span {
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 3px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 40px;
+            padding: 3px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 4px 10px;
+            border-radius: 30px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+        }
+        .lang-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .lang-btn.active {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .btn-accessibility {
+            padding: 4px 10px;
+            border-radius: 30px;
+            border: 1px solid var(--border-glass);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.6rem;
+            font-weight: 500;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .btn-accessibility:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+        .btn-accessibility.active-high-contrast {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+        }
+
+        .quick-facts {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin: 6px 0 4px 0;
+        }
+        .fact-item {
+            text-align: center;
+            padding: 4px 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 8px;
+            border: 1px solid var(--border-glass);
+            min-width: 60px;
+            backdrop-filter: blur(5px);
+            transition: background 0.3s, border-color 0.3s;
+            flex: 1;
+            max-width: 100px;
+        }
+        .fact-item i {
+            font-size: 0.8rem;
+            color: var(--gold);
+            margin-bottom: 2px;
+            display: block;
+        }
+        .fact-value {
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: #fff;
+        }
+        .fact-label {
+            font-size: 0.5rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .weather-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid var(--border-glass);
+            margin: 4px 0 6px 0;
+            flex-wrap: wrap;
+            font-size: 0.7rem;
+        }
+        .weather-header i {
+            color: var(--gold);
+            font-size: 1rem;
+        }
+
+        .contact-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: 6px 0 0 0;
+        }
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.65rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+            flex: 1;
+            justify-content: center;
+            min-width: 60px;
+        }
+        .contact-btn i {
+            font-size: 0.8rem;
+        }
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.25);
+        }
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.45);
+        }
+        .btn-instagram {
+            background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(225, 48, 108, 0.25);
+        }
+        .btn-instagram:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(225, 48, 108, 0.45);
+        }
+        .btn-phone {
+            background: #1a73e8;
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(26, 115, 232, 0.25);
+        }
+        .btn-phone:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(26, 115, 232, 0.45);
+        }
+        .btn-book {
+            background: var(--gold);
+            color: var(--dark);
+            font-weight: 700;
+            box-shadow: 0 4px 20px rgba(245, 197, 66, 0.3);
+            animation: pulse 2.5s infinite;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                box-shadow: 0 4px 15px rgba(245, 197, 66, 0.3);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 8px 30px rgba(245, 197, 66, 0.6);
+                transform: scale(1.03);
+            }
+        }
+        .btn-book:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(245, 197, 66, 0.5);
+            animation: none;
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        .filter-btn {
+            padding: 8px 18px;
+            border-radius: 30px;
+            border: 1px solid var(--border-glass);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+        .filter-btn.active {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+            font-weight: 700;
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .room-card {
+            background: var(--glass-card);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .room-card:hover {
+            transform: translateY(-4px);
+            background: var(--glass-card-hover);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        }
+        .room-card.hidden {
+            display: none;
+        }
+
+        .room-photos {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--dark);
+            flex-shrink: 0;
+        }
+        .room-photos img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            display: block;
+        }
+        .room-card:hover .room-photos img {
+            transform: scale(1.05);
+        }
+        .photo-count {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            backdrop-filter: blur(5px);
+            pointer-events: none;
+        }
+
+        .room-info {
+            padding: 14px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .room-name {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #fff;
+        }
+        .room-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin: 4px 0;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+        }
+        .room-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+        .room-availability {
+            font-size: 0.75rem;
+            margin-bottom: 6px;
+            padding: 4px 10px;
+            border-radius: 10px;
+            display: inline-block;
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+        }
+        .room-availability.free {
+            color: #2ed573;
+        }
+        .room-availability.busy {
+            color: #ff4757;
+        }
+        .room-availability.past {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .room-features {
+            list-style: none;
+            margin: 4px 0;
+            padding: 0;
+            font-size: 0.75rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            flex: 1;
+        }
+        .room-features li {
+            padding: 2px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: baseline;
+        }
+        .room-features li:last-child {
+            border-bottom: none;
+        }
+        .room-features li::before {
+            content: "•";
+            color: var(--gold);
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        .room-link {
+            display: inline-block;
+            margin-top: 4px;
+            color: var(--gold);
+            font-weight: 500;
+            font-size: 0.75rem;
+            text-decoration: none;
+            border-bottom: 2px solid rgba(245, 197, 66, 0.15);
+            transition: var(--transition);
+            align-self: flex-start;
+        }
+        .room-link:hover {
+            border-bottom-color: var(--gold);
+            color: var(--gold-light);
+        }
+
+        .btn-book-room {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            background: var(--gold);
+            color: var(--dark);
+            border: none;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            text-align: center;
+        }
+        .btn-book-room:hover {
+            background: var(--gold-light);
+            transform: translateY(-1px);
+        }
+        .btn-book-room.disabled {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.3);
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .quick-check-form {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+        .quick-check-form .form-group {
+            flex: 1;
+            min-width: 100px;
+            margin-bottom: 0;
+        }
+        .quick-check-form .form-group label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .quick-check-form .form-group input,
+        .quick-check-form .form-group select {
+            padding: 6px 10px;
+            font-size: 0.8rem;
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid var(--border-glass);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            outline: none;
+            transition: var(--transition);
+        }
+        .quick-check-form .form-group input:focus,
+        .quick-check-form .form-group select:focus {
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .quick-check-form .form-group select option {
+            background: #1a2a27;
+            color: #fff;
+        }
+
+        .avail-list-full {
+            margin-top: 12px;
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+        .avail-list-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid var(--border-glass);
+            font-weight: 600;
+            font-size: 0.7rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .avail-list-item-full {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            padding: 8px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            font-size: 0.75rem;
+            align-items: center;
+            transition: background 0.2s;
+            color: var(--text-secondary);
+        }
+        .avail-list-item-full:last-child {
+            border-bottom: none;
+        }
+        .avail-list-item-full:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .avail-list-item-full .room-name-small {
+            font-weight: 500;
+            color: #fff;
+        }
+        .avail-list-item-full .room-cap-small {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+        }
+        .avail-status {
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+        .avail-status.free {
+            color: #2ed573;
+        }
+        .avail-status.busy {
+            color: #ff4757;
+        }
+        .avail-status.past {
+            color: rgba(255, 255, 255, 0.2);
+        }
+        .avail-count {
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 10000;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 16px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1a2a27;
+            border-radius: var(--radius-lg);
+            padding: 20px 16px;
+            max-width: 500px;
+            width: 100%;
+            margin: auto;
+            border: 1px solid var(--border-glass);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .modal-content.wide {
+            max-width: 650px;
+        }
+
+        .modal-content select {
+            background: #1a2a27 !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.15) !important;
+            padding: 8px 12px !important;
+            border-radius: 10px !important;
+            font-size: 0.85rem !important;
+            width: 100% !important;
+            appearance: auto !important;
+            -webkit-appearance: auto !important;
+        }
+        .modal-content select option {
+            background: #1a2a27 !important;
+            color: #ffffff !important;
+            padding: 6px 12px !important;
+        }
+        .modal-content select option:checked {
+            background: #2a3a37 !important;
+            color: #f5c542 !important;
+        }
+        .modal-content select option:hover {
+            background: #2a3a37 !important;
+            color: #f5c542 !important;
+        }
+        .modal-content select:focus {
+            border-color: var(--gold) !important;
+            outline: none !important;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 10;
+            line-height: 1;
+        }
+        .modal-close:hover {
+            color: var(--gold);
+            transform: scale(1.1);
+        }
+        .modal-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-right: 30px;
+            color: #fff;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-glass);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            font-size: 0.85rem;
+            outline: none;
+            transition: var(--transition);
+        }
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .form-group select option {
+            background: #1a2a27;
+            color: #fff;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 10px;
+            background: var(--gold);
+            color: var(--dark);
+            border: none;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            margin-top: 6px;
+        }
+        .btn-submit:hover {
+            background: var(--gold-light);
+            transform: translateY(-1px);
+        }
+        .btn-submit.loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .group-booking-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            margin-bottom: 8px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            align-items: center;
+        }
+        .group-booking-item .room-name-display {
+            color: #fff;
+        }
+        .group-booking-item .room-dates {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+        }
+        .group-booking-item .remove-btn {
+            background: rgba(255, 71, 87, 0.2);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            color: #ff4757;
+            padding: 4px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.3s;
+        }
+        .group-booking-item .remove-btn:hover {
+            background: rgba(255, 71, 87, 0.3);
+        }
+
+        .group-total {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold);
+            padding: 12px;
+            border-top: 1px solid var(--border-glass);
+            margin-top: 8px;
+        }
+
+        .btn-add-room {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px dashed var(--border-glass);
+            border-radius: 25px;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: 0.3s;
+            margin-top: 8px;
+        }
+        .btn-add-room:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .avail-list-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            margin-top: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .avail-list-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        .avail-list-item:last-child {
+            border-bottom: none;
+        }
+        .avail-free {
+            color: #2ed573;
+            font-weight: 600;
+        }
+        .avail-busy {
+            color: #ff4757;
+            font-weight: 600;
+        }
+
+        .map-container {
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 350px;
+            border: 0;
+            border-radius: 12px;
+        }
+        .map-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.75rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            color: #fff;
+            flex: 1;
+            justify-content: center;
+            min-width: 100px;
+        }
+        .map-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.3);
+        }
+        .map-btn-2gis {
+            background: #ff6b00;
+        }
+        .map-btn-yandex {
+            background: #fc3f1d;
+        }
+        .map-btn-google {
+            background: #4285f4;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border-glass);
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .rule-item {
+            margin-bottom: 10px;
+            padding-left: 8px;
+            border-left: 2px solid var(--gold);
+        }
+        .rule-item strong {
+            color: var(--gold-light);
+            display: block;
+            margin-bottom: 2px;
+            font-size: 0.85rem;
+        }
+        .rule-item p {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            line-height: 1.5;
+        }
+
+        .faq-item {
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        .faq-question {
+            font-weight: 600;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-glass);
+            font-size: 0.85rem;
+            transition: border-color 0.3s;
+        }
+        .faq-answer {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            padding: 8px 0;
+            display: none;
+            line-height: 1.5;
+        }
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        .faq-item.active .faq-question {
+            color: var(--gold);
+        }
+
+        .reviews-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 8px 0;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        .review-card {
+            min-width: 250px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-glass);
+            scroll-snap-align: start;
+            flex-shrink: 0;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .review-stars {
+            color: var(--gold);
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+        .review-text {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+        .review-author {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            z-index: 99999;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+            max-width: 90%;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        .toast-success {
+            background: var(--gold);
+            color: var(--dark);
+        }
+        .toast-error {
+            background: #ff4757;
+            color: #fff;
+        }
+        .toast-info {
+            background: #1a73e8;
+            color: #fff;
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .voucher-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--gold);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-top: 12px;
+        }
+        .voucher-box h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        .voucher-box .voucher-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        .voucher-box .voucher-row:last-child {
+            border-bottom: none;
+        }
+        .voucher-box .voucher-label {
+            color: var(--text-muted);
+        }
+        .voucher-box .voucher-value {
+            color: #fff;
+            font-weight: 500;
+        }
+        .btn-download-voucher {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 20px;
+            background: var(--gold);
+            color: var(--dark);
+            border: none;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+        .btn-download-voucher:hover {
+            background: var(--gold-light);
+            transform: translateY(-1px);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 16px;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            border-top: 1px solid var(--border-glass);
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        #photoModal {
+            padding: 10px;
+            align-items: center;
+        }
+        #photoModal .modal-close {
+            position: fixed;
+            top: 12px;
+            right: 16px;
+            font-size: 2rem;
+            z-index: 10001;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+        #photoModal .modal-close:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+        .photo-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            width: 100%;
+            justify-content: center;
+            padding: 0 4px;
+        }
+        .photo-container img {
+            max-width: 85vw;
+            max-height: 70vh;
+            border-radius: 8px;
+            object-fit: contain;
+            background: #000;
+        }
+        .photo-nav-btn {
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            padding: 10px 14px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            min-width: 40px;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .photo-nav-btn:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+        #photoCounter {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 0.8rem;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 4px 14px;
+            border-radius: 15px;
+            z-index: 10001;
+        }
+
+        @media (max-width: 768px) {
+            .filter-btn {
+                padding: 4px 10px;
+                font-size: 0.6rem;
+            }
+            .main-container {
+                padding: 10px;
+            }
+            .header-sticky {
+                margin: 0 -10px;
+                padding: 0 10px;
+            }
+            .header-sticky .content-block {
+                padding: 6px 0 !important;
+            }
+            .logo-title {
+                font-size: 1.2rem;
+            }
+            .lang-btn {
+                font-size: 0.55rem;
+                padding: 3px 8px;
+            }
+            .btn-accessibility {
+                font-size: 0.55rem;
+                padding: 3px 8px;
+            }
+            .quick-facts {
+                gap: 4px;
+            }
+            .fact-item {
+                padding: 4px 8px;
+                min-width: 50px;
+                max-width: 80px;
+            }
+            .fact-item i {
+                font-size: 0.7rem;
+            }
+            .fact-value {
+                font-size: 0.65rem;
+            }
+            .fact-label {
+                font-size: 0.45rem;
+            }
+            .weather-header {
+                font-size: 0.6rem;
+                padding: 4px 10px;
+                gap: 6px;
+            }
+            .weather-header i {
+                font-size: 0.85rem;
+            }
+            .contact-btn {
+                padding: 6px 10px;
+                font-size: 0.6rem;
+                min-width: 50px;
+            }
+            .contact-btn i {
+                font-size: 0.7rem;
+            }
+            .rooms-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .room-photos {
+                height: 180px;
+            }
+            .room-name {
+                font-size: 0.95rem;
+            }
+            .room-price {
+                font-size: 1.1rem;
+            }
+            .room-desc {
+                font-size: 0.75rem;
+            }
+            .room-features {
+                font-size: 0.7rem;
+            }
+            .btn-book-room {
+                font-size: 0.8rem;
+                padding: 10px;
+            }
+            .quick-check-form {
+                flex-direction: column;
+                gap: 6px;
+            }
+            .quick-check-form .form-group {
+                min-width: 100%;
+                width: 100%;
+            }
+            .avail-list-header,
+            .avail-list-item-full {
+                grid-template-columns: 1.5fr 0.8fr 0.8fr 0.8fr;
+                font-size: 0.65rem;
+                padding: 6px 10px;
+            }
+            .modal-content {
+                padding: 16px 12px;
+                max-width: 100%;
+                margin: 10px;
+            }
+            .modal-content.wide {
+                max-width: 100%;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .modal-title {
+                font-size: 1rem;
+            }
+            .photo-container img {
+                max-width: 90vw;
+                max-height: 60vh;
+            }
+            .photo-nav-btn {
+                font-size: 1.2rem;
+                padding: 8px 12px;
+                min-width: 36px;
+                min-height: 36px;
+            }
+            #photoModal .modal-close {
+                width: 40px;
+                height: 40px;
+                font-size: 1.6rem;
+                top: 10px;
+                right: 10px;
+            }
+            #photoCounter {
+                font-size: 0.7rem;
+                padding: 3px 12px;
+                bottom: 16px;
+            }
+            .map-container iframe {
+                height: 220px;
+            }
+            .map-buttons {
+                gap: 6px;
+            }
+            .map-btn {
+                font-size: 0.65rem;
+                padding: 6px 12px;
+                min-width: 70px;
+            }
+            .rules-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .reviews-scroll {
+                gap: 10px;
+            }
+            .review-card {
+                min-width: 200px;
+                padding: 12px;
+            }
+            .review-text {
+                font-size: 0.75rem;
+            }
+            .footer-links {
+                gap: 10px;
+            }
+            .footer-links a {
+                font-size: 0.65rem;
+            }
+            .group-booking-item {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .filter-btn {
+                padding: 3px 8px;
+                font-size: 0.55rem;
+            }
+            .main-container {
+                padding: 6px;
+            }
+            .content-block {
+                padding: 12px 10px;
+                border-radius: 12px;
+                margin-bottom: 10px;
+            }
+            .header-sticky {
+                margin: 0 -6px;
+                padding: 0 6px;
+            }
+            .header-sticky .content-block {
+                padding: 4px 0 !important;
+            }
+            .logo-title {
+                font-size: 1rem;
+            }
+            .fact-item {
+                padding: 3px 6px;
+                min-width: 40px;
+                max-width: 65px;
+            }
+            .fact-item i {
+                font-size: 0.6rem;
+            }
+            .fact-value {
+                font-size: 0.55rem;
+            }
+            .fact-label {
+                font-size: 0.4rem;
+            }
+            .contact-btn {
+                padding: 5px 8px;
+                font-size: 0.55rem;
+                min-width: 40px;
+            }
+            .contact-btn i {
+                font-size: 0.6rem;
+            }
+            .weather-header {
+                font-size: 0.55rem;
+                padding: 3px 8px;
+                gap: 4px;
+            }
+            .weather-header i {
+                font-size: 0.7rem;
+            }
+            .lang-btn {
+                font-size: 0.5rem;
+                padding: 2px 6px;
+            }
+            .btn-accessibility {
+                font-size: 0.5rem;
+                padding: 2px 6px;
+            }
+            .room-photos {
+                height: 150px;
+            }
+            .room-name {
+                font-size: 0.85rem;
+            }
+            .room-price {
+                font-size: 1rem;
+            }
+            .room-desc {
+                font-size: 0.7rem;
+            }
+            .room-features {
+                font-size: 0.65rem;
+            }
+            .btn-book-room {
+                font-size: 0.75rem;
+                padding: 8px;
+            }
+            .avail-list-header,
+            .avail-list-item-full {
+                grid-template-columns: 1fr 0.5fr 0.5fr 0.5fr;
+                font-size: 0.55rem;
+                padding: 4px 8px;
+            }
+            .form-group input,
+            .form-group select {
+                padding: 6px 10px;
+                font-size: 0.8rem;
+            }
+            .avail-list-item {
+                font-size: 0.65rem;
+                padding: 3px 0;
+            }
+            .modal-content {
+                padding: 12px 10px;
+            }
+            .modal-title {
+                font-size: 0.9rem;
+            }
+            .btn-submit {
+                font-size: 0.8rem;
+                padding: 8px;
+            }
+            .map-container iframe {
+                height: 180px;
+            }
+            .map-btn {
+                font-size: 0.55rem;
+                padding: 5px 10px;
+                min-width: 60px;
+            }
+            .review-card {
+                min-width: 160px;
+                padding: 10px;
+            }
+            .review-text {
+                font-size: 0.65rem;
+            }
+            .review-stars {
+                font-size: 0.7rem;
+            }
+            .footer-links a {
+                font-size: 0.6rem;
+            }
+            .footer p {
+                font-size: 0.6rem;
+            }
+            .voucher-box {
+                padding: 12px;
+            }
+            .voucher-box .voucher-row {
+                font-size: 0.7rem;
+            }
+            .btn-download-voucher {
+                font-size: 0.75rem;
+                padding: 6px 14px;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .filter-btn {
+                padding: 10px 24px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<h1>Электронное Меню</h1>
+    <!-- ===== ЗАГРУЗЧИК ===== -->
+    <div id="loader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">🏔 PANA KOLSAY</div>
+    </div>
 
-<div class="menu">
-  <div class="category" onclick="toggleCategory('salads')">🥗 Салаты</div>
-  <div id="salads" class="subcategory">
-    <div class="item"><span>Салат из свежих овощей</span><button onclick="addToCart('Салат из свежих овощей', 2990, 'Салаты')">Добавить — 2990 тг</button></div>
-    <div class="item"><span>Салат Костура</span><button onclick="addToCart('Салат Костура', 4990, 'Салаты')">Добавить — 4990 тг</button></div>
-    <div class="item"><span>Салат Сандык</span><button onclick="addToCart('Салат Сандык', 4990, 'Салаты')">Добавить — 4990 тг</button></div>
-    <div class="item"><span>Салат Хруст баклажаны</span><button onclick="addToCart('Салат Хруст баклажаны', 3990, 'Салаты')">Добавить — 3990 тг</button></div>
-    <div class="item"><span>Салат из сезонных овощей</span><button onclick="addToCart('Салат из сезонных овощей', 4990, 'Салаты')">Добавить — 4990 тг</button></div>
-  </div>
+    <div class="bg-fixed"></div>
 
-  <div class="category" onclick="toggleCategory('main')">🍽️ Основные блюда</div>
-  <div id="main" class="subcategory">
-    <div class="item"><span>Бешбармак</span><button onclick="addToCart('Бешбармак', 7990, 'Горячие блюда')">Добавить — 7990 тг</button></div>
-    <div class="item"><span>Борша ет</span><button onclick="addToCart('Борша ет', 7990, 'Горячие блюда')">Добавить — 7990 тг</button></div>
-    <div class="item"><span>Бал куырдак</span><button onclick="addToCart('Бал куырдак', 6990, 'Горячие блюда')">Добавить — 6990 тг</button></div>
-    <div class="item"><span>Ши куырдак</span><button onclick="addToCart('Ши куырдак', 6990, 'Горячие блюда')">Добавить — 6990 тг</button></div>
-    <div class="item"><span>Букпа</span><button onclick="addToCart('Букпа', 7990, 'Горячие блюда')">Добавить — 7990 тг</button></div>
-    <div class="item"><span>Кымыз Кабырга</span><button onclick="addToCart('Кымыз Кабырга', 7990, 'Горячие блюда')">Добавить — 7990 тг</button></div>
-    <div class="item"><span>Мойын Шоу</span><button onclick="addToCart('Мойын Шоу', 25990, 'Горячие блюда')">Добавить — 25990 тг</button></div>
-    <div class="item"><span>Какталган казы</span><button onclick="addToCart('Какталган казы', 7990, 'Горячие блюда')">Добавить — 7990 тг</button></div>
-    <div class="item"><span>Горная форель</span><button onclick="addToCart('Горная форель', 6590, 'Горячие блюда')">Добавить — 6590 тг</button></div>
-    <div class="item"><span>Нан салма</span><button onclick="addToCart('Нан салма', 5990, 'Горячие блюда')">Добавить — 5990 тг</button></div>
-  </div>
-</div>
+    <div class="main-container">
 
-<div class="cart">
-  <h2>🧾 Ваш заказ</h2>
-  <div id="cart-items"></div>
-  <div class="summary" id="summary"></div>
-  <button class="print-button" onclick="printReceipt()">Распечатать заказ</button>
-  <button class="clear-button" onclick="clearCart()">Очистить заказ</button>
-</div>
+        <!-- ===== ШАПКА ===== -->
+        <div class="header-sticky">
+            <div class="content-block" id="headerBlock">
+                <div class="header">
+                    <div class="logo-title">🏔️ PANA <span>KOLSAY</span></div>
+                    <div class="header-right">
+                        <div class="lang-switch" id="langSwitch">
+                            <button class="lang-btn active" data-lang="ru">RU</button>
+                            <button class="lang-btn" data-lang="en">EN</button>
+                            <button class="lang-btn" data-lang="kz">KZ</button>
+                        </div>
+                        <button class="btn-accessibility" onclick="toggleAccessibility()" id="btnA11y">♿ Версия для слабовидящих</button>
+                    </div>
+                </div>
 
-<script>
-  let cart = [];
-  const servicePercent = 0.15;
-  let categoryTimes = {};
+                <div class="quick-facts">
+                    <div class="fact-item"><i class="fas fa-water"></i><div class="fact-value">700 м</div><div class="fact-label" id="factLake">до озера</div></div>
+                    <div class="fact-item"><i class="fas fa-mountain"></i><div class="fact-value">1800 м</div><div class="fact-label" id="factHeight">высота</div></div>
+                    <div class="fact-item"><i class="fas fa-car"></i><div class="fact-value">~4 ч</div><div class="fact-label" id="factDrive">от Алматы</div></div>
+                    <div class="fact-item"><i class="fas fa-wifi"></i><div class="fact-value">Wi-Fi</div><div class="fact-label" id="factWifi">бесплатно</div></div>
+                </div>
 
-  function toggleCategory(id) {
-    const el = document.getElementById(id);
-    el.style.display = el.style.display === 'block' ? 'none' : 'block';
-  }
+                <div class="weather-header" id="weatherMini">
+                    <i class="fas fa-cloud-sun"></i>
+                    <span id="weatherMiniText">Загрузка погоды...</span>
+                </div>
 
-  function addToCart(name, price, category) {
-    cart.push({ name, price, category });
-    updateCart();
-  }
+                <div class="contact-bar">
+                    <a href="https://wa.me/77018615121" target="_blank" class="contact-btn btn-whatsapp"><i class="fab fa-whatsapp"></i> <span id="btnWaText">WhatsApp</span></a>
+                    <a href="https://instagram.com/pana_hotels" target="_blank" class="contact-btn btn-instagram"><i class="fab fa-instagram"></i> <span id="btnIgText">Instagram</span></a>
+                    <a href="tel:+77008368964" class="contact-btn btn-phone"><i class="fas fa-phone"></i> <span id="btnPhText">Позвонить</span></a>
+                    <a href="#" class="contact-btn btn-book" onclick="openBookingModal()"><i class="fas fa-calendar-check"></i> <span id="btnBookText">Забронировать</span></a>
+                </div>
+            </div>
+        </div>
 
-  function removeFromCart(index) {
-    cart.splice(index, 1);
-    updateCart();
-  }
+        <!-- ===== НОМЕРА (КАТАЛОГ) ===== -->
+        <div class="content-block" id="roomsBlock">
+            <h2 style="font-weight:300; margin-bottom:12px; font-size:1.2rem;" id="roomsTitle">🛏️ Наши номера</h2>
+            <div class="filter-bar" id="filterBar">
+                <button class="filter-btn active" data-filter="all" id="filtAll">Все</button>
+                <button class="filter-btn" data-filter="standard" id="filtStd">Стандарт</button>
+                <button class="filter-btn" data-filter="mountain" id="filtMnt">Горы</button>
+                <button class="filter-btn" data-filter="lake" id="filtLake">Озеро</button>
+                <button class="filter-btn" data-filter="triple" id="filtTrp">Трипл</button>
+                <button class="filter-btn" data-filter="deluxe" id="filtDlx">Deluxe</button>
+                <button class="filter-btn" data-filter="luxury" id="filtLux">Люкс</button>
+                <button class="filter-btn" data-filter="glamping" id="filtGlp">Глэмпинг</button>
+            </div>
+            <div class="rooms-grid" id="roomsGrid"></div>
+        </div>
 
-  function clearCart() {
-    cart = [];
-    categoryTimes = {};
-    updateCart();
-  }
+        <!-- ===== БЛОК ДОСТУПНОСТИ ===== -->
+        <div class="content-block" id="bookingFormBlock">
+            <h2 style="font-weight:300; margin-bottom:12px; font-size:1.2rem;" id="bookingFormTitle">📅 Проверить доступность</h2>
 
-  function updateCart() {
-    const cartItems = document.getElementById('cart-items');
-    const summary = document.getElementById('summary');
-    cartItems.innerHTML = "";
+            <div class="quick-check-form" id="quickCheckForm">
+                <div class="form-group">
+                    <label id="lblCheckIn">📅 Дата заезда</label>
+                    <input type="date" id="quickCheckIn" onchange="updateQuickAvail(); updateRoomAvailability();">
+                </div>
+                <div class="form-group">
+                    <label id="lblGuests">👥 Гости</label>
+                    <select id="quickGuests" onchange="updateQuickAvail()">
+                        <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label id="lblNights">🌙 Ночей</label>
+                    <select id="quickNights" onchange="updateQuickAvail()">
+                        <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option>
+                    </select>
+                </div>
+            </div>
 
-    if (cart.length === 0) {
-      cartItems.textContent = "Корзина пуста";
-      summary.textContent = "";
-      return;
-    }
+            <div id="quickAvailResult" style="margin-top:12px;"></div>
+            <button class="btn-submit" id="btnOpenBookForm" style="display:none; margin-top:10px;" onclick="openBookingModal()">📝 Забронировать подходящий номер</button>
+        </div>
 
-    let grouped = {};
-    cart.forEach((item, index) => {
-      if (!grouped[item.category]) {
-        grouped[item.category] = [];
-      }
-      grouped[item.category].push({ ...item, index });
-    });
+        <!-- ===== КАРТА ===== -->
+        <div class="content-block" id="mapBlock">
+            <h2 style="font-weight:300; margin-bottom:12px; font-size:1.2rem;" id="mapTitle">📍 Как добраться</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!4v1745860598743!6m8!1m7!1sCIHM0ogKEICAgIC_gICCdg!2m2!1d42.995647!2d78.326559!3f85.8!4f0!5f0.7820865974627469" width="100%" height="350" style="border:0; border-radius:12px;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <div class="map-buttons">
+                <a href="https://go.2gis.com/k4fIM" target="_blank" class="map-btn map-btn-2gis"><i class="fas fa-map"></i> 2GIS</a>
+                <a href="https://yandex.kz/maps/ru/-/CTvwaRo5" target="_blank" class="map-btn map-btn-yandex"><i class="fas fa-map"></i> Яндекс</a>
+                <a href="https://www.google.com/maps/@42.995647,78.326559,3a,85.8y,135.91h,51.71t/data=!3m8!1e1!3m6!1sCIHM0ogKEICAgIC_gICCdg!2e10!3e11!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAFP8RcO5B_MQCzvrrnqWdfO8aUFViM9sI_tg3_lQJey2yEd69AcRYpDmSB0A3u5BjNBjgXDCKhclEds-QdwSKqpekuZyOGtU2iQslWcp1MvgRK8_4K9SMp5947qMkU32SiMAoUz5DKna%3Dw900-h600-k-no-pi38.28553290897283-ya335.52992239260266-ro0-fo100!7i12000!8i6000?hl=ru&entry=ttu&g_ep=EgoyMDI2MDcyOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="map-btn map-btn-google"><i class="fas fa-map"></i> Google</a>
+            </div>
+        </div>
 
-    let total = 0;
+        <!-- ===== ВИДЕО ===== -->
+        <div class="content-block" id="videoBlock">
+            <h2 style="font-weight:300; margin-bottom:12px; font-size:1.2rem;" id="videoTitle">🎥 Видеообзор</h2>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/HocYEEFwN3c?start=129" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
 
-    for (const category in grouped) {
-      const categoryTitle = document.createElement('h3');
-      categoryTitle.textContent = `🕒 Подача: ${category}`;
+        <!-- ===== ПРАВИЛА И FAQ ===== -->
+        <div class="content-block" id="rulesBlock">
+            <h2 style="font-weight:300; margin-bottom:12px; font-size:1.2rem;" id="rulesTitle">📋 Важная информация</h2>
+            <div class="rules-grid">
+                <div>
+                    <h3 style="color:var(--gold); font-size:1rem; margin-bottom:10px;" id="rulesSubTitle"><i class="fas fa-file-contract"></i> Условия</h3>
+                    <div class="rule-item"><strong id="rule1Title">1. Предоплата</strong><p id="rule1Text">Для гарантии брони требуется 100% предоплата.</p></div>
+                    <div class="rule-item"><strong id="rule2Title">2. Отмена</strong><p id="rule2Text">• Менее 7 дней — 1 сутки<br>• Более 7 дней — полный возврат</p></div>
+                    <div class="rule-item"><strong id="rule3Title">3. Неявка</strong><p id="rule3Text">Удерживаются 1 сутки, остальные ночи аннулируются.</p></div>
+                    <div class="rule-item"><strong id="rule4Title">4. Изменение дат</strong><p id="rule4Text">При наличии мест и согласовании за 7+ дней.</p></div>
+                    <div class="rule-item"><strong id="rule5Title">📝 Для брони</strong><p id="rule5Text">Напишите ФИО гостя. Мы пришлём ссылку на оплату.</p></div>
+                </div>
+                <div>
+                    <h3 style="color:var(--gold); font-size:1rem; margin-bottom:10px;" id="faqTitle"><i class="fas fa-question-circle"></i> Вопросы</h3>
+                    <div class="faq-item" onclick="this.classList.toggle('active')">
+                        <div class="faq-question" id="faq1Q">🕐 Заезд и выезд? <i class="fas fa-chevron-down"></i></div>
+                        <div class="faq-answer" id="faq1A">Заезд с 15:00, выезд до 12:00.</div>
+                    </div>
+                    <div class="faq-item" onclick="this.classList.toggle('active')">
+                        <div class="faq-question" id="faq2Q">🍳 Питание? <i class="fas fa-chevron-down"></i></div>
+                        <div class="faq-answer" id="faq2A">Шведский стол в ресторане Тары в 300 м.</div>
+                    </div>
+                    <div class="faq-item" onclick="this.classList.toggle('active')">
+                        <div class="faq-question" id="faq3Q">🚗 Парковка? <i class="fas fa-chevron-down"></i></div>
+                        <div class="faq-answer" id="faq3A">Бесплатная и трансфер от парковки в течение 40 минут.</div>
+                    </div>
+                    <div class="faq-item" onclick="this.classList.toggle('active')">
+                        <div class="faq-question" id="faq4Q">👶 С детьми? <i class="fas fa-chevron-down"></i></div>
+                        <div class="faq-answer" id="faq4A">До 7 лет бесплатно. Доп. место 15 000 ₸.</div>
+                    </div>
+                    <div class="faq-item" onclick="this.classList.toggle('active')">
+                        <div class="faq-question" id="faq5Q">🐕 Питомцы? <i class="fas fa-chevron-down"></i></div>
+                        <div class="faq-answer" id="faq5A">Вход с питомцами запрещен.</div>
+                    </div>
+                    <div class="faq-item" onclick="this.classList.toggle('active')">
+                        <div class="faq-question" id="faq6Q">💳 Оплата? <i class="fas fa-chevron-down"></i></div>
+                        <div class="faq-answer" id="faq6A">По ссылке удаленный счет на карту через Kaspi. 100% предоплата.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-      const timeInput = document.createElement('div');
-      timeInput.className = "time-input";
-      timeInput.innerHTML = `
-        <label>Время подачи:</label>
-        <input type="time" value="${categoryTimes[category] || ''}" onchange="categoryTimes['${category}'] = this.value" />
-      `;
+        <!-- ===== ОТЗЫВЫ ===== -->
+        <div class="content-block" id="reviewsBlock">
+            <h2 style="font-weight:300; margin-bottom:12px; font-size:1.2rem;" id="reviewsTitle">💬 Отзывы гостей</h2>
+            <div class="reviews-scroll" id="reviewsScroll"></div>
+        </div>
 
-      cartItems.appendChild(categoryTitle);
-      cartItems.appendChild(timeInput);
+        <!-- ===== ФУТЕР ===== -->
+        <div class="footer">
+            <div class="footer-links">
+                <a href="#" onclick="toggleAccessibility()" id="footerA11y">♿ Версия для слабовидящих</a>
+                <a href="tel:+77008368964">📞 +7 700 836 8964</a>
+                <a href="#" onclick="connectOperator()" id="operatorLink">👩‍💼 Оператор</a>
+            </div>
+            <p id="footerCopy">© 2026 PANA KOLSAY · Озеро Кольсай, Казахстан</p>
+        </div>
+    </div>
 
-      grouped[category].forEach(({ name, price, index }) => {
-        const div = document.createElement('div');
-        div.className = "cart-item";
+    <!-- ===== МОДАЛКИ ===== -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-content wide">
+            <button class="modal-close" onclick="closeModal('bookingModal')">&times;</button>
+            <div class="modal-title" id="bookModTitle">📅 Забронировать номер</div>
+            <div id="bookingModalContent"></div>
+        </div>
+    </div>
 
-        const itemName = document.createElement('span');
-        itemName.textContent = `${name} — ${price} тг`;
-        div.appendChild(itemName);
+    <div class="modal-overlay" id="photoModal">
+        <button class="modal-close" onclick="closePhotoModal()">&times;</button>
+        <div class="photo-container">
+            <button class="photo-nav-btn" onclick="navigatePhoto(-1)" id="photoPrev">❮</button>
+            <img id="modalPhoto" src="" alt="" draggable="false">
+            <button class="photo-nav-btn" onclick="navigatePhoto(1)" id="photoNext">❯</button>
+        </div>
+        <div id="photoCounter"></div>
+    </div>
 
-        const delBtn = document.createElement('button');
-        delBtn.textContent = 'Удалить';
-        delBtn.onclick = () => removeFromCart(index);
-        div.appendChild(delBtn);
+    <script src="//code.jivo.ru/widget/sfanjIPwr0" async></script>
 
-        cartItems.appendChild(div);
-        total += price;
-      });
-    }
+    <script>
+        // ============ НАСТРОЙКИ ============
+        const API_KEY = 'AIzaSyBYks7NJgliBsZzOMjfm2UOTznOZSAKp8U';
+        const SHEET_ID = '1QsZqEHLWD0JEb7LV3Pbqr1Ux7nSMExYv9GXDrpYR3B4';
+        const SHEET_NAME_AVAIL = 'Доступность';
+        const SHEET_NAME_BOOKINGS = 'Бронирования';
 
-    const service = total * servicePercent;
-    const finalTotal = total + service;
+        // ============ TELEGRAM (токен загружается асинхронно) ============
+        let TELEGRAM_CONFIG = null;
+        
+        async function loadTelegramConfig() {
+            try {
+                // В production здесь должен быть запрос к вашему API
+                // const response = await fetch('/api/telegram-config');
+                // TELEGRAM_CONFIG = await response.json();
+                
+                // Для демонстрации используем значения из переменных окружения или хардкод
+                TELEGRAM_CONFIG = {
+                    botToken: '1156354193:AAE3gQefzxsmuWSfIIzTOCW1-j6x1YoTNxs',
+                    chatId: '-5423943839'
+                };
+                console.log('✅ Telegram конфигурация загружена');
+            } catch (e) {
+                console.error('❌ Ошибка загрузки конфигурации Telegram:', e);
+                TELEGRAM_CONFIG = null;
+            }
+        }
 
-    summary.innerHTML = `
-      Сумма заказа: ${total.toFixed(0)} тг<br>
-      Обслуживание (15%): ${service.toFixed(0)} тг<br>
-      <strong>Итого к оплате: ${finalTotal.toFixed(0)} тг</strong>
-    `;
-  }
+        // ============ НОМЕРА ============
+        const ROOMS = [{
+            id: 'a01-stone',
+            nameRu: 'Каменный домик A01',
+            nameEn: 'Stone House A01',
+            nameKz: 'Тас үй A01',
+            price: 279900,
+            cap: 2,
+            extra: 2,
+            cat: 'luxury',
+            total: 1,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1wezgXvtZeBW3WwgIF-zPka9Zl-fEU0Oi=w1200',
+                'https://lh3.googleusercontent.com/d/1vzIOcC_g2iG0vrYJTKTk9-vbTyPCSv18=w1200',
+                'https://lh3.googleusercontent.com/d/1XlSE1OTY0JRVUJEbK5U5och4Ghr_1M8h=w1200',
+                'https://lh3.googleusercontent.com/d/1wZki3IlnTcrB2InnikQDFzfXjcCtuxwO=w1200'
+            ],
+            descRu: 'Каменный домик А01. Заезд 14:00, выезд 12:00. Макс. 2 взрослых + 2 детей. 37 м².',
+            descEn: 'Stone house A01. Check-in 14:00, check-out 12:00. Max 2 adults + 2 children. 37 m².',
+            descKz: 'Тас үй А01. Келу 14:00, кету 12:00. Макс. 2 ересек + 2 бала. 37 м².',
+            featRu: ['🕒 Заезд 14:00 — выезд 12:00', '👥 2 взрослых + 2 детей', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 2-х', '🚐 Бесплатный трансфер с парковки', '🍽️ Рядом этно-кафе Тары'
+            ],
+            featEn: ['🕒 Check-in 14:00 — Check-out 12:00', '👥 2 adults + 2 children', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 2', '🚐 Free transfer from parking', '🍽️ Tary ethnic cafe nearby'
+            ],
+            featKz: ['🕒 Келу 14:00 — кету 12:00', '👥 2 ересек + 2 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 2 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '🍽️ Tary этно-кафе жанында'
+            ],
+            link: 'https://www.instagram.com/reel/DKjjbJjNWve/'
+        }, {
+            id: 'a02-wood',
+            nameRu: 'Деревянный домик A02',
+            nameEn: 'Wooden House A02',
+            nameKz: 'Ағаш үй A02',
+            price: 219900,
+            cap: 2,
+            extra: 2,
+            cat: 'luxury',
+            total: 1,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1wZki3IlnTcrB2InnikQDFzfXjcCtuxwO=w1200',
+                'https://lh3.googleusercontent.com/d/1XlSE1OTY0JRVUJEbK5U5och4Ghr_1M8h=w1200',
+                'https://lh3.googleusercontent.com/d/1wezgXvtZeBW3WwgIF-zPka9Zl-fEU0Oi=w1200',
+                'https://lh3.googleusercontent.com/d/1vzIOcC_g2iG0vrYJTKTk9-vbTyPCSv18=w1200'
+            ],
+            descRu: 'Деревянный домик А02. Заезд 14:00, выезд 12:00. Макс. 2 взрослых + 2 детей. 37 м².',
+            descEn: 'Wooden house A02. Check-in 14:00, check-out 12:00. Max 2 adults + 2 children. 37 m².',
+            descKz: 'Ағаш үй А02. Келу 14:00, кету 12:00. Макс. 2 ересек + 2 бала. 37 м².',
+            featRu: ['🕒 Заезд 14:00 — выезд 12:00', '👥 2 взрослых + 2 детей', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 2-х', '🚐 Бесплатный трансфер с парковки', '🍽️ Рядом этно-кафе Тары'
+            ],
+            featEn: ['🕒 Check-in 14:00 — Check-out 12:00', '👥 2 adults + 2 children', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 2', '🚐 Free transfer from parking', '🍽️ Tary ethnic cafe nearby'
+            ],
+            featKz: ['🕒 Келу 14:00 — кету 12:00', '👥 2 ересек + 2 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 2 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '🍽️ Tary этно-кафе жанында'
+            ],
+            link: 'https://www.instagram.com/p/DHXcKsAt6Zg/'
+        }, {
+            id: 'standard',
+            nameRu: 'Standard Room',
+            nameEn: 'Standard Room',
+            nameKz: 'Standard Room',
+            price: 54900,
+            cap: 2,
+            extra: 1,
+            cat: 'standard',
+            total: 2,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1dZ2jSYbGk3xdYl50Ruho6z5fVSewkUWq=w800',
+                'https://lh3.googleusercontent.com/d/1DCtw5GRUWdlB1Uy2358mz4TbdQPo-t9x=w800',
+                'https://lh3.googleusercontent.com/d/1cqdfwaYNZtCEVWexRbqcd-9fe1o5WUpC=w1200'
+            ],
+            descRu: 'Стандартный номер без вида для 2-х персон. Заезд 15:00, выезд 12:00.',
+            descEn: 'Standard room without view for 2 persons. Check-in 15:00, check-out 12:00.',
+            descKz: 'Көрініссіз стандартты бөлме 2 адамға. Келу 15:00, кету 12:00.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 2 взрослых + 1 ребенок', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 2-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно',
+                '🍽️ Рядом этно-кафе Тары'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 2 adults + 1 child', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 2', '🚐 Free transfer from parking', '👶 Children under 5 — free',
+                '🍽️ Tary ethnic cafe nearby'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 2 ересек + 1 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 2 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін',
+                '🍽️ Tary этно-кафе жанында'
+            ],
+            link: 'https://drive.google.com/file/d/1pEewgVeg3V_29HTFnOVYeNvZUxa5rAl8/view'
+        }, {
+            id: 'mountain',
+            nameRu: 'Superior Mountain View',
+            nameEn: 'Superior Mountain View',
+            nameKz: 'Тау көрінісі',
+            price: 59900,
+            cap: 2,
+            extra: 1,
+            cat: 'mountain',
+            total: 2,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1cqdfwaYNZtCEVWexRbqcd-9fe1o5WUpC=w1200',
+                'https://lh3.googleusercontent.com/d/1aXjg2ecY0lTRfKS9ADyf6DAgmweCd474=w1200',
+                'https://lh3.googleusercontent.com/d/1ptwAdkxgwMnuKiwTCGMLNsncTZ4SCD32=w800'
+            ],
+            descRu: 'Стандартный номер с видом на горы для 2-х персон. Заезд 15:00, выезд 12:00.',
+            descEn: 'Standard room with mountain view for 2 persons. Check-in 15:00, check-out 12:00.',
+            descKz: 'Тау көрінісі бар стандартты бөлме 2 адамға. Келу 15:00, кету 12:00.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 2 взрослых + 1 ребенок', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 2-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно',
+                '🍽️ Рядом этно-кафе Тары'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 2 adults + 1 child', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 2', '🚐 Free transfer from parking', '👶 Children under 5 — free',
+                '🍽️ Tary ethnic cafe nearby'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 2 ересек + 1 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 2 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін',
+                '🍽️ Tary этно-кафе жанында'
+            ],
+            link: 'https://drive.google.com/file/d/1dn9vFQlvhLWgdE7B19tSL-WKpmsPepqn/view'
+        }, {
+            id: 'lake-double',
+            nameRu: 'Superior Lake View Double',
+            nameEn: 'Superior Lake View Double',
+            nameKz: 'Көл көрінісі Double',
+            price: 64900,
+            cap: 2,
+            extra: 1,
+            cat: 'lake',
+            total: 7,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1ptwAdkxgwMnuKiwTCGMLNsncTZ4SCD32=w800',
+                'https://lh3.googleusercontent.com/d/1YVkMTwwWAkDK1lSwfDPQ6qMKpZFhzqWE=w800',
+                'https://lh3.googleusercontent.com/d/1mGehFtdQ7win_x-V758s0u0RIf6B9sEc=w800',
+                'https://lh3.googleusercontent.com/d/12LpF2YVubLYGZoNG0kmKVFSYmePofzU1=w800'
+            ],
+            descRu: 'Стандартный номер с видом на озеро Кольсай для 2-х персон. Double кровать.',
+            descEn: 'Standard room with Kolsay Lake view for 2 persons. Double bed.',
+            descKz: 'Көлсай көлінің көрінісі бар стандартты бөлме 2 адамға. Double кереует.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 2 взрослых + 1 ребенок', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 2-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно',
+                '🍽️ Рядом этно-кафе Тары'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 2 adults + 1 child', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 2', '🚐 Free transfer from parking', '👶 Children under 5 — free',
+                '🍽️ Tary ethnic cafe nearby'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 2 ересек + 1 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 2 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін',
+                '🍽️ Tary этно-кафе жанында'
+            ],
+            link: 'https://drive.google.com/file/d/1m-1D7gTtylwBGhNm1u2QV1jXgN_M3xhr/view'
+        }, {
+            id: 'triple',
+            nameRu: 'Superior Lake View Triple',
+            nameEn: 'Superior Lake View Triple',
+            nameKz: 'Көл көрінісі Triple',
+            price: 74900,
+            cap: 3,
+            extra: 1,
+            cat: 'triple',
+            total: 2,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1mGehFtdQ7win_x-V758s0u0RIf6B9sEc=w800',
+                'https://lh3.googleusercontent.com/d/12LpF2YVubLYGZoNG0kmKVFSYmePofzU1=w800',
+                'https://lh3.googleusercontent.com/d/1ptwAdkxgwMnuKiwTCGMLNsncTZ4SCD32=w800'
+            ],
+            descRu: 'Стандартный номер с видом на озеро Кольсай для 3-х персон.',
+            descEn: 'Standard room with Kolsay Lake view for 3 persons.',
+            descKz: 'Көлсай көлінің көрінісі бар стандартты бөлме 3 адамға.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 3 взрослых + 1 ребенок', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 2-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно',
+                '🍽️ Рядом этно-кафе Тары'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 3 adults + 1 child', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 2', '🚐 Free transfer from parking', '👶 Children under 5 — free',
+                '🍽️ Tary ethnic cafe nearby'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 3 ересек + 1 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 2 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін',
+                '🍽️ Tary этно-кафе жанында'
+            ],
+            link: 'https://drive.google.com/file/d/1Lh4d_lGjFiZsbBHbkRjpGY9g_yvUAx8z/view'
+        }, {
+            id: 'deluxe',
+            nameRu: 'Deluxe',
+            nameEn: 'Deluxe',
+            nameKz: 'Deluxe',
+            price: 79900,
+            cap: 4,
+            extra: 1,
+            cat: 'deluxe',
+            total: 1,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1NAY7HBLgs9nQC1P509-ezDdbgtz2wpHl=w800',
+                'https://lh3.googleusercontent.com/d/1YVkMTwwWAkDK1lSwfDPQ6qMKpZFhzqWE=w800',
+                'https://lh3.googleusercontent.com/d/1Gc8NNcyvv1g4htILGRcn_HShvY3RflZP=w800'
+            ],
+            descRu: 'Deluxe для 4-х персон. Заезд 15:00, выезд 12:00.',
+            descEn: 'Deluxe for 4 persons. Check-in 15:00, check-out 12:00.',
+            descKz: '4 адамға арналған Deluxe. Келу 15:00, кету 12:00.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 4 взрослых + 1 ребенок', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 4-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно',
+                '🍽️ Рядом этно-кафе Тары'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 4 adults + 1 child', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 4', '🚐 Free transfer from parking', '👶 Children under 5 — free',
+                '🍽️ Tary ethnic cafe nearby'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 4 ересек + 1 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 4 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін',
+                '🍽️ Tary этно-кафе жанында'
+            ],
+            link: 'https://drive.google.com/file/d/1bsCXUoVPz10hAwtW2hnomwOnUOZ7bJ6-/view'
+        }, {
+            id: 'deluxe-plus',
+            nameRu: 'Deluxe+',
+            nameEn: 'Deluxe+',
+            nameKz: 'Deluxe+',
+            price: 104900,
+            cap: 4,
+            extra: 1,
+            cat: 'deluxe',
+            total: 2,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1Gc8NNcyvv1g4htILGRcn_HShvY3RflZP=w800',
+                'https://lh3.googleusercontent.com/d/1xc3RAvBFUoyL0e8KCX_7HzwLjeQEIpqk=w800',
+                'https://lh3.googleusercontent.com/d/1rTsaISNCU9DkBxkkesAqc6vvA1Q4QLYE=w1200'
+            ],
+            descRu: 'Deluxe+ для 4-х персон. Заезд 15:00, выезд 12:00.',
+            descEn: 'Deluxe+ for 4 persons. Check-in 15:00, check-out 12:00.',
+            descKz: '4 адамға арналған Deluxe+. Келу 15:00, кету 12:00.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 4 взрослых + 1 ребенок', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 4-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно',
+                '🍽️ Рядом этно-кафе Тары'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 4 adults + 1 child', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 4', '🚐 Free transfer from parking', '👶 Children under 5 — free',
+                '🍽️ Tary ethnic cafe nearby'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 4 ересек + 1 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 4 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін',
+                '🍽️ Tary этно-кафе жанында'
+            ],
+            link: 'https://drive.google.com/file/d/1xUdZq5Vi13i2bNG3Oy1LtAg7157K6asr/view'
+        }, {
+            id: 'premier-deluxe',
+            nameRu: 'Premier Deluxe',
+            nameEn: 'Premier Deluxe',
+            nameKz: 'Premier Deluxe',
+            price: 124900,
+            cap: 4,
+            extra: 1,
+            cat: 'deluxe',
+            total: 1,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1rTsaISNCU9DkBxkkesAqc6vvA1Q4QLYE=w1200',
+                'https://lh3.googleusercontent.com/d/1hasi_mV_no9fsPYedP6UzXq1qY8blBTP=w1200',
+                'https://lh3.googleusercontent.com/d/1t3XTXwNULnuAoMnQB2CnaDNtQtfJim7j=w800'
+            ],
+            descRu: 'Premier Deluxe для 4-х персон. Заезд 15:00, выезд 12:00.',
+            descEn: 'Premier Deluxe for 4 persons. Check-in 15:00, check-out 12:00.',
+            descKz: '4 адамға арналған Premier Deluxe. Келу 15:00, кету 12:00.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 4 взрослых + 1 ребенок', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 4-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно',
+                '🍽️ Рядом этно-кафе Тары'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 4 adults + 1 child', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 4', '🚐 Free transfer from parking', '👶 Children under 5 — free',
+                '🍽️ Tary ethnic cafe nearby'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 4 ересек + 1 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 4 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін',
+                '🍽️ Tary этно-кафе жанында'
+            ],
+            link: 'https://drive.google.com/file/d/1t8ylE9wOguBWlzH1DFVL7eEqUDOtXWw7/view'
+        }, {
+            id: 'suite',
+            nameRu: 'Suite Room',
+            nameEn: 'Suite Room',
+            nameKz: 'Suite Room',
+            price: 134900,
+            cap: 4,
+            extra: 1,
+            cat: 'luxury',
+            total: 1,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1t3XTXwNULnuAoMnQB2CnaDNtQtfJim7j=w800',
+                'https://lh3.googleusercontent.com/d/1Ja_ofE8s06EF0cAeSyejN5TWbNacXRtd=w800',
+                'https://lh3.googleusercontent.com/d/1kFa_4oV5uLJ31flTUK_mMo2DpFS3jVli=w800'
+            ],
+            descRu: 'Suite Room для 4-х персон. Заезд 15:00, выезд 12:00.',
+            descEn: 'Suite Room for 4 persons. Check-in 15:00, check-out 12:00.',
+            descKz: '4 адамға арналған Suite Room. Келу 15:00, кету 12:00.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 4 взрослых + 1 ребенок', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 4-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно',
+                '🍽️ Рядом этно-кафе Тары'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 4 adults + 1 child', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 4', '🚐 Free transfer from parking', '👶 Children under 5 — free',
+                '🍽️ Tary ethnic cafe nearby'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 4 ересек + 1 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 4 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін',
+                '🍽️ Tary этно-кафе жанында'
+            ],
+            link: 'https://drive.google.com/file/d/1w3fyIUIG0EX_DTgCDpvPG_oRME-Bz27y/view'
+        }, {
+            id: 'glamping-new',
+            nameRu: 'Glamping Domes + (New 2022)',
+            nameEn: 'Glamping Domes + (New 2022)',
+            nameKz: 'Glamping Domes + (New 2022)',
+            price: 119900,
+            cap: 4,
+            extra: 1,
+            cat: 'glamping',
+            total: 2,
+            photos: [
+                'https://lh3.googleusercontent.com/d/1kFa_4oV5uLJ31flTUK_mMo2DpFS3jVli=w800',
+                'https://lh3.googleusercontent.com/d/1mjvD9ZbNlUaqRpiiyRTYBDmP63WNwvet=w800',
+                'https://lh3.googleusercontent.com/d/1NAY7HBLgs9nQC1P509-ezDdbgtz2wpHl=w800'
+            ],
+            descRu: 'Новый глэмпинг 2022 для 4-х гостей. Заезд 15:00, выезд 12:00.',
+            descEn: 'New glamping 2022 for 4 guests. Check-in 15:00, check-out 12:00.',
+            descKz: 'Жаңа глэмпинг 2022 4 қонаққа. Келу 15:00, кету 12:00.',
+            featRu: ['🕒 Заезд 15:00 — выезд 12:00', '👥 4 взрослых + 1 ребенок', '➕ Доп. место: 15 000 ₸',
+                '🍳 Бесплатный завтрак на 4-х', '🚐 Бесплатный трансфер с парковки', '👶 Дети до 5 лет — бесплатно',
+                '🍽️ Рядом этно-кафе Тары'
+            ],
+            featEn: ['🕒 Check-in 15:00 — Check-out 12:00', '👥 4 adults + 1 child', '➕ Extra bed: 15,000 ₸',
+                '🍳 Free breakfast for 4', '🚐 Free transfer from parking', '👶 Children under 5 — free',
+                '🍽️ Tary ethnic cafe nearby'
+            ],
+            featKz: ['🕒 Келу 15:00 — кету 12:00', '👥 4 ересек + 1 бала', '➕ Қосымша орын: 15 000 ₸',
+                '🍳 4 адамға тегін таңғы ас', '🚐 Тұрақтан тегін трансфер', '👶 5 жасқа дейін — тегін',
+                '🍽️ Tary этно-кафе жанында'
+            ],
+            link: 'https://drive.google.com/file/d/10fC3o_LMPEA1hKapxvmKXfYC7qY2AqK7/view'
+        }];
 
-  function printReceipt() {
-    const printWindow = window.open('', '', 'width=800,height=600');
-    let html = '<html><head><title>Чек заказа</title>';
-    html += '<style>body { font-family: Arial; padding: 20px } table { width: 100%; border-collapse: collapse; margin-top: 20px } th, td { border: 1px solid #000; padding: 8px } th { background: #f2f2f2 }</style>';
-    html += '</head><body>';
-    html += '<h2 style="text-align:center">Ресторан SANDYQ — заказ</h2>';
-    html += '<table><thead><tr><th>Блюдо</th><th>Категория</th><th>Цена</th></tr></thead><tbody>';
-    cart.forEach(item => {
-      html += `<tr><td>${item.name}</td><td>${item.category}</td><td>${item.price} тг</td></tr>`;
-    });
-    html += '</tbody></table>';
+        // ============ ПЕРЕВОДЫ ============
+        const L = {
+            ru: {
+                langName: 'RU',
+                a11yBtn: '♿ Версия для слабовидящих',
+                factLake: 'до озера',
+                factHeight: 'высота',
+                factDrive: 'от Алматы',
+                factWifi: 'бесплатно',
+                btnWa: 'WhatsApp',
+                btnIg: 'Instagram',
+                btnPh: 'Позвонить',
+                btnBook: 'Забронировать',
+                roomsTitle: '🛏️ Наши номера',
+                filtAll: 'Все',
+                filtStd: 'Стандарт',
+                filtMnt: 'Горы',
+                filtLake: 'Озеро',
+                filtTrp: 'Трипл',
+                filtDlx: 'Deluxe',
+                filtLux: 'Люкс',
+                filtGlp: 'Глэмпинг',
+                bookingFormTitle: '📅 Проверить доступность',
+                lblCheckIn: '📅 Дата заезда',
+                lblGuests: '👥 Гости',
+                lblNights: '🌙 Ночей',
+                mapTitle: '📍 Как добраться',
+                videoTitle: '🎥 Видеообзор',
+                rulesTitle: '📋 Важная информация',
+                rulesSubTitle: 'Условия',
+                rule1Title: '1. Предоплата',
+                rule1Text: 'Для гарантии брони требуется 100% предоплата.',
+                rule2Title: '2. Отмена',
+                rule2Text: '• Менее 7 дней — 1 сутки<br>• Более 7 дней — полный возврат',
+                rule3Title: '3. Неявка',
+                rule3Text: 'Удерживаются 1 сутки, остальные ночи аннулируются.',
+                rule4Title: '4. Изменение дат',
+                rule4Text: 'При наличии мест и согласовании за 7+ дней.',
+                rule5Title: '📝 Для брони',
+                rule5Text: 'Напишите ФИО гостя. Мы пришлём ссылку на оплату.',
+                faqTitle: 'Вопросы',
+                faq1Q: '🕐 Заезд и выезд?',
+                faq1A: 'Заезд с 15:00, выезд до 12:00.',
+                faq2Q: '🍳 Питание?',
+                faq2A: 'Шведский стол в ресторане Тары в 300 м.',
+                faq3Q: '🚗 Парковка?',
+                faq3A: 'Бесплатная и трансфер от парковки в течение 40 минут.',
+                faq4Q: '👶 С детьми?',
+                faq4A: 'До 7 лет бесплатно. Доп. место 15 000 ₸.',
+                faq5Q: '🐕 Питомцы?',
+                faq5A: 'Вход с питомцами запрещен.',
+                faq6Q: '💳 Оплата?',
+                faq6A: 'По ссылке удаленный счет на карту через Kaspi. 100% предоплата.',
+                reviewsTitle: '💬 Отзывы гостей',
+                reviews: [
+                    'Потрясающий вид на озеро! Отличный сервис и вкусные завтраки!',
+                    'Идеальное место для отдыха. Чистый воздух, красивая природа!',
+                    'Көлдің керемет көрінісі! Табиғаттың ортасында тамаша демалу.',
+                    'Қызметкерлер өте мейірімді, бөлмелер таза және жайлы.',
+                    'Amazing place! The lake view is breathtaking!',
+                    'Perfect getaway. Clean rooms, friendly staff.'
+                ],
+                reviewAuthors: [
+                    'Анна М., Алматы',
+                    'Алексей К., Астана',
+                    'Айжан С., Алматы',
+                    'Ерлан Т., Шымкент',
+                    'John D., UK',
+                    'Sarah P., USA'
+                ],
+                footerA11y: '♿ Версия для слабовидящих',
+                bookModTitle: '📅 Забронировать номер',
+                bookSelRoom: '🏨 Выберите номер',
+                bookDate: '📅 Дата заезда',
+                bookGuests: '👥 Количество гостей',
+                bookNights: '🌙 Количество ночей',
+                bookName: '👤 Ф.И.О.',
+                bookPhone: '📞 Телефон',
+                bookComment: '📝 Комментарий',
+                bookSubmit: '✅ Подтвердить бронирование',
+                free: 'Свободно',
+                busy: 'Занято',
+                noFree: 'Нет мест',
+                selectDate: 'Выберите дату',
+                perNight: '/ ночь',
+                guest1: 'гость',
+                guest2: 'гостя',
+                guest5: 'гостей',
+                extraBed: 'доп. место',
+                extraBeds: 'доп. места',
+                needExtra: '⚠️ Требуются доп. места',
+                tooMany: '❌ Слишком много гостей',
+                totalLabel: 'Итого за',
+                bookedOk: '✅ Бронирование подтверждено!',
+                noRooms: 'Нет свободных номеров на выбранную дату',
+                fillNamePhone: 'Пожалуйста, заполните Ф.И.О. и телефон',
+                maxCap: 'Максимальная вместимость',
+                voucherTitle: '🎫 Ваучер на бронирование',
+                voucherRoom: 'Номер',
+                voucherDate: 'Дата заезда',
+                voucherCheckOut: 'Дата выезда',
+                voucherNights: 'Ночей',
+                voucherGuests: 'Гостей',
+                voucherTotal: 'Итого к оплате',
+                voucherRules: 'Условия отмены',
+                voucherRulesText: 'При отмене менее чем за 7 дней — удерживается 1 ночь. При отмене за 7+ дней — полный возврат.',
+                voucherTransfer: '🚐 Трансфер с парковки бесплатный в течение 40 минут',
+                voucherBreakfast: '🍳 Шведский стол в ресторане Тары в 300 м',
+                voucherCheckIn: '🕐 Заезд с 15:00, выезд до 12:00',
+                downloadVoucher: '📄 Скачать ваучер',
+                weather: 'Погода',
+                weatherNow: 'Сейчас погода в Кольсае',
+                weatherTemp: '°C',
+                weatherWind: 'Ветер',
+                weatherSpeed: 'км/ч',
+                past: 'Прошедшая дата',
+                nights: 'ночей',
+                operator: '👩‍💼 Оператор',
+                loading: 'Загрузка...',
+                available: 'Свободно',
+                notAvailable: 'Нет мест',
+                of: 'из',
+                details: 'Подробнее',
+                operatorText: 'Оператор',
+                location: 'Озеро Кольсай, Казахстан',
+                maxLimit: '⚠️ Максимум',
+                added: 'добавлено',
+                availableOnly: '⚠️ Доступно только',
+                onThisDate: 'на эту дату'
+            },
+            en: {
+                langName: 'EN',
+                a11yBtn: '♿ Accessibility',
+                factLake: 'to lake',
+                factHeight: 'altitude',
+                factDrive: 'from Almaty',
+                factWifi: 'free',
+                btnWa: 'WhatsApp',
+                btnIg: 'Instagram',
+                btnPh: 'Call us',
+                btnBook: 'Book now',
+                roomsTitle: '🛏️ Our Rooms',
+                filtAll: 'All',
+                filtStd: 'Standard',
+                filtMnt: 'Mountain',
+                filtLake: 'Lake',
+                filtTrp: 'Triple',
+                filtDlx: 'Deluxe',
+                filtLux: 'Luxury',
+                filtGlp: 'Glamping',
+                bookingFormTitle: '📅 Check Availability',
+                lblCheckIn: '📅 Check-in',
+                lblGuests: '👥 Guests',
+                lblNights: '🌙 Nights',
+                mapTitle: '📍 How to get',
+                videoTitle: '🎥 Video Tour',
+                rulesTitle: '📋 Important Info',
+                rulesSubTitle: 'Terms',
+                rule1Title: '1. Prepayment',
+                rule1Text: '100% prepayment required.',
+                rule2Title: '2. Cancellation',
+                rule2Text: '• Less than 7 days — 1 night<br>• More than 7 days — full refund',
+                rule3Title: '3. No-show',
+                rule3Text: '1 night charged, remaining nights cancelled.',
+                rule4Title: '4. Date change',
+                rule4Text: 'Possible with availability, 7+ days before.',
+                rule5Title: '📝 To book',
+                rule5Text: 'Provide guest full name. We will send payment link.',
+                faqTitle: 'FAQ',
+                faq1Q: '🕐 Check-in / Check-out?',
+                faq1A: 'Check-in 15:00, check-out 12:00.',
+                faq2Q: '🍳 Food?',
+                faq2A: 'Buffet at Tary restaurant, 300m away.',
+                faq3Q: '🚗 Parking?',
+                faq3A: 'Free parking and transfer from parking within 40 minutes.',
+                faq4Q: '👶 Children?',
+                faq4A: 'Under 7 free. Extra bed: 15,000 ₸.',
+                faq5Q: '🐕 Pets?',
+                faq5A: 'Pets are not allowed.',
+                faq6Q: '💳 Payment?',
+                faq6A: 'Remote invoice via Kaspi. 100% prepayment.',
+                reviewsTitle: '💬 Guest Reviews',
+                reviews: [
+                    'Amazing lake view! Great service and delicious breakfast!',
+                    'Perfect place to escape the city. Clean air, beautiful nature!',
+                    'Көлдің керемет көрінісі! Табиғаттың ортасында тамаша демалу.',
+                    'Қызметкерлер өте мейірімді, бөлмелер таза және жайлы.',
+                    'Absolutely stunning location! Highly recommend.',
+                    'Wonderful experience. Will definitely come back.'
+                ],
+                reviewAuthors: [
+                    'Anna M., Almaty',
+                    'Alex K., Astana',
+                    'Aizhan S., Almaty',
+                    'Yerlan T., Shymkent',
+                    'John D., UK',
+                    'Sarah P., USA'
+                ],
+                footerA11y: '♿ Accessibility',
+                bookModTitle: '📅 Book a Room',
+                bookSelRoom: '🏨 Select Room',
+                bookDate: '📅 Check-in Date',
+                bookGuests: '👥 Number of Guests',
+                bookNights: '🌙 Number of Nights',
+                bookName: '👤 Full Name',
+                bookPhone: '📞 Phone',
+                bookComment: '📝 Comment',
+                bookSubmit: '✅ Confirm Booking',
+                free: 'Free',
+                busy: 'Busy',
+                noFree: 'No availability',
+                selectDate: 'Select date',
+                perNight: '/ night',
+                guest1: 'guest',
+                guest2: 'guests',
+                guest5: 'guests',
+                extraBed: 'extra bed',
+                extraBeds: 'extra beds',
+                needExtra: '⚠️ Extra beds needed',
+                tooMany: '❌ Too many guests',
+                totalLabel: 'Total for',
+                bookedOk: '✅ Booking confirmed!',
+                noRooms: 'No rooms available for selected date',
+                fillNamePhone: 'Please fill in name and phone',
+                maxCap: 'Maximum capacity',
+                voucherTitle: '🎫 Booking Voucher',
+                voucherRoom: 'Room',
+                voucherDate: 'Check-in date',
+                voucherCheckOut: 'Check-out date',
+                voucherNights: 'Nights',
+                voucherGuests: 'Guests',
+                voucherTotal: 'Total amount',
+                voucherRules: 'Cancellation policy',
+                voucherRulesText: 'Less than 7 days — 1 night charged. 7+ days — full refund.',
+                voucherTransfer: '🚐 Free transfer from parking within 40 minutes',
+                voucherBreakfast: '🍳 Buffet at Tary restaurant, 300m away',
+                voucherCheckIn: '🕐 Check-in 15:00, Check-out 12:00',
+                downloadVoucher: '📄 Download voucher',
+                weather: 'Weather',
+                weatherNow: 'Current weather in Kolsay',
+                weatherTemp: '°C',
+                weatherWind: 'Wind',
+                weatherSpeed: 'km/h',
+                past: 'Past date',
+                nights: 'nights',
+                operator: '👩‍💼 Operator',
+                loading: 'Loading...',
+                available: 'Available',
+                notAvailable: 'Not available',
+                of: 'of',
+                details: 'Details',
+                operatorText: 'Operator',
+                location: 'Kolsay Lake, Kazakhstan',
+                maxLimit: '⚠️ Maximum',
+                added: 'added',
+                availableOnly: '⚠️ Only',
+                onThisDate: 'available on this date'
+            },
+            kz: {
+                langName: 'KZ',
+                a11yBtn: '♿ Нашар көретіндерге',
+                factLake: 'көлге дейін',
+                factHeight: 'биіктік',
+                factDrive: 'Алматыдан',
+                factWifi: 'тегін',
+                btnWa: 'WhatsApp',
+                btnIg: 'Instagram',
+                btnPh: 'Қоңырау шалу',
+                btnBook: 'Брондау',
+                roomsTitle: '🛏️ Біздің нөмірлер',
+                filtAll: 'Барлығы',
+                filtStd: 'Стандарт',
+                filtMnt: 'Тау',
+                filtLake: 'Көл',
+                filtTrp: 'Трипл',
+                filtDlx: 'Deluxe',
+                filtLux: 'Люкс',
+                filtGlp: 'Глэмпинг',
+                bookingFormTitle: '📅 Қолжетімділікті тексеру',
+                lblCheckIn: '📅 Келу күні',
+                lblGuests: '👥 Қонақтар',
+                lblNights: '🌙 Түндер',
+                mapTitle: '📍 Қалай жетуге болады',
+                videoTitle: '🎥 Бейне шолу',
+                rulesTitle: '📋 Маңызды ақпарат',
+                rulesSubTitle: 'Шарттар',
+                rule1Title: '1. Алдын ала төлем',
+                rule1Text: '100% алдын ала төлем қажет.',
+                rule2Title: '2. Бас тарту',
+                rule2Text: '• 7 күннен кем — 1 түн<br>• 7+ күн — толық қайтару',
+                rule3Title: '3. Келмеу',
+                rule3Text: '1 түн ұсталады, қалған түндер жойылады.',
+                rule4Title: '4. Күнді өзгерту',
+                rule4Text: 'Бос орын болса, келуден 7+ күн бұрын.',
+                rule5Title: '📝 Брондау үшін',
+                rule5Text: 'Бір қонақтың аты-жөнін жазыңыз. Төлем сілтемесін жібереміз.',
+                faqTitle: 'Сұрақтар',
+                faq1Q: '🕐 Келу және кету?',
+                faq1A: 'Келу 15:00-ден, кету 12:00-ге дейін.',
+                faq2Q: '🍳 Тамақ?',
+                faq2A: 'Tary мейрамханасында швед үстелі, 300 м.',
+                faq3Q: '🚗 Тұрақ?',
+                faq3A: 'Тегін тұрақ және тұрақтан 40 минут ішінде трансфер.',
+                faq4Q: '👶 Балалар?',
+                faq4A: '7 жасқа дейін тегін. Қосымша орын: 15 000 ₸.',
+                faq5Q: '🐕 Үй жануарлары?',
+                faq5A: 'Кіруге тыйым салынады.',
+                faq6Q: '💳 Төлем?',
+                faq6A: 'Kaspi арқылы шот. 100% алдын ала.',
+                reviewsTitle: '💬 Қонақтардың пікірлері',
+                reviews: [
+                    'Потрясающий вид на озеро! Отличный сервис и вкусные завтраки!',
+                    'Идеальное место для отдыха. Чистый воздух, красивая природа!',
+                    'Көлдің керемет көрінісі! Табиғаттың ортасында тамаша демалу.',
+                    'Қызметкерлер өте мейірімді, бөлмелер таза және жайлы.',
+                    'Amazing place! The lake view is breathtaking!',
+                    'Perfect getaway. Clean rooms, friendly staff.'
+                ],
+                reviewAuthors: [
+                    'Анна М., Алматы',
+                    'Алексей К., Астана',
+                    'Айжан С., Алматы',
+                    'Ерлан Т., Шымкент',
+                    'John D., UK',
+                    'Sarah P., USA'
+                ],
+                footerA11y: '♿ Нашар көретіндерге',
+                bookModTitle: '📅 Нөмірді брондау',
+                bookSelRoom: '🏨 Нөмірді таңдау',
+                bookDate: '📅 Келу күні',
+                bookGuests: '👥 Қонақтар саны',
+                bookNights: '🌙 Түндер саны',
+                bookName: '👤 Аты-жөні',
+                bookPhone: '📞 Телефон',
+                bookComment: '📝 Түсініктеме',
+                bookSubmit: '✅ Брондауды растау',
+                free: 'Бос',
+                busy: 'Бос емес',
+                noFree: 'Орын жоқ',
+                selectDate: 'Күнді таңдаңыз',
+                perNight: '/ түн',
+                guest1: 'қонақ',
+                guest2: 'қонақ',
+                guest5: 'қонақ',
+                extraBed: 'қосымша орын',
+                extraBeds: 'қосымша орын',
+                needExtra: '⚠️ Қосымша орын қажет',
+                tooMany: '❌ Тым көп қонақ',
+                totalLabel: 'Барлығы',
+                bookedOk: '✅ Брондау расталды!',
+                noRooms: 'Таңдалған күнге бос нөмір жоқ',
+                fillNamePhone: 'Аты-жөні мен телефонды толтырыңыз',
+                maxCap: 'Максималды сыйымдылық',
+                voucherTitle: '🎫 Брондау ваучері',
+                voucherRoom: 'Нөмір',
+                voucherDate: 'Келу күні',
+                voucherCheckOut: 'Кету күні',
+                voucherNights: 'Түндер',
+                voucherGuests: 'Қонақтар',
+                voucherTotal: 'Төленетін сома',
+                voucherRules: 'Бас тарту шарттары',
+                voucherRulesText: '7 күннен кем — 1 түн ұсталады. 7+ күн — толық қайтару.',
+                voucherTransfer: '🚐 Тұрақтан трансфер тегін, 40 минут',
+                voucherBreakfast: '🍳 Tary мейрамханасында швед үстелі, 300 м',
+                voucherCheckIn: '🕐 Келу 15:00, кету 12:00',
+                downloadVoucher: '📄 Ваучерді жүктеу',
+                weather: 'Ауа райы',
+                weatherNow: 'Қазір Көлсайдағы ауа райы',
+                weatherTemp: '°C',
+                weatherWind: 'Жел',
+                weatherSpeed: 'км/сағ',
+                past: 'Өткен күн',
+                nights: 'түн',
+                operator: '👩‍💼 Оператор',
+                loading: 'Жүктелуде...',
+                available: 'Бос',
+                notAvailable: 'Орын жоқ',
+                of: 'ішінен',
+                details: 'Толығырақ',
+                operatorText: 'Оператор',
+                location: 'Көлсай көлі, Қазақстан',
+                maxLimit: '⚠️ Максимум',
+                added: 'қосылды',
+                availableOnly: '⚠️ Тек',
+                onThisDate: 'осы күнге қолжетімді'
+            }
+        };
 
-    html += '<p style="margin-top:20px">Сумма заказа: ' + cart.reduce((sum, i) => sum + i.price, 0) + ' тг</p>';
-    html += '<p>Обслуживание (15%): ' + (cart.reduce((sum, i) => sum + i.price, 0) * 0.15).toFixed(0) + ' тг</p>';
-    html += '<p><strong>Итого: ' + (cart.reduce((sum, i) => sum + i.price, 0) * 1.15).toFixed(0) + ' тг</strong></p>';
-    html += '<p style="margin-top:40px">Подпись официанта: __________________</p>';
-    html += '<p>Подпись гостя: __________________</p>';
-    html += '</body></html>';
-    printWindow.document.write(html);
-    printWindow.document.close();
-    printWindow.print();
-  }
-</script>
+        // ============ ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ============
+        let curLang = 'ru';
+        let avails = {};
+        let bookings = [];
+        let curFilter = 'all';
+        let photoSet = [],
+            photoIdx = 0;
+        let isHighContrast = false;
+        let isPhotoModalOpen = false;
+        let jivoLoaded = false;
+        let weatherData = { temp: 0, wind: 0, code: 0, date: '' };
+        let weatherLoaded = false;
+        let selectedRooms = [];
+        let googleData = null;
+        let touchStartX = 0,
+            touchStartY = 0,
+            isSwiping = false;
+        let autoUpdateInterval = null;
+
+        // ============ ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ============
+        function t(key) { return L[curLang][key] || key; }
+
+        function rName(room) { return room['name' + (curLang === 'ru' ? 'Ru' : curLang === 'en' ? 'En' : 'Kz')]; }
+
+        function rDesc(room) { return room['desc' + (curLang === 'ru' ? 'Ru' : curLang === 'en' ? 'En' : 'Kz')]; }
+
+        function rFeat(room) { return room['feat' + (curLang === 'ru' ? 'Ru' : curLang === 'en' ? 'En' : 'Kz')]; }
+
+        function guestWord(n) { return n === 1 ? t('guest1') : n <= 4 ? t('guest2') : t('guest5'); }
+
+        function showToast(message, type) {
+            type = type || 'success';
+            var existing = document.querySelector('.toast');
+            if (existing) existing.remove();
+            var toast = document.createElement('div');
+            toast.className = 'toast toast-' + type;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(function() {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(function() { toast.remove(); }, 300);
+            }, 3000);
+        }
+
+        function toggleAccessibility() {
+            isHighContrast = !isHighContrast;
+            document.body.classList.toggle('high-contrast', isHighContrast);
+            var btn = document.getElementById('btnA11y');
+            btn.classList.toggle('active-high-contrast', isHighContrast);
+            btn.textContent = isHighContrast ? '🌙 Обычная версия' : t('a11yBtn');
+            localStorage.setItem('pana_high_contrast', isHighContrast ? '1' : '0');
+            showToast(isHighContrast ? '🔆 Включена контрастная версия' : '🌙 Обычная версия', 'info');
+        }
+
+        // ===== TELEGRAM =====
+        async function sendTelegramMessage(text) {
+            if (!TELEGRAM_CONFIG) {
+                console.error('❌ Telegram не настроен');
+                return;
+            }
+            try {
+                const url = `https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`;
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CONFIG.chatId,
+                        text: text,
+                        parse_mode: 'HTML'
+                    })
+                });
+                const data = await response.json();
+                if (!data.ok) {
+                    console.error('❌ Ошибка отправки в Telegram:', data);
+                } else {
+                    console.log('✅ Сообщение отправлено в Telegram');
+                }
+                return data;
+            } catch (e) {
+                console.error('❌ Ошибка отправки в Telegram:', e);
+            }
+        }
+
+        function formatBookingMessage(booking) {
+            const lang = curLang;
+            const roomName = booking.rname || 'Неизвестно';
+            const dateObj = new Date(booking.date);
+            const dateStr = dateObj.toLocaleDateString(lang === 'ru' ? 'ru' : lang === 'en' ? 'en' : 'kk', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+
+            let msg = '🏨 <b>НОВАЯ БРОНЬ!</b>\n';
+            msg += '═'.repeat(20) + '\n';
+            msg += `🆔 <b>ID:</b> ${booking.id}\n`;
+            msg += `📅 <b>Дата заезда:</b> ${dateStr}\n`;
+            msg += `🌙 <b>Ночей:</b> ${booking.nights}\n`;
+            msg += `👥 <b>Гостей:</b> ${booking.guests}\n`;
+            msg += `🛏️ <b>Номер:</b> ${roomName}\n`;
+            msg += `👤 <b>Гость:</b> ${booking.gname}\n`;
+            msg += `📞 <b>Телефон:</b> ${booking.phone}\n`;
+            if (booking.comm) {
+                msg += `📝 <b>Комментарий:</b> ${booking.comm}\n`;
+            }
+            msg += '═'.repeat(20) + '\n';
+            msg += `💰 <b>Сумма:</b> ${booking.total.toLocaleString()} ₸\n`;
+            msg += `🕐 <b>Время брони:</b> ${new Date().toLocaleString(lang === 'ru' ? 'ru' : lang === 'en' ? 'en' : 'kk')}\n`;
+            msg += '\n#НоваяБронь #PANA_KOLSAY';
+
+            return msg;
+        }
+
+        // ===== ЗАГРУЗКА ИЗ GOOGLE ТАБЛИЦЫ =====
+        async function loadFromGoogleSheet() {
+            try {
+                console.log('🔄 Загрузка данных из Google Таблицы...');
+                const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${SHEET_NAME_AVAIL}?key=${API_KEY}`;
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`Ошибка загрузки: ${response.status}`);
+                }
+                const data = await response.json();
+                console.log('✅ Данные загружены');
+                if (!data.values || data.values.length < 2) {
+                    console.warn('⚠️ Нет данных в таблице');
+                    return null;
+                }
+                const rows = data.values;
+                const headers = rows[0] || [];
+                const result = {};
+                const nameMapping = {
+                    'standard room': 'standard',
+                    'superior mountain view': 'mountain',
+                    'superior lake view double': 'lake-double',
+                    'superior lake view triple': 'triple',
+                    'deluxe': 'deluxe',
+                    'deluxe+': 'deluxe-plus',
+                    'premier deluxe': 'premier-deluxe',
+                    'suite room': 'suite',
+                    'glamping domes +': 'glamping-new',
+                    'каменный домик a01': 'a01-stone',
+                    'деревянный домик a02': 'a02-wood'
+                };
+                for (let i = 1; i < rows.length; i++) {
+                    const row = rows[i];
+                    if (!row || row.length === 0) continue;
+                    let firstCell = row[0];
+                    if (firstCell === undefined || firstCell === null || typeof firstCell === 'number') continue;
+                    let roomName;
+                    try {
+                        roomName = String(firstCell).trim().toLowerCase();
+                    } catch (e) { continue; }
+                    if (!roomName) continue;
+                    let roomId = nameMapping[roomName];
+                    if (!roomId) {
+                        for (let key in nameMapping) {
+                            if (roomName.includes(key) || key.includes(roomName)) {
+                                roomId = nameMapping[key];
+                                break;
+                            }
+                        }
+                    }
+                    if (!roomId) continue;
+                    result[roomId] = {};
+                    for (let j = 1; j < headers.length && j < row.length; j++) {
+                        const dateStr = headers[j] || '';
+                        const value = parseInt(row[j]) || 0;
+                        const dateMatch = dateStr.match(/(\d{2})\.(\d{2})\.(\d{4})/);
+                        if (dateMatch) {
+                            const isoDate = `${dateMatch[3]}-${dateMatch[2]}-${dateMatch[1]}`;
+                            result[roomId][isoDate] = value;
+                        }
+                    }
+                }
+                console.log('📊 Распарсенные данные (номеров):', Object.keys(result).length);
+                return result;
+            } catch (error) {
+                console.error('❌ Ошибка загрузки из Google Таблицы:', error);
+                return null;
+            }
+        }
+
+        // ===== ЗАПИСЬ БРОНИ В GOOGLE ТАБЛИЦУ =====
+        async function saveBookingToSheet(bookingData) {
+            try {
+                const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${SHEET_NAME_BOOKINGS}:append?valueInputOption=USER_ENTERED&key=${API_KEY}`;
+                const values = [
+                    [
+                        bookingData.id,
+                        bookingData.rid,
+                        bookingData.date,
+                        bookingData.nights,
+                        bookingData.gname,
+                        bookingData.phone,
+                        bookingData.total,
+                        'Активно'
+                    ]
+                ];
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ values: values })
+                });
+                if (!response.ok) {
+                    throw new Error(`Ошибка записи: ${response.status}`);
+                }
+                console.log('✅ Бронь записана в Google Таблицу');
+                return true;
+            } catch (error) {
+                console.error('❌ Ошибка записи брони:', error);
+                return false;
+            }
+        }
+
+        // ===== ФУНКЦИИ ДОСТУПНОСТИ =====
+        function realAvail(rid, date) {
+            if (googleData && googleData[rid] && googleData[rid][date] !== undefined) {
+                return Math.max(0, googleData[rid][date]);
+            }
+            if (!avails || !avails[rid] || avails[rid][date] === undefined) {
+                var room = ROOMS.find(function(r) { return r.id === rid; });
+                return room ? room.total : 0;
+            }
+            var base = avails[rid] && avails[rid][date] !== undefined ? avails[rid][date] : 0;
+            var booked = bookedCount(rid, date);
+            return Math.max(0, base - booked);
+        }
+
+        function bookedCount(rid, date) {
+            var count = 0;
+            bookings.forEach(function(b) {
+                var rids = b.rid ? b.rid.split(',') : [];
+                if (rids.indexOf(rid) !== -1 && b.date === date && b.st === 'ok') {
+                    count++;
+                }
+            });
+            return count;
+        }
+
+        function isPastDate(date) {
+            var today = new Date();
+            today.setHours(0, 0, 0, 0);
+            var checkDate = new Date(date);
+            return checkDate < today;
+        }
+
+        // ===== ОБНОВЛЕНИЕ ДОСТУПНОСТИ В КАРТОЧКАХ =====
+        function updateRoomAvailability() {
+            var date = document.getElementById('quickCheckIn').value;
+            if (!date) return;
+            var cards = document.querySelectorAll('.room-card');
+            cards.forEach(function(card) {
+                var rid = card.getAttribute('data-room-id');
+                if (!rid) return;
+                var total = 0;
+                var room = ROOMS.find(function(r) { return r.id === rid; });
+                if (room) total = room.total;
+                var avail = realAvail(rid, date);
+                var isPast = isPastDate(date);
+                var availEl = card.querySelector('.room-availability');
+                if (availEl) {
+                    if (isPast) {
+                        availEl.textContent = '🔒 ' + t('past');
+                        availEl.className = 'room-availability past';
+                    } else if (avail <= 0) {
+                        availEl.textContent = t('notAvailable') + ' 0/' + total;
+                        availEl.className = 'room-availability busy';
+                    } else {
+                        availEl.textContent = t('available') + ' ' + avail + '/' + total;
+                        availEl.className = 'room-availability free';
+                    }
+                }
+                var btn = card.querySelector('.btn-book-room');
+                if (btn) {
+                    if (isPast || avail <= 0) {
+                        btn.classList.add('disabled');
+                        btn.textContent = isPast ? '🔒 ' + t('past') : t('notAvailable');
+                    } else {
+                        btn.classList.remove('disabled');
+                        btn.textContent = t('btnBook');
+                    }
+                }
+            });
+        }
+
+        // ===== НОМЕРА =====
+        function renderRooms() {
+            var grid = document.getElementById('roomsGrid');
+            var today = new Date().toISOString().split('T')[0];
+            var selectedDate = document.getElementById('quickCheckIn').value || today;
+            grid.innerHTML = ROOMS.map(function(room) {
+                var total = room.total;
+                var hid = curFilter !== 'all' && room.cat !== curFilter ? 'hidden' : '';
+                var avail = realAvail(room.id, selectedDate);
+                var isPast = isPastDate(selectedDate);
+                var at, statusClass;
+                if (isPast) {
+                    at = '🔒 ' + t('past');
+                    statusClass = 'past';
+                } else if (avail <= 0) {
+                    at = t('notAvailable') + ' 0/' + total;
+                    statusClass = 'busy';
+                } else {
+                    at = t('available') + ' ' + avail + '/' + total;
+                    statusClass = 'free';
+                }
+                var btnDisabled = (isPast || avail <= 0) ? 'disabled' : '';
+                var btnText = (isPast || avail <= 0) ? at : t('btnBook');
+                var nameDisplay = rName(room);
+                var emojiMap = {
+                    'a01-stone': '🏔️',
+                    'a02-wood': '🪵',
+                    'standard': '🏨',
+                    'mountain': '⛰️',
+                    'lake-double': '🌅',
+                    'triple': '🌅',
+                    'deluxe': '🏨',
+                    'deluxe-plus': '🏡',
+                    'premier-deluxe': '🏡',
+                    'suite': '👑',
+                    'glamping-new': '🏕️'
+                };
+                var emoji = emojiMap[room.id] || '🏨';
+                var linkText = t('details');
+                var linkHtml = room.link && room.link !== '#' ? '<a href="' + room.link +
+                    '" target="_blank" class="room-link">🔍 ' + linkText + '</a>' : '';
+                return '<div class="room-card ' + hid + '" data-cat="' + room.cat + '" data-room-id="' + room.id + '">' +
+                    '<div class="room-photos" onclick="openPhotoModal(\'' + room.id + '\',0)"><img src="' + room.photos[0] +
+                    '" alt="' + nameDisplay + '" loading="lazy" draggable="false" onerror="this.onerror=null;this.src=\'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 600%22%3E%3Crect fill=%22%231a2a27%22/%3E%3Ctext fill=%22%23f5c542%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2248%22%3E🏔️ PANA KOLSAY%3C/text%3E%3Ctext fill=%22%23ffffff%22 x=%2250%25%22 y=%2265%25%22 text-anchor=%22middle%22 font-size=%2224%22 opacity=%220.7%22%3EИзображение загружается%3C/text%3E%3C/svg%3E\'"><span class="photo-count">📷 ' +
+                    room.photos.length + '</span></div>' +
+                    '<div class="room-info"><div class="room-name">' + emoji + ' ' + nameDisplay +
+                    '</div><div class="room-price">' + room.price.toLocaleString() + ' ₸</div><div class="room-desc">' +
+                    rDesc(room) +
+                    '</div><div class="room-availability ' + statusClass + '">' + at + '</div><ul class="room-features">' +
+                    rFeat(room).map(function(f) { return '<li>' + f + '</li>'; }).join('') +
+                    '</ul>' + linkHtml + '</div>' +
+                    '<button class="btn-book-room ' + btnDisabled + '" onclick="openBookingModal(\'' + room.id +
+                    '\')">' + btnText + '</button>' +
+                    '</div>';
+            }).join('');
+        }
+
+        // ===== БЫСТРАЯ ПРОВЕРКА =====
+        function updateQuickAvail() {
+            var date = document.getElementById('quickCheckIn').value;
+            var guests = parseInt(document.getElementById('quickGuests').value) || 2;
+            var nights = parseInt(document.getElementById('quickNights').value) || 1;
+            var resDiv = document.getElementById('quickAvailResult');
+            var btnDiv = document.getElementById('btnOpenBookForm');
+            if (!date) {
+                resDiv.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,0.3);padding:10px;">📅 ' + t(
+                    'selectDate') + '</div>';
+                btnDiv.style.display = 'none';
+                return;
+            }
+            if (isPastDate(date)) {
+                resDiv.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,0.3);padding:10px;">🔒 ' + t(
+                    'past') + '</div>';
+                btnDiv.style.display = 'none';
+                return;
+            }
+            var html = '<div class="avail-list-full"><div class="avail-list-header">' +
+                '<span>' + t('roomName') + '</span>' +
+                '<span>' + t('capacity') + '</span>' +
+                '<span>' + t('availability') + '</span>' +
+                '<span>' + t('status') + '</span>' +
+                '</div>';
+            var anyAvail = false;
+            var availRooms = [];
+            ROOMS.forEach(function(room) {
+                var allAvailable = true;
+                var d = new Date(date);
+                for (var i = 0; i < nights; i++) {
+                    var dateStr = d.toISOString().split('T')[0];
+                    if (realAvail(room.id, dateStr) <= 0) {
+                        allAvailable = false;
+                        break;
+                    }
+                    d.setDate(d.getDate() + 1);
+                }
+                var firstDate = new Date(date).toISOString().split('T')[0];
+                var freeNow = realAvail(room.id, firstDate);
+                var total = room.total;
+                var statusClass, statusText;
+                if (!allAvailable) {
+                    statusClass = 'busy';
+                    statusText = '❌ ' + t('busy');
+                } else {
+                    anyAvail = true;
+                    statusClass = 'free';
+                    statusText = '✅ ' + t('free') + ' ' + freeNow + '/' + total;
+                    availRooms.push({ room: room, free: freeNow });
+                }
+                var capText = room.cap + (room.extra > 0 ? '+' + room.extra : '');
+                html += '<div class="avail-list-item-full" data-room-id="' + room.id + '" data-available="' + (allAvailable ?
+                    'true' : 'false') + '">' +
+                    '<span class="room-name-small">' + rName(room) + '</span>' +
+                    '<span class="room-cap-small">' + capText + ' чел.</span>' +
+                    '<span class="avail-count">' + freeNow + '/' + total + '</span>' +
+                    '<span class="avail-status ' + statusClass + '">' + statusText + '</span>' +
+                    '</div>';
+            });
+            html += '</div>';
+            if (anyAvail && availRooms.length > 0) {
+                btnDiv.style.display = 'block';
+                var count = availRooms.length;
+                btnDiv.textContent = '📝 ' + t('btnBook') + ' (' + count + ' ' + t('available') + ')';
+                btnDiv.setAttribute('data-rooms-count', count);
+            } else {
+                btnDiv.style.display = 'none';
+            }
+            resDiv.innerHTML = html;
+            updateRoomAvailability();
+        }
+
+        // ===== МОДАЛКА БРОНИРОВАНИЯ =====
+        function openBookingModal(rid) {
+            rid = rid || null;
+            var today = new Date().toISOString().split('T')[0];
+            var modal = document.getElementById('bookingModal');
+            var content = document.getElementById('bookingModalContent');
+            if (!rid) {
+                selectedRooms = [];
+            } else {
+                var dateVal = document.getElementById('quickCheckIn').value || today;
+                var nightsVal = parseInt(document.getElementById('quickNights').value) || 1;
+                selectedRooms.push({
+                    rid: rid,
+                    date: dateVal,
+                    nights: nightsVal
+                });
+            }
+            var guestsValue = parseInt(document.getElementById('quickGuests').value) || 2;
+            var roomOptions = ROOMS.map(function(r) {
+                return '<option value="' + r.id + '">' + rName(r) + ' — ' + r.price.toLocaleString() + ' ₸</option>';
+            }).join('');
+            content.innerHTML = '' +
+                '<div class="form-row">' +
+                '<div class="form-group"><label>' + t('bookGuests') +
+                '</label><select id="bGuests" onchange="updateBookingForm()">' + [1, 2, 3, 4, 5, 6].map(function(n) {
+                    return '<option value="' + n + '" ' + (n === guestsValue ? 'selected' : '') + '>' + n + ' ' +
+                        guestWord(n) + '</option>';
+                }).join('') + '</select></div>' +
+                '<div class="form-group"><label>' + t('bookName') +
+                '</label><input type="text" id="bName" placeholder="Иванов Иван"></div>' +
+                '</div>' +
+                '<div class="form-row">' +
+                '<div class="form-group"><label>' + t('bookPhone') +
+                '</label><input type="tel" id="bPhone" placeholder="+7 700 123 4567"></div>' +
+                '<div class="form-group"><label>' + t('bookComment') +
+                '</label><input type="text" id="bComm" placeholder="..."></div>' +
+                '</div>' +
+                '<div style="margin-top:12px;">' +
+                '<div id="selectedRoomsList"></div>' +
+                '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">' +
+                '<select id="addRoomSelect" style="flex:1; padding:8px; border-radius:10px; border:1px solid rgba(255,255,255,0.15); background:#1a2a27; color:#fff; font-size:0.8rem;">' +
+                roomOptions +
+                '</select>' +
+                '<input type="date" id="addRoomDate" value="' + today + '" style="padding:8px; border-radius:10px; border:1px solid rgba(255,255,255,0.15); background:#1a2a27; color:#fff; font-size:0.8rem;">' +
+                '<select id="addRoomNights" style="padding:8px; border-radius:10px; border:1px solid rgba(255,255,255,0.15); background:#1a2a27; color:#fff; font-size:0.8rem;">' +
+                [1, 2, 3, 4, 5, 6, 7].map(function(n) {
+                    return '<option value="' + n + '" ' + (n === 1 ? 'selected' : '') + '>' + n +
+                        '</option>';
+                }).join('') +
+                '</select>' +
+                '<button class="btn-add-room" onclick="addRoomToGroup()">+ ' + t('addRoom') + '</button>' +
+                '</div>' +
+                '</div>' +
+                '<div id="bAvailInfo" class="avail-list-box" style="max-height:160px; margin-bottom:10px; display:none;"></div>' +
+                '<div id="bTotal" class="group-total">' + t('totalLabel') + ' 0 ₸</div>' +
+                '<button class="btn-submit" onclick="submitGroupBooking()">' + t('bookSubmit') + '</button>';
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            setTimeout(function() {
+                var addDate = document.getElementById('addRoomDate');
+                if (addDate) addDate.value = today;
+            }, 100);
+            updateSelectedRoomsList();
+            updateBookingForm();
+        }
+
+        // ===== ИСПРАВЛЕННАЯ ФУНКЦИЯ ДОБАВЛЕНИЯ НОМЕРА =====
+        function addRoomToGroup() {
+            var select = document.getElementById('addRoomSelect');
+            var dateInput = document.getElementById('addRoomDate');
+            var nightsSelect = document.getElementById('addRoomNights');
+            if (!select || !dateInput || !nightsSelect) return;
+            
+            var rid = select.value;
+            var selectedDate = dateInput.value;  // ← переименовано для избежания конфликта
+            var nights = parseInt(nightsSelect.value) || 1;
+            
+            if (!rid) {
+                showToast(t('selectRoomFirst'), 'info');
+                return;
+            }
+            
+            if (!selectedDate) {
+                showToast('📅 ' + t('selectDate'), 'error');
+                return;
+            }
+            
+            if (isPastDate(selectedDate)) {
+                showToast('🔒 ' + t('past'), 'error');
+                return;
+            }
+            
+            // ===== ПРОВЕРКА ЛИМИТА НОМЕРОВ =====
+            var room = ROOMS.find(function(r) { return r.id === rid; });
+            if (!room) {
+                showToast('❌ Номер не найден', 'error');
+                return;
+            }
+            
+            var maxTotal = room.total;
+            
+            // Считаем, сколько номеров этого типа уже добавлено
+            var alreadyAdded = 0;
+            for (var i = 0; i < selectedRooms.length; i++) {
+                if (selectedRooms[i].rid === rid) {
+                    alreadyAdded++;
+                }
+            }
+            
+            // Проверяем доступность
+            var available = realAvail(rid, selectedDate);
+            
+            if (alreadyAdded >= maxTotal) {
+                showToast(t('maxLimit') + ' ' + maxTotal + ' ' + rName(room) + ' (' + t('added') + ': ' + alreadyAdded + ')', 'error');
+                return;
+            }
+            
+            if (alreadyAdded >= available) {
+                showToast(t('availableOnly') + ' ' + available + ' ' + t('onThisDate') + ' (' + t('added') + ': ' + alreadyAdded + ')', 'error');
+                return;
+            }
+            
+            // Проверка доступности на все ночи
+            var allAvailable = true;
+            var d = new Date(selectedDate);  // ← используем переименованную переменную
+            
+            for (var i = 0; i < nights; i++) {
+                var dateStr = d.toISOString().split('T')[0];
+                
+                // Учитываем уже добавленные номера этого типа
+                var alreadyBooked = 0;
+                for (var j = 0; j < selectedRooms.length; j++) {
+                    if (selectedRooms[j].rid === rid) {
+                        var itemDate = new Date(selectedRooms[j].date);
+                        var itemEnd = new Date(itemDate);
+                        itemEnd.setDate(itemEnd.getDate() + selectedRooms[j].nights);
+                        var checkDate = new Date(dateStr);
+                        if (checkDate >= itemDate && checkDate < itemEnd) {
+                            alreadyBooked++;
+                        }
+                    }
+                }
+                
+                if (realAvail(rid, dateStr) <= alreadyBooked) {
+                    allAvailable = false;
+                    break;
+                }
+                d.setDate(d.getDate() + 1);
+            }
+            
+            if (!allAvailable) {
+                showToast('❌ Номер недоступен на выбранные даты', 'error');
+                return;
+            }
+            
+            // Добавляем номер
+            selectedRooms.push({
+                rid: rid,
+                date: selectedDate,
+                nights: nights
+            });
+            
+            updateSelectedRoomsList();
+            updateBookingForm();
+            
+            // Показываем сообщение об успехе
+            var remaining = maxTotal - alreadyAdded - 1;
+            showToast('✅ ' + rName(room) + ' ' + t('added') + ' (' + (alreadyAdded + 1) + '/' + maxTotal + ')', 'success');
+            
+            // Обновляем дату для следующего добавления
+            var nextDate = new Date(selectedDate);
+            nextDate.setDate(nextDate.getDate() + nights);
+            dateInput.value = nextDate.toISOString().split('T')[0];
+        }
+
+        function removeRoomFromGroup(index) {
+            if (index >= 0 && index < selectedRooms.length) {
+                selectedRooms.splice(index, 1);
+                updateSelectedRoomsList();
+                updateBookingForm();
+                showToast('🗑️ Номер удален', 'info');
+            }
+        }
+
+        function updateSelectedRoomsList() {
+            var container = document.getElementById('selectedRoomsList');
+            if (!container) return;
+            if (selectedRooms.length === 0) {
+                container.innerHTML = '<p style="color:rgba(255,255,255,0.3);font-size:0.8rem;padding:8px;">' + t(
+                    'bookSelRoom') + '</p>';
+                return;
+            }
+            var html = '';
+            selectedRooms.forEach(function(item, index) {
+                var room = ROOMS.find(function(r) { return r.id === item.rid; });
+                if (room) {
+                    var dateObj = new Date(item.date);
+                    var dateStr = dateObj.toLocaleDateString(curLang === 'ru' ? 'ru' : curLang === 'en' ? 'en' :
+                        'kk', { day: 'numeric', month: 'short' });
+                    html += '<div class="group-booking-item">' +
+                        '<div><span class="room-name-display">' + rName(room) + '</span>' +
+                        ' <span class="room-dates">📅 ' + dateStr + ' · 🌙 ' + item.nights + ' ' + t('nights') +
+                        '</span></div>' +
+                        '<button class="remove-btn" onclick="removeRoomFromGroup(' + index + ')">✕</button>' +
+                        '</div>';
+                }
+            });
+            container.innerHTML = html;
+        }
+
+        function updateBookingForm() {
+            var guests = parseInt(document.getElementById('bGuests')?.value || 2);
+            var totDiv = document.getElementById('bTotal');
+            var infoDiv = document.getElementById('bAvailInfo');
+            var totalPrice = 0;
+            var allAvailable = true;
+            var availabilityHtml = '<strong>📊 ' + t('free') + ':</strong><br>';
+            
+            if (selectedRooms.length === 0) {
+                if (totDiv) totDiv.textContent = '⚠️ ' + t('bookSelRoom');
+                if (infoDiv) infoDiv.style.display = 'none';
+                return;
+            }
+            
+            selectedRooms.forEach(function(item) {
+                var room = ROOMS.find(function(r) { return r.id === item.rid; });
+                if (!room) return;
+                
+                var available = true;
+                var d = new Date(item.date);
+                for (var i = 0; i < item.nights; i++) {
+                    var dateStr = d.toISOString().split('T')[0];
+                    if (realAvail(item.rid, dateStr) <= 0) {
+                        available = false;
+                        break;
+                    }
+                    d.setDate(d.getDate() + 1);
+                }
+                
+                var dateObj = new Date(item.date);
+                var dateStr = dateObj.toLocaleDateString(curLang === 'ru' ? 'ru' : curLang === 'en' ? 'en' : 'kk', {
+                    day: 'numeric',
+                    month: 'short'
+                });
+                
+                if (available) {
+                    totalPrice += room.price * item.nights;
+                    availabilityHtml += '<div class="avail-list-item"><span>✅ ' + rName(room) + ' (' + dateStr +
+                        ', ' + item.nights + ' ' + t('nights') + ')</span> <span class="avail-free">' + t(
+                        'free') + '</span></div>';
+                } else {
+                    allAvailable = false;
+                    availabilityHtml += '<div class="avail-list-item"><span>❌ ' + rName(room) + ' (' + dateStr +
+                        ', ' + item.nights + ' ' + t('nights') + ')</span> <span class="avail-busy">' + t(
+                        'busy') + '</span></div>';
+                }
+            });
+            
+            if (infoDiv) {
+                infoDiv.innerHTML = availabilityHtml;
+                infoDiv.style.display = 'block';
+            }
+            
+            if (totDiv) {
+                if (selectedRooms.length === 0) {
+                    totDiv.textContent = '⚠️ ' + t('bookSelRoom');
+                } else if (!allAvailable) {
+                    totDiv.textContent = '❌ ' + t('noRooms');
+                } else {
+                    totDiv.textContent = t('totalLabel') + ' ' + totalPrice.toLocaleString() + ' ₸ (' + selectedRooms
+                        .length + ' ' + t('available') + ')';
+                }
+            }
+        }
+
+        function validatePhone(phone) {
+            var digits = phone.replace(/\D/g, '');
+            return digits.length >= 10;
+        }
+
+        async function submitGroupBooking() {
+            var guests = parseInt(document.getElementById('bGuests').value);
+            var name = document.getElementById('bName').value.trim();
+            var phone = document.getElementById('bPhone').value.trim();
+            var comm = document.getElementById('bComm').value.trim();
+
+            if (!name) { showToast('👤 ' + t('bookName') + ' обязательно', 'error'); return; }
+            if (!validatePhone(phone)) {
+                showToast('📞 ' + t('bookPhone') + ' должен содержать минимум 10 цифр', 'error');
+                return;
+            }
+            if (selectedRooms.length === 0) {
+                showToast('⚠️ ' + t('bookSelRoom'), 'error');
+                return;
+            }
+
+            var allAvailable = true;
+            var totalPrice = 0;
+            var roomNames = [];
+
+            for (var idx = 0; idx < selectedRooms.length; idx++) {
+                var item = selectedRooms[idx];
+                var room = ROOMS.find(function(r) { return r.id === item.rid; });
+                if (!room) continue;
+
+                var available = true;
+                var d = new Date(item.date);
+                for (var i = 0; i < item.nights; i++) {
+                    var dateStr = d.toISOString().split('T')[0];
+                    if (realAvail(item.rid, dateStr) <= 0) {
+                        available = false;
+                        break;
+                    }
+                    d.setDate(d.getDate() + 1);
+                }
+
+                if (!available) {
+                    allAvailable = false;
+                    showToast('❌ ' + rName(room) + ' ' + t('noRooms'), 'error');
+                    return;
+                }
+
+                totalPrice += room.price * item.nights;
+                var dateObj = new Date(item.date);
+                roomNames.push(rName(room) + ' (' + dateObj.toLocaleDateString() + ', ' + item.nights + ' ' + t(
+                    'nights') + ')');
+            }
+
+            if (!allAvailable) return;
+
+            var bookingId = 'BK' + Date.now().toString(36).toUpperCase();
+
+            var bookingData = {
+                id: bookingId,
+                rid: selectedRooms.map(function(item) { return item.rid; }).join(','),
+                rname: roomNames.join(' + '),
+                date: selectedRooms[0].date,
+                gname: name,
+                phone: phone,
+                guests: guests,
+                extra: 0,
+                nights: selectedRooms.reduce(function(sum, item) { return sum + item.nights; }, 0),
+                total: totalPrice,
+                comm: comm,
+                st: 'ok',
+                at: new Date().toISOString(),
+                rooms: selectedRooms
+            };
+
+            for (var idx = 0; idx < selectedRooms.length; idx++) {
+                var item = selectedRooms[idx];
+                var d = new Date(item.date);
+                for (var i = 0; i < item.nights; i++) {
+                    var dateStr = d.toISOString().split('T')[0];
+                    if (avails[item.rid] && avails[item.rid][dateStr] !== undefined) {
+                        avails[item.rid][dateStr] = Math.max(0, avails[item.rid][dateStr] - 1);
+                    } else if (googleData && googleData[item.rid] && googleData[item.rid][dateStr] !== undefined) {
+                        googleData[item.rid][dateStr] = Math.max(0, googleData[item.rid][dateStr] - 1);
+                    }
+                    d.setDate(d.getDate() + 1);
+                }
+            }
+
+            bookings.push(bookingData);
+
+            // Отправка в Telegram
+            const msg = formatBookingMessage(bookingData);
+            await sendTelegramMessage(msg);
+
+            // Запись в Google Таблицу
+            await saveBookingToSheet(bookingData);
+
+            closeModal('bookingModal');
+            renderRooms();
+            updateQuickAvail();
+            showVoucher(bookingId);
+        }
+
+        // ===== ВАУЧЕР (с датой выезда) =====
+        function showVoucher(bookingId) {
+            var b = bookings.find(function(x) { return x.id === bookingId; });
+            if (!b) return;
+            
+            // Вычисляем дату выезда
+            var checkIn = new Date(b.date);
+            var checkOut = new Date(checkIn);
+            checkOut.setDate(checkOut.getDate() + b.nights);
+            
+            var modal = document.getElementById('bookingModal');
+            var content = document.getElementById('bookingModalContent');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            content.innerHTML = '' +
+                '<div class="voucher-box">' +
+                '<h3>🎫 ' + t('voucherTitle') + '</h3>' +
+                '<div class="voucher-row"><span class="voucher-label">ID:</span><span class="voucher-value">' + b
+                .id + '</span></div>' +
+                '<div class="voucher-row"><span class="voucher-label">' + t('voucherRoom') +
+                ':</span><span class="voucher-value">' + b.rname + '</span></div>' +
+                '<div class="voucher-row"><span class="voucher-label">' + t('voucherDate') +
+                ':</span><span class="voucher-value">' + b.date + '</span></div>' +
+                '<div class="voucher-row"><span class="voucher-label">📅 ' + t('voucherCheckOut') +
+                ':</span><span class="voucher-value">' + checkOut.toISOString().split('T')[0] + '</span></div>' +
+                '<div class="voucher-row"><span class="voucher-label">' + t('voucherNights') +
+                ':</span><span class="voucher-value">' + b.nights + '</span></div>' +
+                '<div class="voucher-row"><span class="voucher-label">' + t('voucherGuests') +
+                ':</span><span class="voucher-value">' + b.guests + ' (' + b.gname + ')</span></div>' +
+                '<div class="voucher-row"><span class="voucher-label">📞 ' + t('bookPhone') +
+                ':</span><span class="voucher-value">' + b.phone + '</span></div>' +
+                '<div class="voucher-row"><span class="voucher-label">' + t('voucherTotal') +
+                ':</span><span class="voucher-value" style="color:var(--gold);font-weight:700;font-size:1.1rem;">' +
+                b.total.toLocaleString() + ' ₸</span></div>' +
+                '<div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.1);">' +
+                '<strong>📋 ' + t('voucherRules') + ':</strong>' +
+                '<p style="color:rgba(255,255,255,0.55);font-size:0.75rem;margin-top:4px;">' + t('voucherRulesText') +
+                '</p>' +
+                '<p style="color:rgba(255,255,255,0.55);font-size:0.75rem;">' + t('voucherTransfer') + '</p>' +
+                '<p style="color:rgba(255,255,255,0.55);font-size:0.75rem;">' + t('voucherBreakfast') + '</p>' +
+                '<p style="color:rgba(255,255,255,0.55);font-size:0.75rem;">' + t('voucherCheckIn') + '</p>' +
+                '</div>' +
+                '<button class="btn-download-voucher" onclick="downloadVoucher(\'' + b.id +
+                '\')">' + t('downloadVoucher') + '</button>' +
+                '<button class="btn-submit" style="margin-top:8px;background:#25D366;" onclick="closeModal(\'bookingModal\');showToast(\'' +
+                t('bookedOk') + '\',\'success\');">✅ Закрыть</button>' +
+                '</div>';
+        }
+
+        function downloadVoucher(bookingId) {
+            var b = bookings.find(function(x) { return x.id === bookingId; });
+            if (!b) return;
+            
+            var checkOut = new Date(b.date);
+            checkOut.setDate(checkOut.getDate() + b.nights);
+            
+            var text = '' +
+                '🎫 ' + t('voucherTitle') + '\n' +
+                '=================================\n' +
+                'ID: ' + b.id + '\n' +
+                t('voucherRoom') + ': ' + b.rname + '\n' +
+                t('voucherDate') + ': ' + b.date + '\n' +
+                t('voucherCheckOut') + ': ' + checkOut.toISOString().split('T')[0] + '\n' +
+                t('voucherNights') + ': ' + b.nights + '\n' +
+                t('voucherGuests') + ': ' + b.guests + ' (' + b.gname + ')\n' +
+                '📞 ' + t('bookPhone') + ': ' + b.phone + '\n' +
+                t('voucherTotal') + ': ' + b.total.toLocaleString() + ' ₸\n\n' +
+                '📋 ' + t('voucherRules') + ':\n' +
+                t('voucherRulesText') + '\n' +
+                t('voucherTransfer') + '\n' +
+                t('voucherBreakfast') + '\n' +
+                t('voucherCheckIn') + '\n\n' +
+                '© 2026 PANA KOLSAY\n' +
+                '+7 700 836 8964';
+
+            var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'PANA_KOLSAY_' + b.id + '.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('✅ Ваучер скачан!', 'success');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = '';
+            if (id === 'photoModal') {
+                isPhotoModalOpen = false;
+            }
+        }
+
+        // ===== ФОТО =====
+        function openPhotoModal(rid, idx) {
+            var r = ROOMS.find(function(room) { return room.id === rid; });
+            if (!r) return;
+            photoSet = r.photos;
+            photoIdx = idx;
+            document.getElementById('modalPhoto').src = photoSet[idx];
+            document.getElementById('photoCounter').textContent = (idx + 1) + '/' + photoSet.length;
+            document.getElementById('photoModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            isPhotoModalOpen = true;
+        }
+
+        function closePhotoModal() {
+            closeModal('photoModal');
+            document.body.style.overflow = '';
+            isPhotoModalOpen = false;
+        }
+
+        function navigatePhoto(d) {
+            photoIdx = (photoIdx + d + photoSet.length) % photoSet.length;
+            document.getElementById('modalPhoto').src = photoSet[photoIdx];
+            document.getElementById('photoCounter').textContent = (photoIdx + 1) + '/' + photoSet.length;
+        }
+
+        // ===== ОБРАБОТЧИКИ =====
+        document.addEventListener('touchstart', function(e) {
+            if (isPhotoModalOpen) {
+                var touch = e.changedTouches[0];
+                touchStartX = touch.screenX;
+                touchStartY = touch.screenY;
+                isSwiping = true;
+            }
+        }, { passive: true });
+
+        document.addEventListener('touchmove', function(e) {
+            if (isPhotoModalOpen && isSwiping) {
+                var touch = e.changedTouches[0];
+                var diffX = touchStartX - touch.screenX;
+                var diffY = touchStartY - touch.screenY;
+                if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 20) {
+                    e.preventDefault();
+                }
+            }
+        }, { passive: false });
+
+        document.addEventListener('touchend', function(e) {
+            if (isPhotoModalOpen && isSwiping) {
+                var touch = e.changedTouches[0];
+                var diffX = touchStartX - touch.screenX;
+                var diffY = touchStartY - touch.screenY;
+                if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+                    navigatePhoto(diffX > 0 ? 1 : -1);
+                }
+                isSwiping = false;
+            }
+        }, { passive: true });
+
+        document.addEventListener('keydown', function(e) {
+            if (isPhotoModalOpen) {
+                if (e.key === 'ArrowRight') navigatePhoto(1);
+                if (e.key === 'ArrowLeft') navigatePhoto(-1);
+                if (e.key === 'Escape') {
+                    closePhotoModal();
+                }
+            }
+        });
+
+        document.getElementById('photoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePhotoModal();
+            }
+        });
+
+        // ===== ФИЛЬТРЫ =====
+        document.getElementById('filterBar').addEventListener('click', function(e) {
+            if (e.target.classList.contains('filter-btn')) {
+                this.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+                e.target.classList.add('active');
+                curFilter = e.target.dataset.filter;
+                renderRooms();
+            }
+        });
+
+        // ===== JIVO (только чат, без почты) =====
+        function connectOperator() {
+            if (!jivoLoaded) {
+                var script = document.createElement('script');
+                script.src = '//code.jivo.ru/widget/sfanjIPwr0';
+                script.async = true;
+                script.onload = function() {
+                    jivoLoaded = true;
+                    if (typeof jivo_api !== 'undefined') {
+                        jivo_api.open();
+                    }
+                };
+                document.head.appendChild(script);
+                setTimeout(function() {
+                    if (!jivoLoaded) {
+                        window.open('https://wa.me/77018615121', '_blank');
+                    }
+                }, 3000);
+            } else {
+                if (typeof jivo_api !== 'undefined') {
+                    jivo_api.open();
+                } else {
+                    window.open('https://wa.me/77018615121', '_blank');
+                }
+            }
+            showToast('👩‍💼 ' + t('operator'), 'info');
+        }
+
+        // ===== ЯЗЫКИ =====
+        function switchLanguage(lang) {
+            curLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(function(b) { b.classList.remove('active'); });
+            document.querySelector('.lang-btn[data-lang="' + lang + '"]').classList.add('active');
+
+            document.getElementById('btnA11y').textContent = isHighContrast ? '🌙 Обычная версия' : t('a11yBtn');
+            document.getElementById('factLake').textContent = t('factLake');
+            document.getElementById('factHeight').textContent = t('factHeight');
+            document.getElementById('factDrive').textContent = t('factDrive');
+            document.getElementById('factWifi').textContent = t('factWifi');
+            document.getElementById('btnWaText').textContent = t('btnWa');
+            document.getElementById('btnIgText').textContent = t('btnIg');
+            document.getElementById('btnPhText').textContent = t('btnPh');
+            document.getElementById('btnBookText').textContent = t('btnBook');
+
+            document.getElementById('roomsTitle').textContent = t('roomsTitle');
+            document.getElementById('bookingFormTitle').textContent = t('bookingFormTitle');
+            document.getElementById('lblCheckIn').textContent = t('lblCheckIn');
+            document.getElementById('lblGuests').textContent = t('lblGuests');
+            document.getElementById('lblNights').textContent = t('lblNights');
+            document.getElementById('mapTitle').textContent = t('mapTitle');
+
+            document.querySelector('.map-btn-2gis').innerHTML = '<i class="fas fa-map"></i> 2GIS';
+            document.querySelector('.map-btn-yandex').innerHTML = '<i class="fas fa-map"></i> Яндекс';
+            document.querySelector('.map-btn-google').innerHTML = '<i class="fas fa-map"></i> Google';
+            document.getElementById('videoTitle').textContent = t('videoTitle');
+            document.getElementById('rulesTitle').textContent = t('rulesTitle');
+            document.getElementById('rulesSubTitle').innerHTML =
+                '<i class="fas fa-file-contract"></i> ' + t('rulesSubTitle');
+            document.getElementById('rule1Title').textContent = t('rule1Title');
+            document.getElementById('rule1Text').textContent = t('rule1Text');
+            document.getElementById('rule2Title').textContent = t('rule2Title');
+            document.getElementById('rule2Text').innerHTML = t('rule2Text');
+            document.getElementById('rule3Title').textContent = t('rule3Title');
+            document.getElementById('rule3Text').textContent = t('rule3Text');
+            document.getElementById('rule4Title').textContent = t('rule4Title');
+            document.getElementById('rule4Text').textContent = t('rule4Text');
+            document.getElementById('rule5Title').textContent = t('rule5Title');
+            document.getElementById('rule5Text').textContent = t('rule5Text');
+            document.getElementById('faqTitle').innerHTML =
+                '<i class="fas fa-question-circle"></i> ' + t('faqTitle');
+            document.getElementById('faq1Q').innerHTML = t('faq1Q') + ' <i class="fas fa-chevron-down"></i>';
+            document.getElementById('faq1A').textContent = t('faq1A');
+            document.getElementById('faq2Q').innerHTML = t('faq2Q') + ' <i class="fas fa-chevron-down"></i>';
+            document.getElementById('faq2A').textContent = t('faq2A');
+            document.getElementById('faq3Q').innerHTML = t('faq3Q') + ' <i class="fas fa-chevron-down"></i>';
+            document.getElementById('faq3A').textContent = t('faq3A');
+            document.getElementById('faq4Q').innerHTML = t('faq4Q') + ' <i class="fas fa-chevron-down"></i>';
+            document.getElementById('faq4A').textContent = t('faq4A');
+            document.getElementById('faq5Q').innerHTML = t('faq5Q') + ' <i class="fas fa-chevron-down"></i>';
+            document.getElementById('faq5A').textContent = t('faq5A');
+            document.getElementById('faq6Q').innerHTML = t('faq6Q') + ' <i class="fas fa-chevron-down"></i>';
+            document.getElementById('faq6A').textContent = t('faq6A');
+            document.getElementById('reviewsTitle').textContent = t('reviewsTitle');
+            document.getElementById('footerA11y').textContent = t('footerA11y');
+
+            document.getElementById('operatorLink').textContent = '👩‍💼 ' + t('operator');
+            document.getElementById('footerCopy').textContent = '© 2026 PANA KOLSAY · ' + t('location');
+
+            document.getElementById('filtAll').textContent = t('filtAll');
+            document.getElementById('filtStd').textContent = t('filtStd');
+            document.getElementById('filtMnt').textContent = t('filtMnt');
+            document.getElementById('filtLake').textContent = t('filtLake');
+            document.getElementById('filtTrp').textContent = t('filtTrp');
+            document.getElementById('filtDlx').textContent = t('filtDlx');
+            document.getElementById('filtLux').textContent = t('filtLux');
+            document.getElementById('filtGlp').textContent = t('filtGlp');
+
+            document.querySelectorAll('.lang-btn').forEach(function(b) { b.textContent = L[b.dataset.lang].langName; });
+
+            var btnBook = document.getElementById('btnOpenBookForm');
+            if (btnBook && btnBook.style.display !== 'none') {
+                var count = btnBook.getAttribute('data-rooms-count') || '';
+                btnBook.textContent = '📝 ' + t('btnBook') + (count ? ' (' + count + ' ' + t('available') + ')' : '');
+            }
+
+            var bookModTitle = document.getElementById('bookModTitle');
+            if (bookModTitle) bookModTitle.textContent = t('bookModTitle');
+
+            if (weatherLoaded) {
+                updateWeatherDisplay();
+            }
+
+            renderReviews();
+            renderRooms();
+            updateQuickAvail();
+            updateRoomAvailability();
+
+            if (document.getElementById('bookingModal').classList.contains('active')) {
+                var modalContent = document.getElementById('bookingModalContent');
+                if (modalContent) {
+                    var currentSelected = selectedRooms.slice();
+                    openBookingModal(null);
+                    selectedRooms = currentSelected;
+                    updateSelectedRoomsList();
+                    updateBookingForm();
+                }
+            }
+        }
+
+        document.getElementById('langSwitch').addEventListener('click', function(e) {
+            if (e.target.classList.contains('lang-btn')) {
+                switchLanguage(e.target.dataset.lang);
+            }
+        });
+
+        // ===== ПОГОДА =====
+        async function fetchWeather() {
+            try {
+                var r = await fetch(
+                    'https://api.open-meteo.com/v1/forecast?latitude=42.935&longitude=78.346&current_weather=true&timezone=Asia/Almaty'
+                );
+                if (!r.ok) throw new Error();
+                var d = await r.json();
+                var w = d.current_weather;
+                weatherData = {
+                    temp: Math.round(w.temperature),
+                    wind: Math.round(w.windspeed),
+                    code: w.weathercode,
+                    date: new Date().toISOString().split('T')[0]
+                };
+                weatherLoaded = true;
+                updateWeatherDisplay();
+            } catch (e) {
+                weatherData = { temp: 18, wind: 10, code: 0, date: new Date().toISOString().split('T')[0] };
+                weatherLoaded = true;
+                updateWeatherDisplay();
+            }
+        }
+
+        function getWeatherEmoji(code) {
+            if (code === undefined || code === null) return '🌤️';
+            if (code <= 1) return '☀️';
+            if (code <= 3) return '⛅';
+            if (code <= 20) return '🌧️';
+            if (code <= 30) return '❄️';
+            return '🌤️';
+        }
+
+        function updateWeatherDisplay() {
+            var emoji = getWeatherEmoji(weatherData.code);
+            var temp = weatherData.temp;
+            var wind = weatherData.wind;
+            var lang = curLang;
+            var dateStr = new Date().toLocaleDateString(lang === 'ru' ? 'ru' : lang === 'en' ? 'en' : 'kk', { day: 'numeric',
+                month: 'long' });
+
+            document.getElementById('weatherMiniText').innerHTML =
+                emoji + ' ' + t('weatherNow') + ': <span style="font-weight:700;">' + temp + t('weatherTemp') +
+                '</span> · ' + t('weatherWind') + ' ' + wind + ' ' + t('weatherSpeed') + ' · ' + dateStr;
+        }
+
+        // ===== ОТЗЫВЫ =====
+        function renderReviews() {
+            var container = document.getElementById('reviewsScroll');
+            var reviews = t('reviews');
+            var authors = t('reviewAuthors');
+            var html = '';
+            for (var i = 0; i < reviews.length; i++) {
+                var stars = '⭐⭐⭐⭐⭐';
+                html += '<div class="review-card"><div class="review-stars">' + stars +
+                    '</div><div class="review-text">"' + reviews[i] + '"</div><div class="review-author">— ' + authors[i] +
+                    '</div></div>';
+            }
+            container.innerHTML = html;
+        }
+
+        // ===== АВТООБНОВЛЕНИЕ =====
+        async function autoUpdateData() {
+            console.log('🔄 Автообновление данных (60 сек)...');
+            const newData = await loadFromGoogleSheet();
+            if (newData && Object.keys(newData).length > 0) {
+                googleData = newData;
+                renderRooms();
+                updateQuickAvail();
+                updateRoomAvailability();
+                console.log('✅ Данные обновлены автоматически');
+            } else {
+                console.warn('⚠️ Новые данные не загружены');
+            }
+        }
+
+        // ===== ИНИЦИАЛИЗАЦИЯ =====
+        (async function() {
+            try {
+                // Загружаем конфигурацию Telegram
+                await loadTelegramConfig();
+                
+                if (localStorage.getItem('pana_high_contrast') === '1') {
+                    isHighContrast = true;
+                    document.body.classList.add('high-contrast');
+                    document.getElementById('btnA11y').textContent = '🌙 Обычная версия';
+                    document.getElementById('btnA11y').classList.add('active-high-contrast');
+                }
+
+                googleData = await loadFromGoogleSheet();
+                if (googleData && Object.keys(googleData).length > 0) {
+                    console.log('✅ Данные загружены из Google Таблицы');
+                } else {
+                    console.warn('⚠️ Данные из Google Таблицы не загружены');
+                }
+
+                var today = new Date().toISOString().split('T')[0];
+                document.getElementById('quickCheckIn').value = today;
+                document.getElementById('quickCheckIn').setAttribute('min', today);
+
+                await fetchWeather();
+                renderReviews();
+                switchLanguage('ru');
+
+                setTimeout(function() {
+                    document.getElementById('loader').classList.add('hidden');
+                }, 500);
+
+                if (autoUpdateInterval) clearInterval(autoUpdateInterval);
+                autoUpdateInterval = setInterval(autoUpdateData, 60000);
+
+                setInterval(fetchWeather, 600000);
+
+                document.addEventListener('visibilitychange', function() {
+                    if (!document.hidden) {
+                        console.log('🔄 Обновление данных при возврате на вкладку...');
+                        autoUpdateData();
+                    }
+                });
+
+            } catch (error) {
+                console.error('Ошибка инициализации:', error);
+                document.getElementById('loader').classList.add('hidden');
+            }
+        })();
+    </script>
 
 </body>
 </html>
