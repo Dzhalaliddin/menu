@@ -58,3 +58,6 @@ main{max-width:1180px;margin:0 auto;padding:0 22px 130px;position:relative;z-ind
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 #nv{flex-wrap:wrap;height:auto}#lgs{display:inline-flex;gap:4px}#city{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:4px}#city option{color:#000}
+#nv #lgs{margin-left:auto}
+#city{border:1px solid rgba(160,110,60,.25);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer;margin-right:8px}
+#nv{min-height:58px}
