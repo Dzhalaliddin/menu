@@ -27,8 +27,8 @@ $('#al').onclick=()=>cn_.scrollBy({left:-320,behavior:'smooth'});$('#ar').onclic
 let dx=0,ds=0,dd=0;cn_.onmousedown=e=>{dd=1;cn_.moved=0;dx=e.clientX;ds=cn_.scrollLeft;cn_.classList.add('dg')};addEventListener('mouseup',()=>{dd=0;cn_.classList.remove('dg')});addEventListener('mousemove',e=>{if(dd){if(Math.abs(e.clientX-dx)>5)cn_.moved=1;cn_.scrollLeft=ds-(e.clientX-dx)}});
 $('#q').oninput=e=>{Q=e.target.value;draw()};
 window.onlang=()=>{L=I18N.l;draw();bar();lst();$('#mo').classList.remove('on')};
-$('#bq').onclick=()=>CITY=='Shymkent'?location.href='banquet/':toast('Банкетное меню этого города ещё не добавлено');
-$('#city').value=CITY;$('#city').onchange=e=>location.href='../'+e.target.value+'/';
+$('#bq').onclick=()=>CITY=='Shymkent'?location.href='Shymkent-banquet.html':toast('Банкетное меню этого города ещё не добавлено');
+$('#city').value=CITY;$('#city').onchange=e=>location.href=e.target.value+'.html';
 $('#th').onclick=()=>{const h=document.documentElement,d=h.dataset.theme?h.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;h.dataset.theme=d?'light':'dark';$('#th').textContent=d?'☾':'☀'};
 $('#th').textContent=matchMedia('(prefers-color-scheme:dark)').matches?'☀':'☾';
 document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.cd');if(!c)return;const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');c.style.transform=`perspective(900px) rotateX(${(.5-y/r.height)*6}deg) rotateY(${(x/r.width-.5)*6}deg) translateY(-4px)`});
