@@ -71,14 +71,15 @@ float fb(vec2 p){float s=0.,k=.5;for(int i=0;i<5;i++){s+=k*n(p);p=mat2(1.6,1.2,-
 void main(){vec4 M=texture2D(m,v);vec2 push=(M.gb-.502)*.6;
 vec2 p=vec2(v.x*a,v.y)*2.2-push*2.;
 vec2 q=vec2(fb(p+vec2(0.,-t*.12)),fb(p+vec2(5.2,-t*.15)));
-vec2 r=vec2(fb(p+2.5*q+vec2(1.7,-t*.22)),fb(p+2.5*q+vec2(8.3,-t*.18)));
-float f=fb(p+2.2*r+vec2(0.,-t*.2));
+vec2 r=vec2(fb(p+1.7*q+vec2(1.7,-t*.16)),fb(p+1.7*q+vec2(8.3,-t*.13)));
+float f=fb(p+1.5*r+vec2(0.,-t*.15));
 float body=smoothstep(.36,.82,f);
 float wisp=pow(1.-abs(2.*fb(p*1.6+3.*r+vec2(0.,-t*.3))-1.),7.)*smoothstep(.3,.65,f);
 float d=body*.7+wisp*.35;
 d*=mix(1.,.35,smoothstep(.45,1.,v.y));
-d*=1.-M.r;
-d=clamp(d,0.,.75);
+float zone=clamp(smoothstep(.14,.47,abs(v.x-.53))+(1.-smoothstep(0.,.35,v.y))*.3,0.,1.);
+d*=zone*mix(.25,1.,smoothstep(.32,.62,fb(vec2(v.x*a,v.y)*1.4+vec2(t*.02,-t*.05))));
+d=clamp(d,0.,.6);
 vec3 col=mix(vec3(.62,.57,.54),vec3(.95,.93,.91),clamp(wisp+body*.4,0.,1.));
 gl_FragColor=vec4(col*d,d);}`;
 const sh=(type,src)=>{const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o};
@@ -97,9 +98,6 @@ if(x<0||x>1||y<0||y>1){lx=null;return}
 const dx=lx===null?0:x-lx,dy=ly===null?0:y-ly;lx=x;ly=y;const asp=b.width/b.height,R=Math.min(130,b.width*.18)/b.height;
 for(let j=0;j<H;j++)for(let i=0;i<W;i++){const ex=(i/(W-1)-x)*asp,ey=j/(H-1)-y,d=Math.sqrt(ex*ex+ey*ey)/R;if(d<1){const k=(1-d)*(1-d),n=j*W+i;
 clr[n]=Math.min(1,clr[n]+k*.6);vx[n]=Math.max(-.5,Math.min(.5,vx[n]+dx*k*8));vy[n]=Math.max(-.5,Math.min(.5,vy[n]+dy*k*8))}}}
-addEventListener('pointermove',ev=>stir(ev.clientX,ev.clientY),{passive:true});
-addEventListener('pointerdown',ev=>{lx=null;stir(ev.clientX,ev.clientY)},{passive:true});
-addEventListener('touchmove',ev=>stir(ev.touches[0].clientX,ev.touches[0].clientY),{passive:true});
 const rs=()=>{const k=innerWidth<700?.4:.55;c.width=Math.max(1,c.offsetWidth*k);c.height=Math.max(1,c.offsetHeight*k);gl.viewport(0,0,c.width,c.height)};rs();addEventListener('resize',rs);
 (function f(now){requestAnimationFrame(f);if(scrollY>hero.offsetHeight)return;
 for(let n=0;n<W*H;n++){clr[n]*=.975;vx[n]*=.96;vy[n]*=.96;px[n*4]=clr[n]*255;px[n*4+1]=128+vx[n]*254;px[n*4+2]=128+vy[n]*254;px[n*4+3]=255}
