@@ -46,10 +46,10 @@ const mk=r=>({x:Math.random()*w,y:r?Math.random()*h:h+10,v:.3+Math.random()*.9,s
 draw();
 (()=>{const nav=$('#nv'),b=document.createElement('button'),p=document.createElement('aside'),s=document.createElement('div');
 b.id='hb';b.textContent='☰';b.setAttribute('aria-label','Выберите город');p.id='side';s.id='shade';
-p.innerHTML='<button id="sx0" aria-label="Закрыть">✕</button><h4>Выберите город</h4>'+[...$('#city').options].map(o=>`<a href="${o.value}.html" class="${o.value==CITY?'cur':''}">${{Almaty:'Алматы',Astana:'Астана',Shymkent:'Шымкент',Turkestan:'Туркестан'}[o.value]}</a>`).join('')+'<hr><a href="#c0">Меню</a><a href="#c10">Напитки</a><a href="#c14">На компанию</a>';
+p.innerHTML='<button id="sx0" aria-label="Закрыть">✕</button><h4>Выберите город</h4>'+[...$('#city').options].map(o=>`<a href="${o.value}.html" class="${o.value==CITY?'cur':''}">${{Almaty:'Алматы',Astana:'Астана',Shymkent:'Шымкент',Turkestan:'Туркестан'}[o.value]}</a>`).join('')+'<hr><div id="cats"></div>';
 nav.prepend(b);document.body.append(s,p);
 const open=v=>{p.classList.toggle('on',v);s.classList.toggle('on',v)};
-b.onclick=()=>open(true);s.onclick=()=>open(false);p.onclick=e=>{if(e.target.closest('a,#sx0'))open(false)};
+b.onclick=()=>{p.querySelector('#cats').innerHTML=C.map((c,i)=>`<a href="#c${i}">${cn(c)}</a>`).join('');open(true)};s.onclick=()=>open(false);p.onclick=e=>{if(e.target.closest('a,#sx0'))open(false)};
 addEventListener('keydown',e=>{if(e.key=='Escape')open(false)})})();
 (()=>{const w=document.createElement('button');w.className='bt';w.id='wa';w.textContent='Отправить в WhatsApp';$('#cp').before(w);
 w.onclick=()=>{let s=0,t='Sandyq · '+RU+'\nЗаказ:\n';for(const k in cart){const[c,i,v]=k.split('.'),x=C[c][2][i],sum=cart[k]*x[2][v];s+=sum;t+=`${cart[k]} × ${x[0]}${x[3]?' ('+x[3][v]+')':''} — ${fm(sum)}\n`}
