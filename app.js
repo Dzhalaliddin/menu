@@ -54,12 +54,54 @@ addEventListener('keydown',e=>{if(e.key=='Escape')open(false)})})();
 (()=>{const w=document.createElement('button');w.className='bt';w.id='wa';w.textContent='Отправить в WhatsApp';$('#cp').before(w);
 w.onclick=()=>{let s=0,t='Sandyq · '+RU+'\nЗаказ:\n';for(const k in cart){const[c,i,v]=k.split('.'),x=C[c][2][i],sum=cart[k]*x[2][v];s+=sum;t+=`${cart[k]} × ${x[0]}${x[3]?' ('+x[3][v]+')':''} — ${fm(sum)}\n`}
 if(!s)return toast('Пока пусто');t+=`Итого с обслуживанием 15%: ${fm(s*1.15)}`;location.href='https://wa.me/77018512141?text='+encodeURIComponent(t)}})();
-(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const e=$('#em'),c=document.createElement('canvas'),x=c.getContext('2d');if(!x)return;
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const e=$('#em'),c=document.createElement('canvas'),gl=c.getContext('webgl');if(!gl)return;
 c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none';e.before(c);
-const puff=document.createElement('canvas');puff.width=puff.height=256;const g=puff.getContext('2d'),r=g.createRadialGradient(128,128,0,128,128,128);
-r.addColorStop(0,'rgba(215,195,180,.55)');r.addColorStop(.5,'rgba(190,165,150,.2)');r.addColorStop(1,'rgba(180,150,135,0)');g.fillStyle=r;g.fillRect(0,0,256,256);
-let w,h;const rs=()=>{w=c.width=c.offsetWidth;h=c.height=c.offsetHeight};rs();addEventListener('resize',rs);
-const mk=age=>({x:Math.random(),age,v:.0012+Math.random()*.0012,s:120+Math.random()*180,o:Math.random()*6,d:Math.random()<.5?-1:1});
-const ps=Array.from({length:innerWidth<700?16:30},()=>mk(Math.random()));
-(function f(){requestAnimationFrame(f);if(scrollY>h)return;x.clearRect(0,0,w,h);ps.forEach((p,i)=>{p.age+=p.v;if(p.age>1)ps[i]=p=mk(0);const s=p.s*(.7+p.age*1.6),px=p.x*w+Math.sin(p.o+p.age*5)*50+p.d*p.age*80,py=h+60-p.age*h*.95;
-x.globalAlpha=Math.sin(Math.PI*p.age)*.32;x.drawImage(puff,px-s/2,py-s/2,s,s)})})()})();
+const hero=c.parentElement;
+const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 v;uniform float t,a;uniform sampler2D m;
+float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float s=0.,k=.5;for(int i=0;i<5;i++){s+=k*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;k*=.5;}return s;}
+void main(){vec4 M=texture2D(m,v);vec2 push=(M.gb-.502)*.6;
+vec2 p=vec2(v.x*a,v.y)*2.2-push*2.;
+vec2 q=vec2(fb(p+vec2(0.,-t*.12)),fb(p+vec2(5.2,-t*.15)));
+vec2 r=vec2(fb(p+2.5*q+vec2(1.7,-t*.22)),fb(p+2.5*q+vec2(8.3,-t*.18)));
+float f=fb(p+2.2*r+vec2(0.,-t*.2));
+float body=smoothstep(.36,.82,f);
+float wisp=pow(1.-abs(2.*fb(p*1.6+3.*r+vec2(0.,-t*.3))-1.),7.)*smoothstep(.3,.65,f);
+float d=body*.7+wisp*.35;
+d*=mix(1.,.35,smoothstep(.45,1.,v.y));
+d*=1.-M.r;
+d=clamp(d,0.,.75);
+vec3 col=mix(vec3(.62,.57,.54),vec3(.95,.93,.91),clamp(wisp+body*.4,0.,1.));
+gl_FragColor=vec4(col*d,d);}`;
+const sh=(type,src)=>{const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){c.remove();return}gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const at=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
+const W=96,H=54,clr=new Float32Array(W*H),vx=new Float32Array(W*H),vy=new Float32Array(W*H),px=new Uint8Array(W*H*4);
+gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
+[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR));
+const ut=gl.getUniformLocation(pr,'t'),ua=gl.getUniformLocation(pr,'a');
+let lx=null,ly=null;
+function stir(cx,cy){const b=c.getBoundingClientRect(),x=(cx-b.left)/b.width,y=1-(cy-b.top)/b.height;
+if(x<0||x>1||y<0||y>1){lx=null;return}
+const dx=lx===null?0:x-lx,dy=ly===null?0:y-ly;lx=x;ly=y;const asp=b.width/b.height,R=Math.min(130,b.width*.18)/b.height;
+for(let j=0;j<H;j++)for(let i=0;i<W;i++){const ex=(i/(W-1)-x)*asp,ey=j/(H-1)-y,d=Math.sqrt(ex*ex+ey*ey)/R;if(d<1){const k=(1-d)*(1-d),n=j*W+i;
+clr[n]=Math.min(1,clr[n]+k*.6);vx[n]=Math.max(-.5,Math.min(.5,vx[n]+dx*k*8));vy[n]=Math.max(-.5,Math.min(.5,vy[n]+dy*k*8))}}}
+addEventListener('pointermove',ev=>stir(ev.clientX,ev.clientY),{passive:true});
+addEventListener('pointerdown',ev=>{lx=null;stir(ev.clientX,ev.clientY)},{passive:true});
+addEventListener('touchmove',ev=>stir(ev.touches[0].clientX,ev.touches[0].clientY),{passive:true});
+const rs=()=>{const k=innerWidth<700?.4:.55;c.width=Math.max(1,c.offsetWidth*k);c.height=Math.max(1,c.offsetHeight*k);gl.viewport(0,0,c.width,c.height)};rs();addEventListener('resize',rs);
+(function f(now){requestAnimationFrame(f);if(scrollY>hero.offsetHeight)return;
+for(let n=0;n<W*H;n++){clr[n]*=.975;vx[n]*=.96;vy[n]*=.96;px[n*4]=clr[n]*255;px[n*4+1]=128+vx[n]*254;px[n*4+2]=128+vy[n]*254;px[n*4+3]=255}
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,px);
+gl.uniform1f(ut,(now||0)/1000%600);gl.uniform1f(ua,c.width/c.height);gl.drawArrays(gl.TRIANGLES,0,3)})()})();
