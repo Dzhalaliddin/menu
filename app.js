@@ -54,3 +54,12 @@ addEventListener('keydown',e=>{if(e.key=='Escape')open(false)})})();
 (()=>{const w=document.createElement('button');w.className='bt';w.id='wa';w.textContent='Отправить в WhatsApp';$('#cp').before(w);
 w.onclick=()=>{let s=0,t='Sandyq · '+RU+'\nЗаказ:\n';for(const k in cart){const[c,i,v]=k.split('.'),x=C[c][2][i],sum=cart[k]*x[2][v];s+=sum;t+=`${cart[k]} × ${x[0]}${x[3]?' ('+x[3][v]+')':''} — ${fm(sum)}\n`}
 if(!s)return toast('Пока пусто');t+=`Итого с обслуживанием 15%: ${fm(s*1.15)}`;location.href='https://wa.me/77018512141?text='+encodeURIComponent(t)}})();
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const e=$('#em'),c=document.createElement('canvas'),x=c.getContext('2d');if(!x)return;
+c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none';e.before(c);
+const puff=document.createElement('canvas');puff.width=puff.height=256;const g=puff.getContext('2d'),r=g.createRadialGradient(128,128,0,128,128,128);
+r.addColorStop(0,'rgba(215,195,180,.55)');r.addColorStop(.5,'rgba(190,165,150,.2)');r.addColorStop(1,'rgba(180,150,135,0)');g.fillStyle=r;g.fillRect(0,0,256,256);
+let w,h;const rs=()=>{w=c.width=c.offsetWidth;h=c.height=c.offsetHeight};rs();addEventListener('resize',rs);
+const mk=age=>({x:Math.random(),age,v:.0012+Math.random()*.0012,s:120+Math.random()*180,o:Math.random()*6,d:Math.random()<.5?-1:1});
+const ps=Array.from({length:innerWidth<700?16:30},()=>mk(Math.random()));
+(function f(){requestAnimationFrame(f);if(scrollY>h)return;x.clearRect(0,0,w,h);ps.forEach((p,i)=>{p.age+=p.v;if(p.age>1)ps[i]=p=mk(0);const s=p.s*(.7+p.age*1.6),px=p.x*w+Math.sin(p.o+p.age*5)*50+p.d*p.age*80,py=h+60-p.age*h*.95;
+x.globalAlpha=Math.sin(Math.PI*p.age)*.32;x.drawImage(puff,px-s/2,py-s/2,s,s)})})()})();
