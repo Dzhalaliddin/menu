@@ -72,3 +72,5 @@ main{max-width:1180px;margin:0 auto;padding:0 22px 130px;position:relative;z-ind
 #sx0{float:right;background:none;border:0;font-size:18px;color:inherit;cursor:pointer}
 .dw .bt.pr{display:block}
 .dw #wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff;font-weight:700}
+#nv>a{display:none}
+#cityname{font:700 20px "Cormorant Garamond",serif;color:var(--tx);background:none;border:0;cursor:pointer;margin-left:8px;white-space:nowrap}
