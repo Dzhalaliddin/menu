@@ -103,3 +103,4 @@ const rs=()=>{const k=innerWidth<700?.4:.55;c.width=Math.max(1,c.offsetWidth*k);
 for(let n=0;n<W*H;n++){clr[n]*=.975;vx[n]*=.96;vy[n]*=.96;px[n*4]=clr[n]*255;px[n*4+1]=128+vx[n]*254;px[n*4+2]=128+vy[n]*254;px[n*4+3]=255}
 gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,px);
 gl.uniform1f(ut,(now||0)/1000%600);gl.uniform1f(ua,c.width/c.height);gl.drawArrays(gl.TRIANGLES,0,3)})()})();
+(()=>{const n=document.createElement('button'),s=document.createElement('span');n.id='cityname';s.textContent=RU;n.append('📍 ',s);n.onclick=()=>$('#hb').click();$('#lg').after(n)})();
