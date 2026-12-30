@@ -91,3 +91,4 @@
 html.vt #lb{animation:none}
 #steam,#base{pointer-events:none}
 .dsh.hl[data-row="second0"]{transform:translateZ(14px) rotate(var(--r,0deg)) scale(1.05)}
+#nv>a#back{white-space:nowrap;flex:none}@media(max-width:420px){#nv>a#back{font-size:0;padding:7px 11px}#nv>a#back::before{content:"←";font-size:15px;line-height:1.2}}
