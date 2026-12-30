@@ -40,10 +40,13 @@ function wrap(s,f,z,mw,max){const tk=[];let b='';for(const c of s){if(c==' '){if
  if(o.length>max){o.length=max;let e=o[max-1];while(e.length>3&&wd(e+'…',f,z)>mw)e=e.slice(0,-1).trimEnd();o[max-1]=e+'…'}return o}
 /* ---------- фото ---------- */
 const IM={};const im=src=>IM[src]||(IM[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}));
-const bytes=(c,q)=>new Promise(r=>c.toBlob(async b=>r(new Uint8Array(await b.arrayBuffer())),'image/jpeg',q));
-const PC={};async function photo(src,w,h,rad,side){const k=[src,w|0,h|0,side].join('|');if(PC[k])return PC[k];const i=await im(src);if(!i||!i.naturalWidth)return null;const s=2.4,c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);const g=c.getContext('2d'),R=rad*s,X=c.width,Y=c.height;g.fillStyle=K.bg;g.fillRect(0,0,X,Y);
+/* toDataURL, а не toBlob: toBlob ждёт простоя браузера, до секунды на каждое фото */
+const bytes=(c,q)=>{const s=atob(c.toDataURL('image/jpeg',q).split(',')[1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+/* пауза, чтобы экран не замирал и полоса двигалась; setTimeout в фоновой вкладке ждёт секунду, MessageChannel нет */
+let lz=0;const rest=()=>{if(performance.now()-lz<45)return;return new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();lz=performance.now();r()};c.port2.postMessage(0)})};
+const PC={};async function photo(src,w,h,rad,side){const k=[src,w|0,h|0,side].join('|');if(PC[k])return PC[k];await rest();const i=await im(src);if(!i||!i.naturalWidth)return null;const s=2.4,c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);const g=c.getContext('2d'),R=rad*s,X=c.width,Y=c.height;g.fillStyle=K.bg;g.fillRect(0,0,X,Y);
  g.beginPath();const a=[1,side=='t'?1:0,0,side=='l'?1:0];/* углы: верх-лево, верх-право, низ-право, низ-лево */g.moveTo(a[0]?R:0,0);g.lineTo(a[1]?X-R:X,0);if(a[1])g.quadraticCurveTo(X,0,X,R);g.lineTo(X,Y);g.lineTo(a[3]?R:0,Y);if(a[3])g.quadraticCurveTo(0,Y,0,Y-R);g.lineTo(0,a[0]?R:0);if(a[0])g.quadraticCurveTo(0,0,R,0);g.clip();
- const z=Math.max(X/i.naturalWidth,Y/i.naturalHeight),dw=i.naturalWidth*z,dh=i.naturalHeight*z;g.imageSmoothingQuality='high';g.drawImage(i,(X-dw)/2,(Y-dh)/2,dw,dh);return PC[k]={k,b:await bytes(c,.8)}}
+ const z=Math.max(X/i.naturalWidth,Y/i.naturalHeight),dw=i.naturalWidth*z,dh=i.naturalHeight*z;g.imageSmoothingQuality='high';g.drawImage(i,(X-dw)/2,(Y-dh)/2,dw,dh);return PC[k]={k,b:bytes(c,.8)}}
 /* ---------- рисунок ---------- */
 function path(d,x,yy,k){const n=d.match(/[MLHVCZ]|-?\d+(?:\.\d+)?/g);let i=0,c='',px=0,py=0;const v=()=>+n[i++];while(i<n.length){if(/[A-Z]/.test(n[i]))c=n[i++];if(c=='M'){px=v();py=v();doc.moveTo(x+px*k,yy+py*k);c='L'}else if(c=='L'){px=v();py=v();doc.lineTo(x+px*k,yy+py*k)}else if(c=='H'){px=v();doc.lineTo(x+px*k,yy+py*k)}else if(c=='V'){py=v();doc.lineTo(x+px*k,yy+py*k)}else if(c=='C'){const a=[v(),v(),v(),v(),v(),v()];doc.curveTo(x+a[0]*k,yy+a[1]*k,x+a[2]*k,yy+a[3]*k,x+a[4]*k,yy+a[5]*k);px=a[4];py=a[5]}else if(c=='Z')doc.close()}doc.stroke()}
 const ORN=['M210 40L218 30L210 20L202 30Z','M210 20V8','M222 30C232 6 268 0 276 18C282 34 258 42 254 28C252 19 264 16 266 23','M198 30C188 6 152 0 144 18C138 34 162 42 166 28C168 19 156 16 154 23','M284 30H420','M136 30H0'];
@@ -98,7 +101,7 @@ async function cover(info,front){const c=document.createElement('canvas'),X=c.wi
  g.lineCap='round';for(const[k,w,a]of[[0,5,1],[-20,2,.7]]){top(k);q=g.createLinearGradient(0,ay,0,ay+ah);q.addColorStop(0,'#ffe2ae');q.addColorStop(.5,K.g2);q.addColorStop(.86,'rgba(232,183,106,0)');g.strokeStyle=q;g.globalAlpha=a;g.lineWidth=w;g.shadowColor='rgba(255,190,90,.8)';g.shadowBlur=k?0:18;g.stroke();g.shadowBlur=0;g.globalAlpha=1}}
  let q,s=front?7:19;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<90;i++){const x=rnd()*X,yy=rnd()*Y,r=2+rnd()*7,cx=Math.abs(x-X/2);if(front?cx<330&&(yy<620||yy>1380)||yy>1620:cx<430||yy>1560)continue;q=g.createRadialGradient(x,yy,0,x,yy,r*2.2);q.addColorStop(0,'rgba(255,214,140,'+(.35+rnd()*.5)+')');q.addColorStop(1,'rgba(255,120,40,0)');g.fillStyle=q;g.fillRect(x-r*3,yy-r*3,r*6,r*6)}
  const lg=await im('img/logo.png');if(lg&&lg.naturalWidth){const l=document.createElement('canvas');l.width=lg.naturalWidth;l.height=lg.naturalHeight;const e=l.getContext('2d');e.drawImage(lg,0,0);e.globalCompositeOperation='source-in';q=e.createLinearGradient(0,0,0,l.height);q.addColorStop(0,'#ffe2ae');q.addColorStop(1,'#e8a45a');e.fillStyle=q;e.fillRect(0,0,l.width,l.height);const h=176,w=h*l.width/l.height;g.drawImage(l,(X-w)/2,front?92:150,w,h)}
- const J=await bytes(c,.86);if(!front)return J;doc.addImage(J,'JPEG',0,0,W,H,'cover');const c0=W/2;
+ const J=bytes(c,.86);if(!front)return J;doc.addImage(J,'JPEG',0,0,W,H,'cover');const c0=W/2;
  put((BR+' · '+info.city).toUpperCase(),c0,160,'b',9.5,K.or,'c',2.6);put(I18N.T('Меню'),c0,238,'c',L=='zh'?76:88,K.cr,'c');put(t('k'),c0,276,'i',19,K.g2,'c');
  const yy=H-128;put(info.addr,c0,yy,'c',19,K.cr,'c');let z=yy+16;if(info.note){put(info.note,c0,z,'n',9,K.or,'c');z+=15}put(info.tel,c0,z+6,'b',11.5,K.g2,'c');doc.link(c0-70,z-6,140,18,{url:'tel:+'+PHONE});
  doc.setDrawColor(K.gd);doc.setLineWidth(.6);doc.line(M,H-52,W-M,H-52);put((info.date?t('d')+info.date:t('q')),M,H-35,'n',8.6,K.cr);put(I18N.T('Обслуживание 15%'),W-M,H-35,'n',8.6,K.cr,'r');tick()}
@@ -110,13 +113,13 @@ function back(info,bg){doc.addPage();doc.addImage(bg,'JPEG',0,0,W,H,'back');cons
 /* ---------- сборка ---------- */
 let done=0,all=1,cb=()=>{};const tick=(n=1)=>{done+=n;cb(Math.min(1,done/all))};
 const info=()=>{const q=(s,r=document)=>{const e=r.querySelector(s);return e?e.textContent.trim():''},l=document.querySelector('#loc');return{city:I18N.T(RU),addr:q('.ad span',l),note:q('.ad small',l),tel:'+7 701 851 21 41'.replace(/.*/,q('a[href^="tel:"] span',l)||'+'+PHONE),map:(l.querySelector('#map')||{}).href,al:I18N.T('Если у вас есть аллергия на определённые продукты, пожалуйста, сообщите об этом официанту. Фактическая подача блюда может отличаться от изображения. Обслуживание 15% · Qyzmet körsetý 15%.')}};
-async function build(on){cb=on;L=I18N.l;done=0;pages=[];cb(.02);
+async function build(on){let hi=0;cb=k=>{if(k>hi)on(hi=k)};L=I18N.l;done=0;pages=[];cb(.02);
  const F=['c','i','n','b'].concat(L=='zh'?['z']:[]);const[,,...B]=await Promise.all([js('vendor/jspdf-4.2.1.min.js',()=>window.jspdf),js('vendor/qrcode-2.0.4.min.js',()=>window.qrcode),...F.map(f=>ttf(FN[f]))]);
  doc=new jspdf.jsPDF({unit:'pt',format:'a4',compress:true,putOnlyUsedFonts:true});F.forEach((f,i)=>{doc.addFileToVFS(FN[f]+'.ttf',B[i]);doc.addFont(FN[f]+'.ttf',f,'normal')});doc.setFont('n','normal');
  const D=await data(),I=info(),now=new Date();I.date=D.live?new Intl.DateTimeFormat({en:'en-GB',zh:'zh-CN'}[L]||'ru-RU',{timeZone:'Asia/Almaty',day:'2-digit',month:L=='en'?'short':'2-digit',year:'numeric'}).format(now):'';
  all=1+D.cats.reduce((a,c)=>a+c.it.filter(x=>x.i).length,0)+2;D.cats.forEach(c=>c.it.forEach(x=>x.i&&im(x.i)));cb(.06);
  doc.setProperties({title:BR+' · '+I.city+' · '+I18N.T('Меню'),author:BR,subject:I.date?t('d')+I.date:''});doc.setLanguage({ru:'ru',kz:'kk',en:'en',zh:'zh-CN'}[L]);
- await cover(I,1);BL=[];for(const c of D.cats){await section(c);await new Promise(r=>setTimeout(r))}await flush();back(I,await cover(I,0));
+ await cover(I,1);BL=[];for(const c of D.cats){await section(c);await rest()}await flush();back(I,await cover(I,0));
  const N=pages.length;pages.forEach((p,i)=>{doc.setPage(p);doc.setDrawColor(K.gd);doc.setLineWidth(.5);doc.line(M,H-34,W-M,H-34);put(BR+' · '+I.city,M,H-20,'n',7.6,K.mu);put(String(i+1),W/2,H-19.5,'c',12,K.gd,'c');put(I.tel,W-M,H-20,'n',7.6,K.mu,'r')});tick(9);
  const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Almaty'}).format(now);return{blob:doc.output('blob'),name:BR.replace(' ','-')+'-'+CITY+'-menu-'+day+(L=='ru'?'':'-'+L)+'.pdf',pages:N+2,live:D.live}}
 /* ---------- окно ---------- */
