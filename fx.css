@@ -1,0 +1,81 @@
+/* ===== Sandyq: анимации ===== */
+@view-transition{navigation:auto}
+/* --- открытие сундука --- */
+html.intro body::after{content:"";position:fixed;inset:0;background:#120a06;z-index:998;animation:fxoff 0s 5s forwards}@keyframes fxoff{to{visibility:hidden}}
+#chest{position:fixed;inset:0;z-index:999;overflow:hidden;perspective:1400px;cursor:pointer}
+#chest .lid,#chest .box{position:absolute;left:0;right:0;height:50.2%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 2px,transparent 2px 120px),radial-gradient(120% 160% at 50% 100%,#4a1f0f,#1c0d07 70%)}
+#chest .lid{top:0;transform-origin:50% 0;border-bottom:3px solid #d8a24e;animation:lid 1s 1.25s cubic-bezier(.7,0,.2,1) forwards}
+#chest .box{bottom:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 2px,transparent 2px 120px),radial-gradient(120% 160% at 50% 0,#4a1f0f,#1c0d07 70%);border-top:3px solid #d8a24e;animation:box 1s 1.25s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes lid{to{transform:translateY(-102%) rotateX(38deg)}}@keyframes box{to{transform:translateY(102%)}}
+#chest .ray{position:absolute;left:-10%;right:-10%;top:50%;height:60vh;margin-top:-30vh;background:radial-gradient(50% 50% at 50% 50%,rgba(255,190,96,.95),rgba(255,120,40,.35) 45%,transparent 72%);transform:scaleY(.01);opacity:0;animation:ray 1.3s 1s ease-out forwards}
+@keyframes ray{35%{opacity:1;transform:scaleY(.12)}100%{opacity:0;transform:scaleY(2.4)}}
+#chest .mk{position:absolute;left:50%;top:50%;width:min(440px,86vw);translate:-50% -50%;text-align:center;animation:mk .5s 1.15s ease-in forwards}@keyframes mk{to{opacity:0;scale:1.25}}
+#chest .mk img{width:104px;padding:16px;border-radius:26px;background:#f6ebdb;box-shadow:0 0 0 2px #d8a24e,0 0 60px rgba(255,170,80,.45);animation:seal .7s cubic-bezier(.2,1.5,.4,1) backwards}@keyframes seal{from{opacity:0;scale:.4;rotate:-25deg}}
+#chest .orn2{color:#e8b76a;margin:18px auto 0}
+/* --- орнамент «қошқар мүйіз» --- */
+.orn2{display:block;width:min(420px,100%);height:44px;color:var(--gd);overflow:visible}
+.orn2 path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fx .orn2 path{stroke-dasharray:1;stroke-dashoffset:1}.fx .in>.orn2 path,.fx .orn2.in path,#chest .orn2 path{animation:drw 1.5s .1s cubic-bezier(.6,0,.2,1) forwards}#chest .orn2 path{stroke-dasharray:1;stroke-dashoffset:1;animation-duration:1s}@keyframes drw{to{stroke-dashoffset:0}}
+.sc .orn2{margin:-8px 0 24px}
+/* --- первый экран --- */
+.hero{min-height:calc(100svh - 58px)}
+.amb{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(56px) saturate(1.5) brightness(.75);opacity:0;transition:opacity 1.6s;z-index:-2;pointer-events:none}.amb.on{opacity:.5}
+.fx .hero .eb,.fx .hero h1,.fx .hero p,.fx .hc>div:nth-of-type(n+2){animation:rise 1s var(--h,0s) cubic-bezier(.2,.8,.2,1) backwards}
+.fx .hero h1{--h:.12s;animation:rise 1s .12s cubic-bezier(.2,.8,.2,1) backwards,sh 7s linear infinite}.fx .hero p{--h:.26s}.fx .hc>div:nth-of-type(n+2){--h:.4s}.fx .hc>.st{--h:.54s}
+.fx.intro .hero *{animation-play-state:paused}
+@keyframes rise{from{opacity:0;translate:0 44px;filter:blur(10px)}}
+.fan{width:min(560px,46vw);height:min(560px,70vh);right:max(10px,4vw);perspective:1300px;transform:translateY(-50%) rotateX(calc(var(--ry,0)*1deg)) rotateY(calc(var(--rx,0)*1deg));transition:transform .3s ease-out}
+.fan img,.fan img:nth-child(n){left:50%;top:44%;width:52%;aspect-ratio:3/4;margin:0;animation:none;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.5);z-index:0;transition:transform 1s cubic-bezier(.3,.9,.25,1),opacity .8s,box-shadow .6s,filter .8s;-webkit-user-drag:none;touch-action:pan-y}
+.fan img[data-p="0"]{opacity:1;pointer-events:auto;z-index:5;transform:translate(-50%,-50%) scale(1.12);box-shadow:0 34px 90px rgba(0,0,0,.7),0 0 80px rgba(255,120,46,.45)}
+.fan img[data-p="1"]{opacity:.9;pointer-events:auto;z-index:4;filter:brightness(.6);transform:translate(8%,-50%) rotateY(-38deg) scale(.86)}
+.fan img[data-p="-1"]{opacity:.9;pointer-events:auto;z-index:4;filter:brightness(.6);transform:translate(-108%,-50%) rotateY(38deg) scale(.86)}
+.fan img[data-p="2"]{opacity:0;transform:translate(46%,-50%) rotateY(-60deg) scale(.6)}.fan img[data-p="-2"]{opacity:0;transform:translate(-146%,-50%) rotateY(60deg) scale(.6)}
+.fan img:hover{transform:translate(-50%,-50%) scale(1.16)}.fan img[data-p="1"]:hover{transform:translate(12%,-50%) rotateY(-24deg) scale(.92);filter:brightness(.9)}.fan img[data-p="-1"]:hover{transform:translate(-112%,-50%) rotateY(24deg) scale(.92);filter:brightness(.9)}
+#fcap{position:absolute;left:0;right:0;bottom:0;text-align:center;color:#f6ebdb;z-index:6;pointer-events:none}#fcap b{display:block;font:600 25px/1.15 "Cormorant Garamond",serif}#fcap span{color:#ffb37a;font-weight:700;font-size:15px}
+.fx #fcap>*{animation:rise .6s backwards}.fx #fcap span{animation-delay:.1s}
+@media(min-width:981px){.hc p,.hc h1{max-width:46vw}}
+@media(max-width:980px){.hero{padding:34px 18px 26px;gap:26px}.fan{display:block;position:relative;right:auto;top:auto;transform:none;width:100%;height:400px}.fan img,.fan img:nth-child(n){width:min(54%,230px);top:41%}}
+/* --- разделы и карточки --- */
+.fx .sc h2{opacity:0;translate:-40px 0;transition:opacity .8s,translate .9s cubic-bezier(.2,.8,.2,1)}.fx .sc.in h2{opacity:1;translate:none}
+.fx .cd{animation:none;opacity:0;translate:0 70px;scale:.94;transition:transform .18s,box-shadow .3s,border-color .3s,opacity .7s var(--rd,0ms),translate .9s var(--rd,0ms) cubic-bezier(.2,.8,.2,1),scale .9s var(--rd,0ms) cubic-bezier(.2,.8,.2,1)}
+.fx .cd.in{opacity:1;translate:none;scale:1}
+.fx .cd .im:not(.no){clip-path:inset(0 0 100% 0);transition:clip-path 1s calc(var(--rd,0ms) + 80ms) cubic-bezier(.7,0,.2,1)}.fx .cd.in .im:not(.no){clip-path:inset(0)}
+.fx .cd .im img{scale:1.35;transition:transform .7s,scale 1.5s var(--rd,0ms) cubic-bezier(.2,.8,.2,1)}.fx .cd.in .im img{scale:1}
+.fx .now .cd,.fx .now .cd *{transition-duration:0s!important;transition-delay:0s!important}
+.cd::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.34) 50%,transparent 58%) 0 0/300% 100%;background-position:120% 0;opacity:0}
+.cd:hover::after{opacity:1;background-position:-20% 0;transition:background-position .9s}
+.cd.mid{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 14px 50px color-mix(in srgb,var(--ac) 28%,transparent)}.cd.mid .im img{transform:scale(1.08)}
+/* пар над горячим */
+.im{position:relative}
+:is(#c-soups,#c-main,#c-tea,#c-party) .im:not(.no)::before,:is(#c-soups,#c-main,#c-tea,#c-party) .im:not(.no)::after{content:"";position:absolute;z-index:1;left:34%;bottom:38%;width:26%;height:60%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent);filter:blur(12px);opacity:0;pointer-events:none}
+:is(#c-soups,#c-main,#c-tea,#c-party) .im:not(.no)::after{left:50%;width:20%}
+:is(.cd:hover,.cd.mid) .im:not(.no)::before{animation:steam 3s ease-out infinite}:is(.cd:hover,.cd.mid) .im:not(.no)::after{animation:steam 3.6s .9s ease-out infinite}
+@keyframes steam{0%{opacity:0;transform:translateY(40%) scale(.6)}30%{opacity:.75}100%{opacity:0;transform:translate(14%,-70%) scale(1.5,1.3) rotate(12deg)}}
+.sale{animation:sale 2.4s ease-in-out infinite}@keyframes sale{50%{scale:1.1;box-shadow:0 4px 30px rgba(255,60,30,.9)}}
+/* --- полёт в заказ --- */
+.fly{position:fixed;z-index:130;object-fit:cover;border-radius:22px;pointer-events:none;box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 50px rgba(255,106,46,.6)}
+.spk{position:fixed;z-index:131;width:7px;height:7px;border-radius:50%;pointer-events:none;background:#ffb04a;box-shadow:0 0 14px #ff6a2e}
+/* --- окно блюда --- */
+.fx .mo.on{animation:mo .45s cubic-bezier(.2,.9,.25,1)}@keyframes mo{from{opacity:0;scale:.9}}
+.fx .mo .bd>*{animation:rise .6s calc(.12s + var(--k,0)*70ms) backwards}.mo .bd>:nth-child(2){--k:1}.mo .bd>:nth-child(3){--k:2}.mo .bd>:nth-child(4){--k:3}.mo .bd>:nth-child(5){--k:4}
+.fx .ov.on{animation:ov .3s}@keyframes ov{from{opacity:0}}
+.fx .dw.on .ln{animation:rise .5s backwards}
+html.vt .mo.on,html.vt .ov.on{animation:none}
+::view-transition-group(dish){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.9,.25,1)}
+html.th::view-transition-old(root),html.th::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* --- выбор города --- */
+.city0{height:100svh;overflow:hidden;background:#0a0706;color:#f6ebdb;display:flex;flex-direction:column}
+.city0 header{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:14px;padding:18px 26px;pointer-events:none;background:linear-gradient(#0a0706e6,transparent)}.city0 header>*{pointer-events:auto}
+.city0 header img{height:46px;padding:7px;border-radius:12px;background:#f6ebdb}.city0 header p{margin:0 auto 0 0;font:600 26px "Cormorant Garamond",serif}
+.city0 #lgs .bt{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}.city0 #lgs .bt.on{background:#ff6a2e;border-color:#ff6a2e}
+main.cities{flex:1;display:flex;min-height:0;max-width:none;width:100%;margin:0;padding:0}
+.cities a{position:relative;flex:1;min-width:0;overflow:hidden;color:inherit;text-decoration:none;border-left:1px solid rgba(232,183,106,.35);transition:flex .8s cubic-bezier(.2,.8,.2,1)}
+.cities a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.5) saturate(.8);transition:filter .8s,transform 1.4s cubic-bezier(.2,.8,.2,1);transform:scale(1.12)}
+.cities a::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(10,7,6,.92))}
+.cities a>div{position:absolute;z-index:2;left:26px;right:16px;bottom:34px}.cities a h2{font-size:clamp(30px,3.5vw,58px);white-space:nowrap}.cities a .orn2{color:#ffb37a;height:34px;width:220px;margin-top:10px;max-width:100%}
+.cities a:hover,.cities a:focus-visible{flex:2.1;outline:0}.cities a:hover img,.cities a:focus-visible img{filter:brightness(.95) saturate(1.1);transform:scale(1)}
+.fx .cities a{animation:cin 1.1s calc(var(--n)*110ms) cubic-bezier(.2,.8,.2,1) backwards}@keyframes cin{from{translate:0 100%}}
+.fx.intro .cities a{animation-play-state:paused}
+@media(max-width:760px){.city0 header{padding:12px 14px;gap:8px}.city0 header p{display:none}.city0 header img{margin-right:auto}.cities{flex-direction:column}.cities a{border-left:0;border-top:1px solid rgba(232,183,106,.35)}.cities a img{filter:brightness(.72)}.cities a>div{left:20px;bottom:16px}.cities a h2{font-size:38px}.cities a .orn2{height:24px;width:150px;margin-top:4px}.fx .cities a{animation-name:cinm}@keyframes cinm{from{translate:60% 0;opacity:0}}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+#nv #bq{margin:0}

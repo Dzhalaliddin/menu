@@ -10,8 +10,9 @@ const vl=(x,v)=>x[3]&&x[3][v]?I18N.T(x[3][v])+' · ':'',btns=x=>x[2].map((p,v)=>
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
 function card(x,ii){return`<article class="cd" style="--d:${Math.min(ii,8)*45}ms" data-id="${x.id}">${sale(x)}<div class="im ${x[4]?'':'no'}">${x[4]?`<img loading="lazy" src="${esc(x[4])}" alt="">`:'<i class="orn"></i>'}</div><div class="bd"><h3>${esc(nm(x))}</h3><p>${esc(nm(x,1))}</p>${nt(x)}<div class="pr">${btns(x)}</div></div></article>`}
-function draw(){const q=Q.trim().toLowerCase();let h='';
- C.forEach(c=>{const k=c[2].filter(x=>!q||(x[0]+' '+x[1]+' '+nm(x)).toLowerCase().includes(q)).map(card).join('');if(k)h+=`<section class="sc" id="c-${c[5]}"><h2>${esc(cn(c))}<small>${esc(cn(c,1))}</small></h2><div class="gd">${k}</div></section>`});
+const fold=s=>s.toLowerCase().replace(/[әғқңөұүһіё]/g,c=>({'ә':'а','ғ':'г','қ':'к','ң':'н','ө':'о','ұ':'у','ү':'у','һ':'х','і':'и','ё':'е'}[c])).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+function draw(){const q=fold(Q.trim());let h='';
+ C.forEach(c=>{const k=c[2].filter(x=>!q||fold(x[0]+' '+x[1]+' '+nm(x)).includes(q)).map(card).join('');if(k)h+=`<section class="sc" id="c-${c[5]}"><h2>${esc(cn(c))}<small>${esc(cn(c,1))}</small></h2><div class="gd">${k}</div></section>`});
  $('#mn').innerHTML=h||'<div class="em">Ничего не найдено</div>';
  $('#cn').innerHTML=C.map(c=>$('#c-'+c[5])?`<button data-c="${c[5]}">${esc(cn(c))}</button>`:'').join('');spy.c=0;spy()}
 function go(el){scrollTo({top:el.getBoundingClientRect().top+scrollY-130,behavior:'smooth'})}
@@ -33,7 +34,7 @@ cn_.addEventListener('wheel',e=>{const m=cn_.scrollWidth-cn_.clientWidth;if(Math
 $('#al').onclick=()=>cn_.scrollBy({left:-320,behavior:'smooth'});$('#ar').onclick=()=>cn_.scrollBy({left:320,behavior:'smooth'});
 let dx=0,ds=0,dd=0;cn_.onmousedown=e=>{dd=1;cn_.moved=0;dx=e.clientX;ds=cn_.scrollLeft;cn_.classList.add('dg')};addEventListener('mouseup',()=>{dd=0;cn_.classList.remove('dg')});addEventListener('mousemove',e=>{if(dd){if(Math.abs(e.clientX-dx)>5)cn_.moved=1;cn_.scrollLeft=ds-(e.clientX-dx)}});
 $('#q').oninput=e=>{Q=e.target.value;draw()};
-window.onlang=()=>{L=I18N.l;draw();bar();lst();$('#mo').classList.remove('on')};
+window.onlang=()=>{L=I18N.l;draw();window.fxDeck&&fxDeck();bar();lst();$('#mo').classList.remove('on')};
 $('#bq').onclick=()=>CITY=='Shymkent'?location.href='Shymkent-banquet.html':toast('Банкетное меню этого города ещё не добавлено');
 $('#city').value=CITY;$('#city').onchange=e=>location.href=e.target.value+'.html';
 $('#th').onclick=()=>{const h=document.documentElement,d=h.dataset.theme?h.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;h.dataset.theme=d?'light':'dark';$('#th').textContent=d?'☾':'☀'};
@@ -47,9 +48,9 @@ const KEY='menu_'+CITY,DAY=864e5;let last='';try{const s=JSON.parse(localStorage
 setMenu(last?JSON.parse(last):SNAP);
 $('#bq2').onclick=()=>$('#bq').click();
 [['#n1',()=>C.reduce((a,c)=>a+c[2].length,0)],['#n2',()=>C.length]].forEach(([q,g])=>{const e=$(q),t0=performance.now();(function f(n){const t=g();const k=Math.min(1,(n-t0)/1400);e.textContent=Math.round(t*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)});
-function deco(){const g=k=>((C.find(c=>c[5]==k)||[0,0,[]])[2]).filter(x=>x[4]),m=g('main'),f=[m[m.length-3],m[4],g('party')[0]].filter(Boolean);$('#fan').innerHTML=f.map(x=>`<img src="${esc(x[4])}" data-id="${x.id}" alt="">`).join('');
+function deco(){const g=k=>((C.find(c=>c[5]==k)||[0,0,[]])[2]).filter(x=>x[4]),m=g('main'),f=[m[0],g('party')[0],m[m.length-3],g('desserts')[0],m[4],g('salads')[1],g('bakery')[0]].filter(Boolean);$('#fan').innerHTML=f.map(x=>`<img src="${esc(x[4])}" data-id="${x.id}" alt="">`).join('');
  const W=C.slice(0,4).flatMap(c=>c[2].map(x=>x[1]));$('#mq').innerHTML=[...W,...W].map(w=>`<span>${esc(w)}</span><i>✦</i>`).join('')}
-deco();$('#fan').onclick=e=>{const m=e.target.closest('img');if(m)modal(m.dataset.id)};
+deco();const deco0=deco;deco=function(){deco0();window.fxDeck&&fxDeck()};$('#fan').onclick=e=>{const m=e.target.closest('img');if(m)modal(m.dataset.id)};
 /* живое меню из Google Таблицы: цены, скидки, стоп-лист */
 let at0=0;function live(){if(!MENU_API||Date.now()-at0<6e4)return;at0=Date.now();fetch(MENU_API+'?city='+CITY.toLowerCase()).then(r=>r.json()).then(m=>{if(m.error||!m.items||!m.items.length)return;try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),m}))}catch(e){}
  const j=JSON.stringify(m);if(j===last)return;last=j;setMenu(m);draw();deco();bar();$('#n1').textContent=C.reduce((a,c)=>a+c[2].length,0);$('#n2').textContent=C.length}).catch(()=>{at0=0})}
