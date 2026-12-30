@@ -59,6 +59,8 @@ $('#bq2').onclick=()=>$('#bq').click();
 function deco(){const g=k=>((C.find(c=>c[5]==k)||[0,0,[]])[2]).filter(x=>x[4]),m=g('main'),f=[m[0],g('party')[0],m[m.length-3],g('desserts')[0],m[4],g('salads')[1],g('bakery')[0]].filter(Boolean);const F=$('#fan'),fh=f.map(x=>`<img src="${esc(x[4])}" data-id="${x.id}" alt="">`).join('');if(F._h!==fh){F.innerHTML=fh;F._h=fh}
  const W=C.slice(0,4).flatMap(c=>c[2].map(x=>x[1])),mh=[...W,...W].map(w=>`<span>${esc(w)}</span><i>✦</i>`).join(''),M=$('#mq');if(M._h!==mh){M.innerHTML=mh;M._h=mh}}
 deco();const deco0=deco;deco=function(){deco0();window.fxDeck&&fxDeck()};$('#fan').onclick=e=>{const m=e.target.closest('img');if(m)modal(m.dataset.id)};
+/* меню в PDF: сборщик загружается только по нажатию */
+let pdfL=0;const ver=(document.currentScript.src.match(/\?v=.*$/)||[''])[0];document.addEventListener('click',e=>{if(!e.target.closest('.pdfb'))return;(pdfL=pdfL||new Promise((ok,no)=>{const s=document.createElement('script');s.src='pdf.js'+ver;s.onload=ok;s.onerror=()=>{pdfL=0;s.remove();no()};document.head.append(s)})).then(()=>SQPDF.run()).catch(()=>toast('Не получилось собрать PDF'))});
 /* живое меню из Google Таблицы: цены, скидки, стоп-лист */
 let at0=0;function live(){if(!MENU_API||Date.now()-at0<6e4)return;at0=Date.now();fetch(MENU_API+'?city='+CITY.toLowerCase()).then(r=>r.json()).then(m=>{if(m.error||!m.items||!m.items.length)return;try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),m}))}catch(e){}
  const j=JSON.stringify(m);if(j===last)return;last=j;setMenu(m);draw();deco();bar();$('#n1').textContent=C.reduce((a,c)=>a+c[2].length,0);$('#n2').textContent=C.length}).catch(()=>{at0=0})}
@@ -67,14 +69,14 @@ const cg=$('#cg');addEventListener('mousemove',e=>{cg.style.opacity=1;cg.style.t
 (function(){const c=$('#em'),x=c.getContext('2d');if(!x||matchMedia('(prefers-reduced-motion:reduce)').matches)return;let w,h,ps=[];const rs=()=>{w=c.width=c.offsetWidth;h=c.height=c.offsetHeight};rs();addEventListener('resize',rs);
 const sp=document.createElement('canvas');sp.width=sp.height=32;const sg=sp.getContext('2d'),gr=sg.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,214,140,1)');gr.addColorStop(.22,'rgba(255,150,60,.85)');gr.addColorStop(1,'rgba(255,100,40,0)');sg.fillStyle=gr;sg.fillRect(0,0,32,32);
 const mk=r=>({x:Math.random()*w,y:r?Math.random()*h:h+10,v:.3+Math.random()*.9,s:.6+Math.random()*2.2,o:Math.random()*6,a:.3+Math.random()*.6});for(let i=0;i<70;i++)ps.push(mk(1));
-(function f(){requestAnimationFrame(f);if(scrollY>innerHeight||document.hidden)return;x.clearRect(0,0,w,h);ps.forEach((p,i)=>{p.y-=p.v;p.o+=.02;p.x+=Math.sin(p.o)*.4;if(p.y<-10)ps[i]=mk(0);const d=p.s*6;x.globalAlpha=p.a;x.drawImage(sp,p.x-d/2,p.y-d/2,d,d)})})()})();
+(function f(){requestAnimationFrame(f);if(scrollY>innerHeight||document.hidden||window.calmFx)return;x.clearRect(0,0,w,h);ps.forEach((p,i)=>{p.y-=p.v;p.o+=.02;p.x+=Math.sin(p.o)*.4;if(p.y<-10)ps[i]=mk(0);const d=p.s*6;x.globalAlpha=p.a;x.drawImage(sp,p.x-d/2,p.y-d/2,d,d)})})()})();
 draw();
 (()=>{const nav=$('#nv'),b=document.createElement('button'),p=document.createElement('aside'),s=document.createElement('div');
 b.id='hb';b.textContent='☰';b.setAttribute('aria-label','Выберите город');p.id='side';s.id='shade';
-p.innerHTML='<button id="sx0" aria-label="Закрыть">✕</button><h4>Выберите город</h4><a class="all" href="index.html"><svg viewBox="0 0 15 12" aria-hidden="true"><path d="M6 1L1 6l5 5M1 6h13"/></svg><span>Все города</span></a>'+[...$('#city').options].map(o=>`<a href="${o.value}.html" class="${o.value==CITY?'cur':''}">${{Almaty:'Алматы',Astana:'Астана',Shymkent:'Шымкент',Turkestan:'Туркестан'}[o.value]}</a>`).join('')+'<hr><div id="cats"></div>';
+p.innerHTML='<button id="sx0" aria-label="Закрыть">✕</button><h4>Выберите город</h4><a class="all" href="index.html"><svg viewBox="0 0 15 12" aria-hidden="true"><path d="M6 1L1 6l5 5M1 6h13"/></svg><span>Все города</span></a>'+[...$('#city').options].map(o=>`<a href="${o.value}.html" class="${o.value==CITY?'cur':''}">${{Almaty:'Алматы',Astana:'Астана',Shymkent:'Шымкент',Turkestan:'Туркестан'}[o.value]}</a>`).join('')+'<button class="pdfb"><svg class="dl" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 6.500l4 4 4-4M1.500 11.500V14a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-2.500"/></svg><span>Скачать PDF</span></button><hr><div id="cats"></div>';
 nav.prepend(b);document.body.append(s,p);
 const open=v=>{p.classList.toggle('on',v);s.classList.toggle('on',v)};
-b.onclick=()=>{p.querySelector('#cats').innerHTML=C.map(c=>`<a href="#c-${c[5]}">${esc(cn(c))}</a>`).join('');open(true)};s.onclick=()=>open(false);p.onclick=e=>{if(e.target.closest('a,#sx0'))open(false)};
+b.onclick=()=>{p.querySelector('#cats').innerHTML=C.map(c=>`<a href="#c-${c[5]}">${esc(cn(c))}</a>`).join('');open(true)};s.onclick=()=>open(false);p.onclick=e=>{if(e.target.closest('a,#sx0,.pdfb'))open(false)};
 addEventListener('keydown',e=>{if(e.key=='Escape')open(false)})})();
 (()=>{const w=document.createElement('button');w.className='bt';w.id='wa';w.textContent='Отправить в WhatsApp';$('#cp').before(w);
 w.onclick=()=>{let s=0,t=BR+' · '+RU+'\nЗаказ:\n';for(const k in cart){const[x,v]=at(k),sum=cart[k]*x[2][v];s+=sum;t+=`${cart[k]} × ${x[0]}${x[3]?' ('+x[3][v]+')':''} — ${fm(sum)}\n`}
@@ -124,7 +126,7 @@ const dx=lx===null?0:x-lx,dy=ly===null?0:y-ly;lx=x;ly=y;const asp=b.width/b.heig
 for(let j=0;j<H;j++)for(let i=0;i<W;i++){const ex=(i/(W-1)-x)*asp,ey=j/(H-1)-y,d=Math.sqrt(ex*ex+ey*ey)/R;if(d<1){const k=(1-d)*(1-d),n=j*W+i;
 clr[n]=Math.min(1,clr[n]+k*.6);vx[n]=Math.max(-.5,Math.min(.5,vx[n]+dx*k*8));vy[n]=Math.max(-.5,Math.min(.5,vy[n]+dy*k*8))}}}
 const rs=()=>{const k=innerWidth<700?.4:.55;c.width=Math.max(1,c.offsetWidth*k);c.height=Math.max(1,c.offsetHeight*k);gl.viewport(0,0,c.width,c.height)};rs();addEventListener('resize',rs);
-(function f(now){requestAnimationFrame(f);if(scrollY>hero.offsetHeight)return;
+(function f(now){requestAnimationFrame(f);if(scrollY>hero.offsetHeight||window.calmFx)return;
 for(let n=0;n<W*H;n++){clr[n]*=.975;vx[n]*=.96;vy[n]*=.96;px[n*4]=clr[n]*255;px[n*4+1]=128+vx[n]*254;px[n*4+2]=128+vy[n]*254;px[n*4+3]=255}
 gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,px);
 gl.uniform1f(ut,(now||0)/1000%600);gl.uniform1f(ua,c.width/c.height);gl.drawArrays(gl.TRIANGLES,0,3)})()})();
