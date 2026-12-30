@@ -91,3 +91,5 @@
 #nv>a#back{white-space:nowrap;flex:none}#nv>a.home .pin{width:11px;height:14px;fill:var(--ac);stroke:none}@media(max-width:560px){#nv>.bn{display:none}#nv #lgs{margin-left:auto}}
 .bc .ad{text-decoration:none;margin:-8px 0 24px;width:max-content;max-width:100%;font-size:16px}.bc .ad span{border-bottom:1px solid rgba(255,223,179,.4)}
 .ft{line-height:2.1}.ft a{color:var(--ac);font-weight:700;text-decoration:none;white-space:nowrap}
+.sum #wa{background:#1f8f4e;margin-bottom:10px}.sum #cp{background:none;border:1px solid var(--ln);color:var(--tx)}@media(hover:hover){.sum #wa:hover{box-shadow:0 10px 30px rgba(31,143,78,.4)}.sum #cp:hover{border-color:var(--ac);box-shadow:none}}.ask{margin:14px 0 0;font-size:14px;color:var(--mu)}.ask a{color:var(--tx);font-weight:700;white-space:nowrap}
+.mini .mtl{background:none;color:var(--a);filter:none}:root[data-theme="dark"] .mini .mtl{color:var(--c)}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .mini .mtl{color:var(--c)}}

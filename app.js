@@ -1,3 +1,4 @@
+const BR=CITY=='Shymkent'?'Sandyq Qainar':'Sandyq';
 const $=s=>document.querySelector(s),fm=n=>Math.round(n).toLocaleString('ru-RU')+'\u00a0₸';let L='ru',Q='',cart={};
 /* C: [ru, kz, блюда, en, zh, ключ]; блюдо: [ru, kz, цены, объёмы, фото] + id, en, zh, d (скидка %), o (старые цены), n (примечание) */
 let C=[];
@@ -35,7 +36,7 @@ $('#mn').onclick=e=>{const b=e.target.closest('.pb');if(b)return add(b.dataset.i
 $('#mo').onclick=e=>{if(e.target.id=='mx'){$('#mo').classList.remove('on');$('#ov').classList.remove('on')}const b=e.target.closest('.pb');if(b)add(b.dataset.id,+b.dataset.v)};
 $('#ov').onclick=()=>{dw(0);$('#mo').classList.remove('on')};$('#cbb').onclick=()=>dw(1);$('#dc').onclick=()=>dw(0);$('#cl').onclick=()=>{cart={};bar();lst()};
 $('#ls').onclick=e=>{const b=e.target.closest('button');if(!b)return;cart[b.dataset.k]+=+b.dataset.d;if(cart[b.dataset.k]<1)delete cart[b.dataset.k];bar()};
-$('#cp').onclick=()=>{let s=0,t='Sandyq · '+I18N.T(RU)+'\n';for(const k in cart){const[x,v]=at(k);s+=cart[k]*x[2][v];t+=`${cart[k]} × ${nm(x)}${x[3]&&x[3][v]?' ('+I18N.T(x[3][v])+')':''} — ${fm(cart[k]*x[2][v])}\n`}t+=`${I18N.T('Итого с обслуживанием 15%')}: ${fm(s*1.15)}`;
+$('#cp').onclick=()=>{let s=0,t=BR+' · '+I18N.T(RU)+'\n';for(const k in cart){const[x,v]=at(k);s+=cart[k]*x[2][v];t+=`${cart[k]} × ${nm(x)}${x[3]&&x[3][v]?' ('+I18N.T(x[3][v])+')':''} — ${fm(cart[k]*x[2][v])}\n`}t+=`${I18N.T('Итого с обслуживанием 15%')}: ${fm(s*1.15)}`;
  const ok=()=>toast('Список скопирован');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(ok).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Не удалось скопировать')}a.remove()})};
 const cn_=$('#cn');cn_.onclick=e=>{if(cn_.moved){cn_.moved=0;return}const b=e.target.closest('button');if(b){spy.m=1;act(b.dataset.c);go($('#c-'+b.dataset.c));setTimeout(()=>{spy.m=0;spy()},600)}};
 cn_.addEventListener('wheel',e=>{const m=cn_.scrollWidth-cn_.clientWidth;if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&((e.deltaY>0&&cn_.scrollLeft<m-1)||(e.deltaY<0&&cn_.scrollLeft>0))){e.preventDefault();cn_.scrollLeft+=e.deltaY}},{passive:false});
@@ -76,8 +77,8 @@ const open=v=>{p.classList.toggle('on',v);s.classList.toggle('on',v)};
 b.onclick=()=>{p.querySelector('#cats').innerHTML=C.map(c=>`<a href="#c-${c[5]}">${esc(cn(c))}</a>`).join('');open(true)};s.onclick=()=>open(false);p.onclick=e=>{if(e.target.closest('a,#sx0'))open(false)};
 addEventListener('keydown',e=>{if(e.key=='Escape')open(false)})})();
 (()=>{const w=document.createElement('button');w.className='bt';w.id='wa';w.textContent='Отправить в WhatsApp';$('#cp').before(w);
-w.onclick=()=>{let s=0,t='Sandyq · '+RU+'\nЗаказ:\n';for(const k in cart){const[x,v]=at(k),sum=cart[k]*x[2][v];s+=sum;t+=`${cart[k]} × ${x[0]}${x[3]?' ('+x[3][v]+')':''} — ${fm(sum)}\n`}
-if(!s)return toast('Пока пусто');t+=`Итого с обслуживанием 15%: ${fm(s*1.15)}`;location.href='https://wa.me/77018512141?text='+encodeURIComponent(t)}})();
+w.onclick=()=>{let s=0,t=BR+' · '+RU+'\nЗаказ:\n';for(const k in cart){const[x,v]=at(k),sum=cart[k]*x[2][v];s+=sum;t+=`${cart[k]} × ${x[0]}${x[3]?' ('+x[3][v]+')':''} — ${fm(sum)}\n`}
+if(!s)return toast('Пока пусто');t+=`Итого с обслуживанием 15%: ${fm(s*1.15)}`;location.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(t)}})();
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const e=$('#em'),c=document.createElement('canvas'),gl=c.getContext('webgl');if(!gl)return;
 c.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none';e.before(c);
