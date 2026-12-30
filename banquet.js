@@ -153,6 +153,8 @@ const sg=m=>JSON.stringify(m.items.filter(x=>/^banquet/.test(x.c)));let lastB=sg
 let at0=0;function live(){if(!MENU_API||Date.now()-at0<6e4)return;at0=Date.now();fetch(MENU_API+'?city=shymkent').then(r=>r.json()).then(m=>{if(m.error||!m.items||!m.items.length)return;try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),m}))}catch(e){}const g=sg(m);if(g===lastB)return;lastB=g;load(m);draw()}).catch(()=>{at0=0})}
 live();document.addEventListener('visibilitychange',()=>{if(!document.hidden)live()});
 if(!navigator.connection?.saveData)addEventListener('load',()=>setTimeout(()=>Object.values(D).forEach(d=>d.f&&ph(d.f)),1800));
+/* рисунки блюд готовятся заранее, чтобы смена пакета шла без заминки */
+const WARM=[];addEventListener('load',()=>setTimeout(()=>{const L=[...new Set(PK.flatMap(p=>Object.values(p.s).flat().flatMap(r=>r[0])).map(id=>D[id].a||id)),...[0,1,2,3].map(n=>'berr'+n)];(function f(){const id=L.shift();if(!id)return;const i=new Image();i.src=ART(id).replace(/^url\(["']?|["']?\)$/g,'');WARM.push(i);setTimeout(f,50)})()},900));
 /* ---- движение ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{rootMargin:'0px 0px -4% 0px'});
 const watch=()=>{$$('.rv:not(.in),.gal button:not(.in)').forEach(e=>io.observe(e))};watch();
