@@ -1,5 +1,5 @@
 /* ===== Выбор города: сверху город, под аркой ресторан ===== */
-.city0{background:#0d0705;color:#f8ecda;display:flex;flex-direction:column;min-height:100svh}
+html:has(.city0){background:#0d0705}.city0{background:#0d0705;color:#f8ecda;display:flex;flex-direction:column;min-height:100svh}
 .city0 header{display:flex;align-items:center;gap:14px;padding:calc(16px + env(safe-area-inset-top,0px)) 26px 34px;position:absolute;inset:0 0 auto;z-index:5;pointer-events:none;background:linear-gradient(rgba(13,7,5,.86),rgba(13,7,5,.5) 55%,transparent)}.city0 header>*{pointer-events:auto}
 .city0 header>img{height:46px;padding:7px;border-radius:12px;background:#f6ebdb}.city0 h1{font-size:30px;margin-right:auto;white-space:nowrap}
 .city0 #lgs .bt{background:rgba(20,11,7,.55);border-color:rgba(255,235,205,.32);color:#fff}.city0 #lgs .bt.on{background:#c2441a;border-color:#c2441a}
@@ -7,7 +7,7 @@ main.cities{--a:7vw;flex:1;display:grid;grid-template-columns:repeat(4,1fr);widt
 .ct{--h:59%;position:relative;overflow:hidden;color:inherit;text-decoration:none;background:linear-gradient(#22304d,#7a4327 46%,#120906 60%);-webkit-tap-highlight-color:transparent}.ct+.ct{border-left:1px solid rgba(232,183,106,.42)}
 .ct .lm{position:absolute;inset:0 0 auto;height:calc(100% - var(--h) + var(--a) + 4px);overflow:hidden}
 .ct .lm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p);transform:scale(var(--z,1));transform-origin:var(--p);opacity:0;transition:opacity .9s}.ct .lm img.ok{opacity:1}
-#p-almaty{--p:62% 24%;--q:40% 50%}#p-astana{--p:80% 41%;--z:1.45;--q:44% 50%}#p-shymkent{--p:46% 50%;--q:0% 50%}#p-turkestan{--p:50% 26%;--q:0% 50%}
+#p-almaty{--p:62% 24%;--q:40% 50%}#p-astana{--p:80% 41%;--z:1.45;--q:44% 6%}#p-shymkent{--p:46% 50%;--q:0% 50%}#p-turkestan{--p:50% 26%;--q:0% 50%}
 .ct .arc{position:absolute;inset:auto 0 0;height:var(--h);background:#1a0d07}.ct .arc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--q);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .ct .arc::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 52%,rgba(13,7,5,.62) 76%,rgba(13,7,5,.94))}
 .ct .gld{position:absolute;left:0;width:100%;height:var(--a);bottom:calc(var(--h) - var(--a));overflow:visible;pointer-events:none}

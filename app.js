@@ -64,8 +64,9 @@ let at0=0;function live(){if(!MENU_API||Date.now()-at0<6e4)return;at0=Date.now()
 live();document.addEventListener('visibilitychange',()=>{if(!document.hidden)live()});
 const cg=$('#cg');addEventListener('mousemove',e=>{cg.style.opacity=1;cg.style.transform=`translate(${e.clientX}px,${e.clientY}px)`});
 (function(){const c=$('#em'),x=c.getContext('2d');if(!x||matchMedia('(prefers-reduced-motion:reduce)').matches)return;let w,h,ps=[];const rs=()=>{w=c.width=c.offsetWidth;h=c.height=c.offsetHeight};rs();addEventListener('resize',rs);
+const sp=document.createElement('canvas');sp.width=sp.height=32;const sg=sp.getContext('2d'),gr=sg.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,214,140,1)');gr.addColorStop(.22,'rgba(255,150,60,.85)');gr.addColorStop(1,'rgba(255,100,40,0)');sg.fillStyle=gr;sg.fillRect(0,0,32,32);
 const mk=r=>({x:Math.random()*w,y:r?Math.random()*h:h+10,v:.3+Math.random()*.9,s:.6+Math.random()*2.2,o:Math.random()*6,a:.3+Math.random()*.6});for(let i=0;i<70;i++)ps.push(mk(1));
-(function f(){x.clearRect(0,0,w,h);if(scrollY<innerHeight)ps.forEach((p,i)=>{p.y-=p.v;p.o+=.02;p.x+=Math.sin(p.o)*.4;if(p.y<-10)ps[i]=mk(0);x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fillStyle=`rgba(255,${120+p.s*30|0},50,${p.a})`;x.shadowBlur=14;x.shadowColor='#ff6a2e';x.fill()});requestAnimationFrame(f)})()})();
+(function f(){requestAnimationFrame(f);if(scrollY>innerHeight||document.hidden)return;x.clearRect(0,0,w,h);ps.forEach((p,i)=>{p.y-=p.v;p.o+=.02;p.x+=Math.sin(p.o)*.4;if(p.y<-10)ps[i]=mk(0);const d=p.s*6;x.globalAlpha=p.a;x.drawImage(sp,p.x-d/2,p.y-d/2,d,d)})})()})();
 draw();
 (()=>{const nav=$('#nv'),b=document.createElement('button'),p=document.createElement('aside'),s=document.createElement('div');
 b.id='hb';b.textContent='☰';b.setAttribute('aria-label','Выберите город');p.id='side';s.id='shade';
