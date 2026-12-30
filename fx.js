@@ -16,7 +16,7 @@ window.fxBind=all=>{qa('#mn .sc').forEach(s=>{if(!s.querySelector('.orn2'))s.fir
 const bump=(e,k)=>e.animate([{transform:'scale(1)'},{transform:`scale(${k})`},{transform:'scale(1)'}],{duration:260,easing:'ease-out'});
 window.fxAdd=k=>{if(calm)return;const[id,v]=k.split('.');qa(`.pb[data-id="${id}"][data-v="${v}"] b`).forEach(b=>bump(b,1.25));bump(q('#cbb'),1.03)};
 /* фото ниже по странице подгружаются заранее, чтобы не появлялись рывком при переходе к разделу */
-if(!navigator.connection?.saveData)addEventListener('load',()=>setTimeout(()=>{const I=qa('#mn img[loading=lazy]');(function f(){I.splice(0,8).forEach(i=>i.loading='eager');if(I.length)setTimeout(f,250)})()},1500));
+const net=navigator.connection;if(!net?.saveData&&!/2g|3g/.test(net?.effectiveType||''))addEventListener('load',()=>setTimeout(()=>{const I=qa('#mn img[loading=lazy]');(function f(){I.splice(0,8).forEach(i=>i.loading='eager');if(I.length)setTimeout(f,250)})()},1500));
 /* карусель блюд на первом экране */
 let cur=0,tm;const cap=document.createElement('div');cap.id='fcap';
 const amb=[0,1].map(()=>{const i=document.createElement('img');i.className='amb';i.alt='';q('.hero .hb').after(i);return i});let an=0;
